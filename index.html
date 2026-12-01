@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Didou — Mohammed Riahi</title>
+  <meta name="description" content="Mon site perso : qui je suis, mon parcours et tous les sites web que j'ai créés.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --text: #141210;
+      --muted: #5f5a50;
+      --line: #e5dfd2;
+      --accent: #a37a14;
+      --accent-soft: #f3ead3;
+      --on-accent: #ffffff;
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0b0c;
+        --surface: #151516;
+        --text: #f4f1ea;
+        --muted: #a39d90;
+        --line: #2a2824;
+        --accent: #d4af37;
+        --accent-soft: #241f12;
+        --on-accent: #111111;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b0b0c;
+      --surface: #151516;
+      --text: #f4f1ea;
+      --muted: #a39d90;
+      --line: #2a2824;
+      --accent: #d4af37;
+      --accent-soft: #241f12;
+      --on-accent: #111111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+      transition: background .3s, color .3s;
+    }
+    h1, h2, h3, .logo { font-family: "Space Grotesk", sans-serif; line-height: 1.15; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 96px 0 24px; }
+    .label {
+      display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 28px; }
+
+    /* ---------- Navigation ---------- */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .links { display: flex; gap: 24px; list-style: none; align-items: center; }
+    .links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: .95rem; }
+    .links a:hover { color: var(--text); }
+    .theme-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1rem;
+    }
+    @media (max-width: 640px) { .links li.hide-sm { display: none; } .links { gap: 14px; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 80px 0 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing: -.02em; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p { font-size: 1.15rem; color: var(--muted); margin: 22px 0 32px; max-width: 34em; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 13px 24px; border-radius: 999px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--line); transition: transform .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .avatar {
+      aspect-ratio: 1; border-radius: 32px; background: var(--accent-soft);
+      display: grid; place-items: center; font-size: 6rem; overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .avatar { max-width: 240px; order: -1; }
+    }
+
+    /* ---------- À propos ---------- */
+    .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+    .about p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .facts { display: grid; gap: 12px; align-content: start; }
+    .fact {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px 20px; display: flex; gap: 14px; align-items: center;
+    }
+    .fact b { display: block; }
+    .fact small { color: var(--muted); }
+    .fact .ico { font-size: 1.5rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .skills span {
+      background: var(--accent-soft); color: var(--accent); padding: 6px 14px;
+      border-radius: 999px; font-size: .88rem; font-weight: 600;
+    }
+    @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+    /* ---------- Mon histoire ---------- */
+    .timeline { border-left: 2px solid var(--line); margin-left: 8px; }
+    .step { position: relative; padding: 0 0 36px 32px; }
+    .step::before {
+      content: ""; position: absolute; left: -9px; top: 6px; width: 16px; height: 16px;
+      border-radius: 50%; background: var(--accent); border: 4px solid var(--bg);
+    }
+    .step .year { font-weight: 700; color: var(--accent); font-size: .9rem; }
+    .step h3 { font-size: 1.3rem; margin: 2px 0 6px; }
+    .step p { color: var(--muted); max-width: 42em; }
+
+    /* ---------- Galerie ---------- */
+    .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .gallery figure { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); position: relative; aspect-ratio: 3/4; background: var(--surface); }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .gallery figure:hover img { transform: scale(1.04); }
+    .gallery figcaption { position: absolute; right: 10px; bottom: 8px; font-size: .75rem; color: #fff; opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+    @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery figure:first-child { grid-column: 1 / -1; aspect-ratio: 4/5; } }
+
+    /* ---------- Mes sites ---------- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -20px rgba(0,0,0,.35); }
+    .thumb {
+      aspect-ratio: 16/10; display: grid; place-items: center; font-size: 3rem;
+      background: var(--accent-soft); border-bottom: 1px solid var(--line);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card h3 { font-size: 1.2rem; }
+    .card p { color: var(--muted); font-size: .95rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-size: .78rem; border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; color: var(--muted); }
+    .visit { color: var(--accent); font-weight: 600; font-size: .92rem; }
+    @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      background: var(--accent); color: var(--on-accent); border-radius: 28px; padding: 56px 32px;
+      text-align: center; margin-top: 24px;
+    }
+    .contact h2 { margin-bottom: 12px; }
+    .contact p { opacity: .85; margin-bottom: 28px; font-size: 1.1rem; }
+    .contact .btn { background: #111; color: #d4af37; border-color: #111; }
+    .socials { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .socials a { color: var(--on-accent); opacity: .85; font-weight: 500; }
+
+    footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 48px 0; }
+
+    /* Apparition au scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .reveal.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="wrap">
+      <a href="#" class="logo">Le<span>Didou</span></a>
+      <ul class="links">
+        <li class="hide-sm"><a href="#apropos">À propos</a></li>
+        <li class="hide-sm"><a href="#histoire">Mon histoire</a></li>
+        <li><a href="#sites">Mes sites</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme-btn" id="themeBtn" aria-label="Changer de thème">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===================== ACCUEIL ===================== -->
+    <section class="hero">
+      <div>
+        <span class="label">👋 Salut, moi c'est</span>
+        <h1>Mohammed Riahi,<br>alias <em>Le Didou</em>.</h1>
+        <p>Je crée des sites web. Je transforme des idées en sites rapides, beaux et faciles à utiliser.
+           Ici tu découvres qui je suis, mon parcours, et tous les projets que j'ai réalisés.</p>
+        <div class="btns">
+          <a href="#sites" class="btn primary">Voir mes sites</a>
+          <a href="#contact" class="btn">Me contacter</a>
+        </div>
+      </div>
+      <!-- Pour mettre ta photo : mets-la dans le dossier images/ et remplace 😎 par
+           <img src="images/moi.jpg" alt="Photo de moi"> -->
+      <div class="avatar"><img src="images/moi-portrait.jpg" alt="Mohammed Riahi, Le Didou" style="object-position:50% 20%"></div>
+    </section>
+
+    <!-- ===================== À PROPOS ===================== -->
+    <section id="apropos" class="reveal">
+      <span class="label">À propos</span>
+      <h2>Qui je suis</h2>
+      <div class="about">
+        <div>
+          <p>Moi c'est Mohammed, mais tout le monde m'appelle <strong>Le Didou</strong>. J'ai 23 ans
+             et je viens du 93, de Pierrefitte-sur-Seine.</p>
+          <p>Je suis passionné de sport, du Japon et de l'animation japonaise, et de jeux vidéo.
+             Et depuis peu, j'ai une nouvelle passion : créer des sites web. J'aime partir d'une idée
+             et en faire un site moderne, rapide et qui donne envie, pour que chacun puisse se montrer comme il faut.</p>
+          <div class="skills">
+            <span>Sites vitrines</span><span>Sites d'artistes</span><span>Clubs & coachs</span>
+            <span>Design moderne</span><span>Adapté mobile</span>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="fact"><span class="ico">📍</span><div><b>23 ans · Pierrefitte-sur-Seine (93)</b><small>Là d'où je viens</small></div></div>
+          <div class="fact"><span class="ico">🎌</span><div><b>Japon & animation japonaise</b><small>Une vraie passion</small></div></div>
+          <div class="fact"><span class="ico">🎮</span><div><b>Jeux vidéo</b><small>Depuis toujours dans ma vie</small></div></div>
+          <div class="fact"><span class="ico">🥋</span><div><b>Sport</b><small>Combattant et coach</small></div></div>
+          <div class="fact"><span class="ico">🚀</span><div><b>3 sites en ligne</b><small>Ma nouvelle passion, et ça continue</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MON HISTOIRE ===================== -->
+    <section id="histoire" class="reveal">
+      <span class="label">Ma life</span>
+      <h2>Mon histoire</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="year">Mes passions</div>
+          <h3>Japon, animation et jeux vidéo</h3>
+          <p>L'animation japonaise, la culture du Japon et les jeux vidéo, c'est ce qui me fait vibrer.
+             C'est là que j'ai pris le goût des beaux univers, des designs qui marquent et des détails bien pensés.</p>
+        </div>
+        <div class="step">
+          <div class="year">Le sport</div>
+          <h3>Combattant et coach</h3>
+          <p>Le sport m'a appris la discipline et à ne rien lâcher. Ma devise : « C'est en forgeant qu'on devient forgeron ! »</p>
+        </div>
+        <div class="step">
+          <div class="year">2026</div>
+          <h3>Mes premiers sites</h3>
+          <p>Je me lance dans la création de sites web : mon site de coach, celui de mon club ASP Fight Impact 93,
+             et celui de l'artiste Oddyel. Je me rends compte que j'adore ça.</p>
+        </div>
+        <div class="step">
+          <div class="year">Aujourd'hui</div>
+          <h3>Le Didou, créateur de sites</h3>
+          <p>Je continue d'apprendre et je crée des sites pour les artistes, les clubs, les coachs
+             et tous ceux qui veulent se lancer sur internet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EN IMAGES ===================== -->
+    <section id="photos" class="reveal">
+      <span class="label">En images</span>
+      <h2>Un peu de moi</h2>
+      <div class="gallery">
+        <figure><img src="images/moi-paris.jpg" alt="Le Didou à Paris" style="object-position:50% 30%"></figure>
+        <figure><img src="images/moi-printemps.jpg" alt="Le Didou devant le Printemps" style="object-position:50% 40%"><figcaption>Photo : @ynx_visual</figcaption></figure>
+        <figure><img src="images/moi-veste.jpg" alt="Le Didou en veste en cuir" style="object-position:50% 20%"></figure>
+      </div>
+    </section>
+
+    <!-- ===================== MES SITES ===================== -->
+    <section id="sites" class="reveal">
+      <span class="label">Portfolio</span>
+      <h2>Les sites que j'ai créés</h2>
+      <div class="grid" id="projets"></div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="reveal">
+      <div class="contact">
+        <h2>Tu veux ton propre site ?</h2>
+        <p>Parle-moi de ton projet, je te réponds rapidement.</p>
+        <a class="btn" href="mailto:md.riahi03@gmail.com">✉️ M'écrire</a>
+        <div class="socials">
+          <a href="https://www.instagram.com/mohaa_93p" target="_blank" rel="noopener">Instagram perso · @mohaa_93p</a>
+          <a href="https://www.instagram.com/gearless_moe" target="_blank" rel="noopener">Combattant · @gearless_moe</a>
+          <a href="https://www.instagram.com/gearless_moe_coaching" target="_blank" rel="noopener">Coaching · @gearless_moe_coaching</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="annee"></span> Mohammed Riahi « Le Didou » — Fait avec ❤️ par moi.</footer>
+
+  <script>
+    /* =========================================================
+       👉 TES SITES : ajoute un bloc { ... } pour chaque nouveau site.
+       - image : mets une capture dans images/ (ex: "images/site1.jpg"),
+                 ou laisse vide "" pour afficher l'emoji.
+       ========================================================= */
+    const projets = [
+      {
+        nom: "Oddyel",
+        description: "Le site officiel d'Oddyel, rappeur du 13e basé à Saint-Denis (93) : ses sons, ses clips, son histoire et un formulaire de contact.",
+        lien: "https://oddyel.com",
+        image: "images/oddyel.jpg",
+        emoji: "🎤",
+        tags: ["Artiste", "Musique", "Client"]
+      },
+      {
+        nom: "ASP Fight Impact 93",
+        description: "Le site du club de sports de combat de Pierrefitte-sur-Seine : MMA, K1 / Muay Thaï, boxe anglaise, lutte, avec les coachs, le planning et les tarifs.",
+        lien: "https://aspfightimpact93.com",
+        image: "images/aspfight.jpg",
+        emoji: "🥊",
+        tags: ["Club", "Sport", "Client"]
+      },
+      {
+        nom: "Gearless Moe",
+        description: "Mon site pro de coach sportif (MMA & cross training) : mon parcours, mes formules de coaching, mes vidéos et la réservation de séances.",
+        lien: "https://gearlessmoe.com",
+        image: "images/gearless.jpg",
+        emoji: "💪",
+        tags: ["Site pro", "Sport", "Coaching"]
+      }
+    ];
+
+    const grille = document.getElementById("projets");
+    grille.innerHTML = projets.map(p => `
+      <a class="card" href="${p.lien}" target="_blank" rel="noopener">
+        <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.nom}">` : p.emoji}</div>
+        <div class="card-body">
+          <h3>${p.nom}</h3>
+          <p>${p.description}</p>
+          <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+          <span class="visit">Voir le site →</span>
+        </div>
+      </a>`).join("");
+
+    document.getElementById("annee").textContent = new Date().getFullYear();
+
+    // Mode clair / sombre
+    const btn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+    const isDark = () => root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+    const majIcone = () => btn.textContent = isDark() ? "☀️" : "🌙";
+    majIcone();
+    btn.onclick = () => {
+      root.dataset.theme = isDark() ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      majIcone();
+    };
+
+    // Animation d'apparition
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("show"); obs.unobserve(e.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
