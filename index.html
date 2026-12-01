@@ -104,6 +104,36 @@
       .avatar { max-width: 240px; order: -1; }
     }
 
+    /* ---------- Spotlights autour de la photo ---------- */
+    .stage { position: relative; isolation: isolate; }
+    .stage .avatar { position: relative; z-index: 2; box-shadow: 0 0 0 1px var(--line), 0 30px 80px -30px rgba(212,175,55,.35); }
+    .spot {
+      position: absolute; z-index: 1; width: 46%; aspect-ratio: 1; pointer-events: none;
+      background: radial-gradient(circle at center, rgba(255,246,214,.95) 0%, rgba(232,196,90,.55) 18%, rgba(212,175,55,.18) 45%, transparent 70%);
+      filter: blur(6px); mix-blend-mode: screen;
+      animation: flash 4s ease-in-out infinite;
+    }
+    .spot::after {           /* petit point lumineux = le projecteur */
+      content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px;
+      border-radius: 50%; background: #fff8e1;
+      box-shadow: 0 0 12px 4px rgba(255,236,170,.9), 0 0 40px 12px rgba(212,175,55,.6);
+    }
+    .spot.tl { top: -18%; left: -18%; animation-delay: 0s; }
+    .spot.tr { top: -18%; right: -18%; animation-delay: 1s; }
+    .spot.br { bottom: -18%; right: -18%; animation-delay: 2s; }
+    .spot.bl { bottom: -18%; left: -18%; animation-delay: 3s; }
+    @keyframes flash {
+      0%, 100% { opacity: .55; transform: scale(.96); }
+      8%       { opacity: 1;   transform: scale(1.06); }
+      14%      { opacity: .7;  transform: scale(1); }
+      20%      { opacity: .95; transform: scale(1.03); }
+      40%      { opacity: .6;  transform: scale(.98); }
+    }
+    @media (prefers-reduced-motion: reduce) { .spot { animation: none; opacity: .8; } }
+    :root[data-theme="light"] .spot { mix-blend-mode: multiply; opacity: .5;
+      background: radial-gradient(circle at center, rgba(212,175,55,.6) 0%, rgba(212,175,55,.2) 35%, transparent 70%); }
+    @media (max-width: 760px) { .stage { max-width: 240px; margin: 24px 0 8px 24px; order: -1; } .stage .avatar { max-width: none; } }
+
     /* ---------- À propos ---------- */
     .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
     .about p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
@@ -212,7 +242,11 @@
       </div>
       <!-- Pour mettre ta photo : mets-la dans le dossier images/ et remplace 😎 par
            <img src="images/moi.jpg" alt="Photo de moi"> -->
-      <div class="avatar"><img src="images/moi-portrait.jpg" alt="Mohammed Riahi, Le Didou" style="object-position:50% 20%"></div>
+      <div class="stage">
+        <span class="spot tl"></span><span class="spot tr"></span>
+        <span class="spot bl"></span><span class="spot br"></span>
+        <div class="avatar"><img src="images/moi-portrait.jpg" alt="Mohammed Riahi, Le Didou" style="object-position:50% 20%"></div>
+      </div>
     </section>
 
     <!-- ===================== À PROPOS ===================== -->
