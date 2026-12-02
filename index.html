@@ -390,7 +390,7 @@
       <div class="contact">
         <h2>Tu veux ton propre site ?</h2>
         <p>Parle-moi de ton projet, je te réponds rapidement.</p>
-        <a class="btn" href="mailto:md.riahi03@gmail.com">✉️ M'écrire</a>
+        <a class="btn" id="mailBtn" href="#contact" data-u="30ihair.dm" data-d="moc.liamg">✉️ M'écrire</a>
         <div class="socials">
           <a href="https://www.instagram.com/mohaa_93p" target="_blank" rel="noopener">Instagram perso · @mohaa_93p</a>
           <a href="https://www.instagram.com/gearless_moe" target="_blank" rel="noopener">Combattant · @gearless_moe</a>
@@ -446,6 +446,13 @@
           <span class="visit">Voir le site →</span>
         </div>
       </a>`).join("");
+
+    // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
+    const mailBtn = document.getElementById("mailBtn");
+    if (mailBtn) mailBtn.addEventListener("click", e => {
+      const r = x => x.split("").reverse().join("");
+      mailBtn.href = "mailto:" + r(mailBtn.dataset.u) + "@" + r(mailBtn.dataset.d);
+    });
 
     document.getElementById("annee").textContent = new Date().getFullYear();
 
