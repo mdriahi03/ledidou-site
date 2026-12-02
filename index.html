@@ -105,7 +105,9 @@
     }
 
     /* ---------- Spotlights autour de la photo ---------- */
-    .stage { position: relative; isolation: isolate; }
+    .stage { position: relative; isolation: isolate; width: 100%; max-width: 360px; justify-self: center; }
+    .stage .avatar { aspect-ratio: auto; display: block; }
+    .stage .avatar img { height: auto; display: block; }
     .stage .avatar { position: relative; z-index: 2; box-shadow: 0 0 0 1px var(--line), 0 30px 80px -30px rgba(212,175,55,.35); }
     .spot {
       position: absolute; z-index: 1; width: 46%; aspect-ratio: 1; pointer-events: none;
