@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le Didou — Mohammed Riahi</title>
+  <title>Moha Designer — Mohammed Riahi</title>
   <meta name="description" content="Mon site perso : qui je suis, mon parcours et tous les sites web que j'ai créés.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,6 +192,19 @@
     .visit { color: var(--accent); font-weight: 600; font-size: .92rem; }
     @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
 
+    /* ---------- Offres ---------- */
+    .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .offer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+    .offer.star { border-color: var(--accent); box-shadow: 0 20px 60px -30px rgba(212,175,55,.45); }
+    .offer .badge { position: absolute; top: -12px; left: 24px; background: var(--accent); color: var(--on-accent); font-size: .75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .offer h3 { font-size: 1.3rem; }
+    .offer .price { font-family: "Space Grotesk", sans-serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .offer .price small { font-size: .9rem; color: var(--muted); font-weight: 500; }
+    .offer ul { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: .95rem; flex: 1; }
+    .offer li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 8px; }
+    .offer .btn { text-align: center; }
+    .offers-note { color: var(--muted); font-size: .9rem; margin-top: 18px; }
+
     /* ---------- Contact ---------- */
     .contact {
       background: var(--accent); color: var(--on-accent); border-radius: 28px; padding: 56px 32px;
@@ -215,11 +228,12 @@
 
   <header>
     <nav class="wrap">
-      <a href="#" class="logo">Le<span>Didou</span></a>
+      <a href="#" class="logo">Moha<span>Designer</span></a>
       <ul class="links">
         <li class="hide-sm"><a href="#apropos">À propos</a></li>
         <li class="hide-sm"><a href="#histoire">Mon histoire</a></li>
         <li><a href="#sites">Mes sites</a></li>
+        <li class="hide-sm"><a href="#offres">Offres</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><button class="theme-btn" id="themeBtn" aria-label="Changer de thème">🌙</button></li>
       </ul>
@@ -232,7 +246,7 @@
     <section class="hero">
       <div>
         <span class="label">👋 Salut, moi c'est</span>
-        <h1>Mohammed Riahi,<br>aka <em>Le Didou</em>.</h1>
+        <h1>Mohammed Riahi,<br>aka <em>Moha Designer</em>.</h1>
         <p>Je crée des sites web. Je transforme des idées en sites rapides, beaux et faciles à utiliser.
            Ici tu découvres qui je suis, mon parcours, et tous les projets que j'ai réalisés.</p>
         <div class="btns">
@@ -245,7 +259,7 @@
       <div class="stage">
         <span class="spot tl"></span><span class="spot tr"></span>
         <span class="spot bl"></span><span class="spot br"></span>
-        <div class="avatar"><img src="images/moi-portrait.jpg" alt="Mohammed Riahi, Le Didou" style="object-position:50% 20%"></div>
+        <div class="avatar"><img src="images/moi-portrait.jpg" alt="Mohammed Riahi, Moha Designer" style="object-position:50% 20%"></div>
       </div>
     </section>
 
@@ -255,7 +269,7 @@
       <h2>Qui je suis</h2>
       <div class="about">
         <div>
-          <p>Moi c'est Mohammed, mais tout le monde m'appelle <strong>Le Didou</strong>. J'ai 23 ans
+          <p>Moi c'est Mohammed Riahi. Sur le web, je suis <strong>Moha Designer</strong>, et pour mes proches, c'est Le Didou. J'ai 23 ans
              et je viens du 93, de Pierrefitte-sur-Seine.</p>
           <p>Je suis passionné de sport, du Japon et de l'animation japonaise, et de jeux vidéo.
              Et depuis peu, j'ai une nouvelle passion : créer des sites web. J'aime partir d'une idée
@@ -299,7 +313,7 @@
         </div>
         <div class="step">
           <div class="year">Aujourd'hui</div>
-          <h3>Le Didou, créateur de sites</h3>
+          <h3>Moha Designer, créateur de sites</h3>
           <p>Je continue d'apprendre et je crée des sites pour les artistes, les clubs, les coachs
              et tous ceux qui veulent se lancer sur internet.</p>
         </div>
@@ -311,9 +325,9 @@
       <span class="label">En images</span>
       <h2>Un peu de moi</h2>
       <div class="gallery">
-        <figure><img src="images/moi-paris.jpg" alt="Le Didou à Paris" style="object-position:50% 30%"></figure>
-        <figure><img src="images/moi-printemps.jpg" alt="Le Didou devant le Printemps" style="object-position:50% 40%"><figcaption>Photo : @ynx_visual</figcaption></figure>
-        <figure><img src="images/moi-veste.jpg" alt="Le Didou en veste en cuir" style="object-position:50% 20%"></figure>
+        <figure><img src="images/moi-paris.jpg" alt="Mohammed à Paris" style="object-position:50% 30%"></figure>
+        <figure><img src="images/moi-printemps.jpg" alt="Mohammed devant le Printemps" style="object-position:50% 40%"><figcaption>Photo : @ynx_visual</figcaption></figure>
+        <figure><img src="images/moi-veste.jpg" alt="Mohammed en veste en cuir" style="object-position:50% 20%"></figure>
       </div>
     </section>
 
@@ -322,6 +336,51 @@
       <span class="label">Portfolio</span>
       <h2>Les sites que j'ai créés</h2>
       <div class="grid" id="projets"></div>
+    </section>
+
+    <!-- ===================== OFFRES ===================== -->
+    <section id="offres" class="reveal">
+      <span class="label">Mes offres</span>
+      <h2>Ton site, à ton image</h2>
+      <div class="offers">
+        <div class="offer">
+          <h3>Site artiste</h3>
+          <div class="price">300 € <small>à partir de</small></div>
+          <ul>
+            <li>Une page à ton image</li>
+            <li>Bio, sons, clips</li>
+            <li>Liens Spotify, Apple Music, Deezer, YouTube</li>
+            <li>Tes réseaux et ton contact</li>
+            <li>Adapté au téléphone</li>
+          </ul>
+          <a href="#contact" class="btn">Demander un devis</a>
+        </div>
+        <div class="offer star">
+          <span class="badge">Le plus demandé</span>
+          <h3>Site complet</h3>
+          <div class="price">500 € <small>à partir de</small></div>
+          <ul>
+            <li>Plusieurs parties (planning, tarifs, équipe…)</li>
+            <li>Galerie photos et vidéos</li>
+            <li>Formulaire de contact</li>
+            <li>Pour les clubs, coachs, collectifs, commerces</li>
+            <li>Adapté au téléphone</li>
+          </ul>
+          <a href="#contact" class="btn primary">Demander un devis</a>
+        </div>
+        <div class="offer">
+          <h3>Suivi mensuel</h3>
+          <div class="price">25 € <small>/ mois</small></div>
+          <ul>
+            <li>J'ajoute tes nouveaux sons et clips</li>
+            <li>J'annonce tes concerts et événements</li>
+            <li>Petites retouches quand tu veux</li>
+            <li>Ton site reste toujours à jour</li>
+          </ul>
+          <a href="#contact" class="btn">J'en parle avec toi</a>
+        </div>
+      </div>
+      <p class="offers-note">Nom de domaine (ex. tonnom.fr) en plus, environ 10 à 15 € par an. Modification ponctuelle sans suivi : 30 €. Devis gratuit.</p>
     </section>
 
     <!-- ===================== CONTACT ===================== -->
@@ -339,7 +398,7 @@
     </section>
   </main>
 
-  <footer>© <span id="annee"></span> Mohammed Riahi « Le Didou » — Fait avec ❤️ par moi.</footer>
+  <footer>© <span id="annee"></span> Mohammed Riahi · Moha Designer — Fait avec ❤️ par moi.</footer>
 
   <script>
     /* =========================================================
