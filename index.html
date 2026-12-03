@@ -274,6 +274,12 @@
     .music-btn svg[hidden] { display: none; }
     .music-player { width: 200px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(217,168,106,.4); background: #000; box-shadow: 0 16px 40px -16px rgba(0,0,0,.9); }
     .music-player { position: relative; }
+    .music-overlay { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+    .music-overlay span { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(17,11,9,.75); opacity: 0; transition: opacity .2s;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='6.5' y='5' width='4' height='14' rx='1'/%3E%3Crect x='13.5' y='5' width='4' height='14' rx='1'/%3E%3C/svg%3E");
+      background-size: 18px; background-repeat: no-repeat; background-position: center; }
+    .music-overlay:hover span, .music-overlay:focus-visible span, .music-player.paused .music-overlay span { opacity: 1; }
+    .music-player.paused .music-overlay span { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5.5v13l11-6.5z'/%3E%3C/svg%3E"); }
     .music-close { position: absolute; top: 4px; right: 4px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
       background: rgba(17,11,9,.85); color: #fff; font: 600 16px/1 Inter, sans-serif; display: grid; place-items: center; cursor: pointer; padding: 0; }
     .music-close:hover { background: var(--accent); border-color: var(--accent); }
@@ -502,7 +508,7 @@
 
   <!-- Musique : petit lecteur YouTube (sans cookies), chargé seulement au clic -->
   <div class="music" id="music">
-    <div class="music-player" id="musicPlayer" hidden><button class="music-close" id="musicClose" type="button" aria-label="Fermer le lecteur et couper la musique">×</button></div>
+    <div class="music-player" id="musicPlayer" hidden><button class="music-overlay" id="musicOverlay" type="button" aria-label="Lecture ou pause"><span></span></button><button class="music-close" id="musicClose" type="button" aria-label="Fermer le lecteur et couper la musique">×</button></div>
     <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">
       <span class="ico"><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></span>
       <span class="txt">Lancer la musique</span>
@@ -597,6 +603,7 @@
       musicBtn.setAttribute("aria-pressed", String(enLecture));
       musicBtn.querySelector(".play").toggleAttribute("hidden", enLecture);
       musicBtn.querySelector(".pause").toggleAttribute("hidden", !enLecture);
+      musicPlayer.classList.toggle("paused", !enLecture);
     };
     // La croix retire le lecteur et coupe la musique
     document.getElementById("musicClose").addEventListener("click", () => {
@@ -606,7 +613,7 @@
       majBouton();
       musicBtn.focus();
     });
-    musicBtn.addEventListener("click", () => {
+    const basculer = () => {
       if (!musicFrame) {
         musicFrame = document.createElement("iframe");
         musicFrame.src = "https://www.youtube-nocookie.com/embed/7KIHvuMl4Kk?autoplay=1&enablejsapi=1&controls=0&fs=0&disablekb=1&playsinline=1&rel=0&iv_load_policy=3&origin=" + encodeURIComponent(location.origin);
@@ -614,7 +621,7 @@
         musicFrame.allow = "autoplay; encrypted-media";
         musicFrame.referrerPolicy = "strict-origin-when-cross-origin";
         musicFrame.tabIndex = -1;
-        musicPlayer.appendChild(musicFrame);
+        musicPlayer.prepend(musicFrame);
         musicPlayer.hidden = false;
         enLecture = true;
       } else {
@@ -622,7 +629,9 @@
         yt(enLecture ? "playVideo" : "pauseVideo");
       }
       majBouton();
-    });
+    };
+    musicBtn.addEventListener("click", basculer);
+    document.getElementById("musicOverlay").addEventListener("click", basculer);
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
     const mailBtn = document.getElementById("mailBtn");
