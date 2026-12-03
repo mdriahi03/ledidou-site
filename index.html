@@ -196,32 +196,31 @@
     .spark.s1 { top: 8px; left: 46%; } .spark.s2 { bottom: 6px; left: 22%; animation-delay: 1.1s; }
     .spark.s3 { top: 38%; right: 6px; animation-delay: 2s; } .spark.s4 { top: 64%; left: 6px; animation-delay: 2.6s; }
     @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
-    /* la vitre */
+    /* la fenêtre : carreaux séparés par des montants dorés */
     .glass {
-      position: relative; z-index: 0; border-radius: 4px; overflow: hidden; padding: 44px 40px 120px;
-      background: radial-gradient(120% 80% at 50% 0%, #2a1a14 0%, #160e0b 60%, #0e0907 100%);
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,.6), inset 0 10px 40px rgba(0,0,0,.7);
+      position: relative; z-index: 0; border-radius: 3px; overflow: hidden;
+      background: linear-gradient(120deg, #6e4d14, #d7a948 30%, #fff0b8 45%, #b8862b 60%, #7a5616 85%);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.6);
     }
     .glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
       background: linear-gradient(120deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 22%, transparent 38%, transparent 70%, rgba(255,255,255,.04) 82%, transparent 92%); }
-    .showcase { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
-    .showcase .item:nth-child(even) { transform: translateY(80px); }
-    .showcase figure { position: relative; overflow: hidden; aspect-ratio: 3/4; border-radius: 2px; background: #1a1210;
-      box-shadow: 0 0 0 1px rgba(233,196,106,.55), 0 0 0 4px rgba(20,12,8,.9), 0 0 0 5px rgba(233,196,106,.25), 0 24px 40px -18px rgba(0,0,0,.9);
-      transition: transform .5s ease; }
-    .showcase figure:hover { transform: translateY(-5px); }
-    .showcase img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
-    .showcase figure:hover img { transform: scale(1.04); }
-    .showcase figcaption { position: absolute; right: 10px; bottom: 8px; font-size: .7rem; letter-spacing: .06em; color: #fff; opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+    .showcase { position: relative; z-index: 1; display: grid; gap: 8px; grid-template-rows: repeat(2, auto); grid-template-columns: repeat(var(--cols), 1fr); }
+    .pane { position: relative; overflow: hidden; aspect-ratio: 4/5; grid-column: var(--c); grid-row: var(--r);
+      background: radial-gradient(120% 90% at 30% 10%, #2a1a14 0%, #150d0a 65%, #0d0806 100%);
+      box-shadow: inset 0 0 0 1px rgba(40,25,5,.8), inset 0 0 24px rgba(0,0,0,.7); }
+    .pane::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: linear-gradient(125deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.03) 26%, transparent 42%); }
+    .pane img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+    .pane:hover img { transform: scale(1.04); }
+    .pane figcaption { position: absolute; right: 10px; bottom: 8px; z-index: 3; font-size: .7rem; letter-spacing: .06em; color: #fff; opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
     @media (prefers-reduced-motion: reduce) { .cabinet, .cabinet .sheen::before, .spark { animation: none; } }
     @media (max-width: 760px) {
       .cabinet { --t: 16px; margin: 0; }
       .orn { width: 48px; height: 48px; }
       .orn.tl, .orn.tr { top: -10px; } .orn.bl, .orn.br { bottom: -10px; }
       .orn.tl, .orn.bl { left: -10px; } .orn.tr, .orn.br { right: -10px; }
-      .glass { padding: 22px 14px 76px; }
-      .showcase { grid-template-columns: 1fr 1fr; gap: 16px 14px; }
-      .showcase .item:nth-child(even) { transform: translateY(56px); }
+      .showcase { gap: 6px; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+      .pane { grid-column: var(--mc); grid-row: var(--mr); }
     }
 
     /* Portfolio */
@@ -565,13 +564,19 @@
       { src: "images/moi-printemps.jpg", alt: "Nasr-Designer devant le Printemps",   pos: "50% 40%", credit: "Photo : @ynx_visual" },
       { src: "images/moi-veste.jpg",     alt: "Nasr-Designer en veste en cuir",      pos: "50% 20%" }
     ];
-    document.getElementById("vitrines").innerHTML = photos.map(p => `
-      <div class="item">
-        <figure>
+    // Fenêtre : 2 lignes, une colonne par photo, photos en zigzag (haut, bas, haut…)
+    // Sur téléphone : 2 colonnes, une ligne par photo, zigzag (gauche, droite, gauche…)
+    const vitrine = document.getElementById("vitrines");
+    vitrine.style.setProperty("--cols", photos.length);
+    vitrine.innerHTML = photos.map((p, i) => {
+      const haut = i % 2 === 0;
+      const photo = `<figure class="pane" style="--c:${i + 1};--r:${haut ? 1 : 2};--mc:${haut ? 1 : 2};--mr:${i + 1}">
           <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
           ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
-        </figure>
-      </div>`).join("");
+        </figure>`;
+      const vide = `<div class="pane" style="--c:${i + 1};--r:${haut ? 2 : 1};--mc:${haut ? 2 : 1};--mr:${i + 1}"></div>`;
+      return photo + vide;
+    }).join("");
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
     const mailBtn = document.getElementById("mailBtn");
