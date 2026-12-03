@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nasr-Designer — Création de sites web</title>
   <meta name="description" content="Nasr-Designer : création de sites web sur mesure pour les artistes, les clubs et les indépendants. Pierrefitte-sur-Seine (93).">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <style>
     /* ================= Couleurs ================= */
     :root {
@@ -271,6 +271,9 @@
     footer { margin-top: 64px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 36px; color: var(--muted); font-size: .82rem; }
     footer .logo { font-size: 1.1rem; color: var(--text); }
+    footer .legal { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 10px; padding: 0 16px 14px; font-size: .78rem; color: var(--muted); }
+    footer .legal a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+    footer .legal a:hover { color: var(--text); border-color: var(--accent-text); }
     footer .made { text-align: center; color: var(--muted); font-size: .78rem; letter-spacing: .06em; padding: 0 16px 28px; display: flex; align-items: center; justify-content: center; gap: 6px; opacity: .8; }
     footer .made .smile { width: 15px; height: 15px; opacity: .75; }
 
@@ -491,6 +494,9 @@
       <a href="#" class="logo">Nasr-<em>Designer</em></a>
       <span>© <span id="annee"></span> Nasr-Designer · Création de sites web · Pierrefitte-sur-Seine (93)</span>
     </div>
+    <nav class="legal" aria-label="Informations légales">
+      <a href="/mentions-legales">Mentions légales</a><span aria-hidden="true">·</span><a href="/confidentialite">Politique de confidentialité</a>
+    </nav>
     <p class="made">Site créé par moi-même
       <svg class="smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M8.2 14.2c1 1.4 2.3 2.1 3.8 2.1s2.8-.7 3.8-2.1"/><path d="M9 9.6v.6M15 9.6v.6" stroke-width="1.8"/></svg>
     </p>
