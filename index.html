@@ -284,7 +284,14 @@
       background: rgba(17,11,9,.85); color: #fff; font: 600 16px/1 Inter, sans-serif; display: grid; place-items: center; cursor: pointer; padding: 0; }
     .music-close:hover { background: var(--accent); border-color: var(--accent); }
     .music-close:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-    .music-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; pointer-events: none; }
+    .music-video { position: relative; aspect-ratio: 16/9; }
+    .music-video iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+    .music-bar { display: flex; align-items: center; gap: 4px; padding: 5px 6px; background: #1a1210; border-top: 1px solid rgba(217,168,106,.25); }
+    .music-title { flex: 1; min-width: 0; font-size: .72rem; color: var(--text); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-skip { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 0; background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .music-skip svg { width: 13px; height: 13px; }
+    .music-skip:hover { background: var(--accent); }
+    .music-skip:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
     @media (max-width: 520px) { .music-btn .txt { display: none; } .music-btn { padding: 8px; } }
     footer { margin-top: 64px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 36px; color: var(--muted); font-size: .82rem; }
@@ -508,7 +515,15 @@
 
   <!-- Musique : petit lecteur YouTube (sans cookies), chargé seulement au clic -->
   <div class="music" id="music">
-    <div class="music-player" id="musicPlayer" hidden><button class="music-overlay" id="musicOverlay" type="button" aria-label="Lecture ou pause"><span></span></button><button class="music-close" id="musicClose" type="button" aria-label="Fermer le lecteur et couper la musique">×</button></div>
+    <div class="music-player" id="musicPlayer" hidden>
+      <div class="music-video" id="musicVideo"><button class="music-overlay" id="musicOverlay" type="button" aria-label="Lecture ou pause"><span></span></button></div>
+      <div class="music-bar">
+        <button class="music-skip" id="musicPrev" type="button" aria-label="Son précédent"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.5" height="14" rx="1"/><path d="M19 5.5v13L8.5 12z"/></svg></button>
+        <span class="music-title" id="musicTitle" aria-live="polite"></span>
+        <button class="music-skip" id="musicNext" type="button" aria-label="Son suivant"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16.5" y="5" width="2.5" height="14" rx="1"/><path d="M5 5.5v13L15.5 12z"/></svg></button>
+      </div>
+      <button class="music-close" id="musicClose" type="button" aria-label="Fermer le lecteur et couper la musique">×</button>
+    </div>
     <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">
       <span class="ico"><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></span>
       <span class="txt">Lancer la musique</span>
@@ -593,10 +608,17 @@
       return photo + vide;
     }).join("");
 
-    // Bouton musique : petit lecteur YouTube (sans plein écran), lecture / pause depuis notre bouton
+    // Playlist « Un peu de moi, version musicale » : petit lecteur YouTube (sans cookies), chargé au clic
+    // Pour ajouter un son : ajoute une ligne { id: "identifiant YouTube", titre: "Titre — Artiste" }
+    const sons = [
+      { id: "7KIHvuMl4Kk", titre: "Golden Brown — The Stranglers" },
+      { id: "9F3dRooPpqg", titre: "Mal au cœur — Oddyel" }
+    ];
     const musicBtn = document.getElementById("musicBtn");
     const musicPlayer = document.getElementById("musicPlayer");
-    let musicFrame = null, enLecture = false;
+    const musicVideo = document.getElementById("musicVideo");
+    const musicTitle = document.getElementById("musicTitle");
+    let musicFrame = null, enLecture = false, piste = 0;
     const yt = func => musicFrame && musicFrame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
     const majBouton = () => {
       musicBtn.querySelector(".txt").textContent = enLecture ? "Pause" : "Lancer la musique";
@@ -604,25 +626,23 @@
       musicBtn.querySelector(".play").toggleAttribute("hidden", enLecture);
       musicBtn.querySelector(".pause").toggleAttribute("hidden", !enLecture);
       musicPlayer.classList.toggle("paused", !enLecture);
+      musicTitle.textContent = sons[piste].titre;
     };
-    // La croix retire le lecteur et coupe la musique
-    document.getElementById("musicClose").addEventListener("click", () => {
-      if (musicFrame) { musicFrame.remove(); musicFrame = null; }
-      musicPlayer.hidden = true;
-      enLecture = false;
-      majBouton();
-      musicBtn.focus();
-    });
     const basculer = () => {
       if (!musicFrame) {
+        const suite = sons.slice(1).map(s => s.id).join(",");
         musicFrame = document.createElement("iframe");
-        musicFrame.src = "https://www.youtube-nocookie.com/embed/7KIHvuMl4Kk?autoplay=1&enablejsapi=1&controls=0&fs=0&disablekb=1&playsinline=1&rel=0&iv_load_policy=3&origin=" + encodeURIComponent(location.origin);
-        musicFrame.title = "Golden Brown — lecteur YouTube";
+        musicFrame.src = "https://www.youtube-nocookie.com/embed/" + sons[0].id + "?autoplay=1&enablejsapi=1&controls=0&fs=0&disablekb=1&playsinline=1&rel=0&iv_load_policy=3&loop=1"
+          + (suite ? "&playlist=" + suite : "") + "&origin=" + encodeURIComponent(location.origin);
+        musicFrame.title = "Un peu de moi, version musicale — lecteur YouTube";
         musicFrame.allow = "autoplay; encrypted-media";
         musicFrame.referrerPolicy = "strict-origin-when-cross-origin";
         musicFrame.tabIndex = -1;
-        musicPlayer.prepend(musicFrame);
+        // demande à YouTube de nous prévenir des changements (son en cours, lecture / pause)
+        musicFrame.addEventListener("load", () => musicFrame && musicFrame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "nasr" }), "*"));
+        musicVideo.prepend(musicFrame);
         musicPlayer.hidden = false;
+        piste = 0;
         enLecture = true;
       } else {
         enLecture = !enLecture;
@@ -630,8 +650,29 @@
       }
       majBouton();
     };
+    // Infos envoyées par le lecteur YouTube : son en cours et état lecture / pause
+    window.addEventListener("message", e => {
+      if (!musicFrame || e.source !== musicFrame.contentWindow) return;
+      let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
+      const info = d && d.info;
+      if (!info || typeof info !== "object") return;
+      if (Number.isInteger(info.playlistIndex) && sons[info.playlistIndex]) piste = info.playlistIndex;
+      if (info.playerState === 1) enLecture = true;
+      if (info.playerState === 2) enLecture = false;
+      majBouton();
+    });
     musicBtn.addEventListener("click", basculer);
     document.getElementById("musicOverlay").addEventListener("click", basculer);
+    document.getElementById("musicNext").addEventListener("click", () => { yt("nextVideo"); enLecture = true; piste = (piste + 1) % sons.length; majBouton(); });
+    document.getElementById("musicPrev").addEventListener("click", () => { yt("previousVideo"); enLecture = true; piste = (piste - 1 + sons.length) % sons.length; majBouton(); });
+    // La croix retire le lecteur et coupe la musique
+    document.getElementById("musicClose").addEventListener("click", () => {
+      if (musicFrame) { musicFrame.remove(); musicFrame = null; }
+      musicPlayer.hidden = true;
+      enLecture = false; piste = 0;
+      majBouton();
+      musicBtn.focus();
+    });
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
     const mailBtn = document.getElementById("mailBtn");
