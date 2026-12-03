@@ -569,6 +569,12 @@
       mailBtn.href = "mailto:" + r(mailBtn.dataset.u) + "@" + r(mailBtn.dataset.d);
     });
 
+    // Au rechargement, toujours revenir tout en haut du site (et retirer l'ancre #... de l'adresse)
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+    window.addEventListener("load", () => window.scrollTo(0, 0));
+
     document.getElementById("annee").textContent = new Date().getFullYear();
 
     // Apparition au scroll
