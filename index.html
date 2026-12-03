@@ -271,8 +271,9 @@
     .music-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
     .music-btn .ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
     .music-btn .ico svg { width: 14px; height: 14px; }
-    .music-player { width: min(340px, calc(100vw - 36px)); border-radius: 10px; overflow: hidden; border: 1px solid rgba(217,168,106,.4); background: #000; box-shadow: 0 20px 50px -18px rgba(0,0,0,.9); }
-    .music-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+    .music-btn svg[hidden] { display: none; }
+    .music-player { width: 200px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(217,168,106,.4); background: #000; box-shadow: 0 16px 40px -16px rgba(0,0,0,.9); }
+    .music-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; pointer-events: none; }
     @media (max-width: 520px) { .music-btn .txt { display: none; } .music-btn { padding: 8px; } }
     footer { margin-top: 64px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 36px; color: var(--muted); font-size: .82rem; }
@@ -494,11 +495,11 @@
     </section>
   </main>
 
-  <!-- Musique : le lecteur YouTube (sans cookies) n'est chargé qu'au clic -->
+  <!-- Musique : petit lecteur YouTube (sans cookies), chargé seulement au clic -->
   <div class="music" id="music">
     <div class="music-player" id="musicPlayer" hidden></div>
-    <button class="music-btn" id="musicBtn" type="button" aria-expanded="false" aria-controls="musicPlayer">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V6l11-2v12" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+    <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">
+      <span class="ico"><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></span>
       <span class="txt">Lancer la musique</span>
     </button>
   </div>
@@ -581,23 +582,33 @@
       return photo + vide;
     }).join("");
 
-    // Bouton musique : charge le lecteur YouTube au premier clic, puis l'affiche / le masque
+    // Bouton musique : petit lecteur YouTube (sans plein écran), lecture / pause depuis notre bouton
     const musicBtn = document.getElementById("musicBtn");
     const musicPlayer = document.getElementById("musicPlayer");
+    let musicFrame = null, enLecture = false;
+    const yt = func => musicFrame && musicFrame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+    const majBouton = () => {
+      musicBtn.querySelector(".txt").textContent = enLecture ? "Pause" : "Lancer la musique";
+      musicBtn.setAttribute("aria-pressed", String(enLecture));
+      musicBtn.querySelector(".play").toggleAttribute("hidden", enLecture);
+      musicBtn.querySelector(".pause").toggleAttribute("hidden", !enLecture);
+    };
     musicBtn.addEventListener("click", () => {
-      const ouvert = !musicPlayer.hidden;
-      if (!musicPlayer.firstChild) {
-        const f = document.createElement("iframe");
-        f.src = "https://www.youtube-nocookie.com/embed/7KIHvuMl4Kk?autoplay=1&rel=0&modestbranding=1";
-        f.title = "Golden Brown — lecteur YouTube";
-        f.allow = "autoplay; encrypted-media; picture-in-picture";
-        f.referrerPolicy = "strict-origin-when-cross-origin";
-        f.allowFullscreen = true;
-        musicPlayer.appendChild(f);
+      if (!musicFrame) {
+        musicFrame = document.createElement("iframe");
+        musicFrame.src = "https://www.youtube-nocookie.com/embed/7KIHvuMl4Kk?autoplay=1&enablejsapi=1&controls=0&fs=0&disablekb=1&playsinline=1&rel=0&iv_load_policy=3&origin=" + encodeURIComponent(location.origin);
+        musicFrame.title = "Golden Brown — lecteur YouTube";
+        musicFrame.allow = "autoplay; encrypted-media";
+        musicFrame.referrerPolicy = "strict-origin-when-cross-origin";
+        musicFrame.tabIndex = -1;
+        musicPlayer.appendChild(musicFrame);
+        musicPlayer.hidden = false;
+        enLecture = true;
+      } else {
+        enLecture = !enLecture;
+        yt(enLecture ? "playVideo" : "pauseVideo");
       }
-      musicPlayer.hidden = ouvert;
-      musicBtn.setAttribute("aria-expanded", String(!ouvert));
-      musicBtn.querySelector(".txt").textContent = ouvert ? "Lancer la musique" : "Masquer le lecteur";
+      majBouton();
     });
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
