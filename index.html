@@ -263,6 +263,17 @@
     @media (max-width: 860px) { .contact { grid-template-columns: 1fr; padding: 56px 24px; margin-top: 88px; } }
     @media (max-width: 420px) { .socials a { flex-direction: column; gap: 2px; } }
 
+    /* Bouton musique (lecteur YouTube chargé seulement au clic) */
+    .music { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .music-btn { display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 12px; border-radius: 999px; border: 1px solid rgba(217,168,106,.45);
+      background: rgba(26,18,16,.92); color: var(--text); font: 500 .85rem Inter, sans-serif; cursor: pointer; box-shadow: 0 12px 30px -12px rgba(0,0,0,.8); backdrop-filter: blur(6px); }
+    .music-btn:hover { border-color: var(--accent-text); }
+    .music-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+    .music-btn .ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
+    .music-btn .ico svg { width: 14px; height: 14px; }
+    .music-player { width: min(340px, calc(100vw - 36px)); border-radius: 10px; overflow: hidden; border: 1px solid rgba(217,168,106,.4); background: #000; box-shadow: 0 20px 50px -18px rgba(0,0,0,.9); }
+    .music-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+    @media (max-width: 520px) { .music-btn .txt { display: none; } .music-btn { padding: 8px; } }
     footer { margin-top: 64px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 36px; color: var(--muted); font-size: .82rem; }
     footer .logo { font-size: 1.1rem; color: var(--text); }
@@ -483,6 +494,14 @@
     </section>
   </main>
 
+  <!-- Musique : le lecteur YouTube (sans cookies) n'est chargé qu'au clic -->
+  <div class="music" id="music">
+    <div class="music-player" id="musicPlayer" hidden></div>
+    <button class="music-btn" id="musicBtn" type="button" aria-expanded="false" aria-controls="musicPlayer">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V6l11-2v12" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+      <span class="txt">Lancer la musique</span>
+    </button>
+  </div>
   <footer>
     <div class="wrap">
       <a href="#" class="logo">Nasr-<em>Designer</em></a>
@@ -561,6 +580,25 @@
       const vide = `<div class="pane" style="--c:${i + 1};--r:${haut ? 2 : 1};--mc:${haut ? 2 : 1};--mr:${i + 1}"></div>`;
       return photo + vide;
     }).join("");
+
+    // Bouton musique : charge le lecteur YouTube au premier clic, puis l'affiche / le masque
+    const musicBtn = document.getElementById("musicBtn");
+    const musicPlayer = document.getElementById("musicPlayer");
+    musicBtn.addEventListener("click", () => {
+      const ouvert = !musicPlayer.hidden;
+      if (!musicPlayer.firstChild) {
+        const f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/7KIHvuMl4Kk?autoplay=1&rel=0&modestbranding=1";
+        f.title = "Golden Brown — lecteur YouTube";
+        f.allow = "autoplay; encrypted-media; picture-in-picture";
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        f.allowFullscreen = true;
+        musicPlayer.appendChild(f);
+      }
+      musicPlayer.hidden = ouvert;
+      musicBtn.setAttribute("aria-expanded", String(!ouvert));
+      musicBtn.querySelector(".txt").textContent = ouvert ? "Lancer la musique" : "Masquer le lecteur";
+    });
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
     const mailBtn = document.getElementById("mailBtn");
