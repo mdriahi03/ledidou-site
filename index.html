@@ -201,6 +201,23 @@
       background:
         linear-gradient(125deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.03) 24%, transparent 40%, transparent 72%, rgba(255,255,255,.07) 86%, transparent 100%);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 1px 0 0 rgba(255,255,255,.1); }
+    /* carreaux vides : fond clair + cercle de lumière et faisceaux ombrés, contenus dans la case */
+    .pane.vide { background: radial-gradient(circle at 50% 50%, #fffaf1 0%, #f4e6d2 40%, #e2c9a8 100%);
+      box-shadow: inset 0 0 0 1px rgba(40,25,5,.8), inset 0 0 18px rgba(90,55,25,.35); }
+    .pane .lumiere { position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; z-index: 1; pointer-events: none;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(circle closest-side, #fff 0%, rgba(255,252,240,.95) 6%, rgba(255,240,210,.55) 12%, rgba(255,235,200,0) 24%),
+        repeating-conic-gradient(from 0deg at 50% 50%,
+          rgba(255,255,255,.85) 0deg, rgba(255,250,235,.25) 4deg, rgba(150,100,55,.0) 7deg,
+          rgba(130,85,45,.28) 10deg, rgba(150,100,55,0) 14deg, rgba(255,255,255,.5) 18deg,
+          rgba(255,250,235,.1) 21deg, rgba(120,80,40,.2) 25deg, rgba(255,255,255,0) 30deg);
+      -webkit-mask: radial-gradient(circle closest-side, #000 10%, rgba(0,0,0,.75) 40%, transparent 85%);
+              mask: radial-gradient(circle closest-side, #000 10%, rgba(0,0,0,.75) 40%, transparent 85%);
+      animation: halo 40s linear infinite; }
+    .pane.vide:nth-child(4n) .lumiere { animation-direction: reverse; }
+    @keyframes halo { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .pane .lumiere { animation: none; } }
     .pane img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
     .pane:hover img { transform: scale(1.04); }
     .pane figcaption { position: absolute; right: 10px; bottom: 8px; z-index: 3; font-size: .7rem; letter-spacing: .06em; color: #fff; opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
@@ -569,7 +586,7 @@
           <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
           ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
         </figure>`;
-      const vide = `<div class="pane" style="--c:${i + 1};--r:${haut ? 2 : 1};--mc:${haut ? 2 : 1};--mr:${i + 1}"></div>`;
+      const vide = `<div class="pane vide" style="--c:${i + 1};--r:${haut ? 2 : 1};--mc:${haut ? 2 : 1};--mr:${i + 1}"><span class="lumiere"></span></div>`;
       return photo + vide;
     }).join("");
 
