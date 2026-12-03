@@ -272,6 +272,7 @@
     .music-btn .ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
     .music-btn .ico svg { width: 14px; height: 14px; }
     .music-btn svg[hidden] { display: none; }
+    .music-btn[hidden] { display: none; }
     .music-player { width: 200px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(217,168,106,.4); background: #000; box-shadow: 0 16px 40px -16px rgba(0,0,0,.9); }
     .music-player { position: relative; }
     .music-overlay { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
@@ -290,6 +291,9 @@
     .music-title { flex: 1; min-width: 0; font-size: .72rem; color: var(--text); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .music-skip { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 0; background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; }
     .music-skip svg { width: 13px; height: 13px; }
+    .music-skip svg[hidden] { display: none; }
+    .music-pp { background: var(--accent); color: var(--on-accent); }
+    .music-pp:hover { background: var(--accent-text); }
     .music-skip:hover { background: var(--accent); }
     .music-skip:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
     @media (max-width: 520px) { .music-btn .txt { display: none; } .music-btn { padding: 8px; } }
@@ -519,6 +523,7 @@
       <div class="music-video" id="musicVideo"><button class="music-overlay" id="musicOverlay" type="button" aria-label="Lecture ou pause"><span></span></button></div>
       <div class="music-bar">
         <button class="music-skip" id="musicPrev" type="button" aria-label="Son précédent"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.5" height="14" rx="1"/><path d="M19 5.5v13L8.5 12z"/></svg></button>
+        <button class="music-skip music-pp" id="musicPP" type="button" aria-label="Lecture ou pause"><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></button>
         <span class="music-title" id="musicTitle" aria-live="polite"></span>
         <button class="music-skip" id="musicNext" type="button" aria-label="Son suivant"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16.5" y="5" width="2.5" height="14" rx="1"/><path d="M5 5.5v13L15.5 12z"/></svg></button>
       </div>
@@ -627,6 +632,10 @@
       musicBtn.querySelector(".pause").toggleAttribute("hidden", !enLecture);
       musicPlayer.classList.toggle("paused", !enLecture);
       musicTitle.textContent = sons[piste].titre;
+      const pp = document.getElementById("musicPP");
+      pp.querySelector(".play").toggleAttribute("hidden", enLecture);
+      pp.querySelector(".pause").toggleAttribute("hidden", !enLecture);
+      musicBtn.hidden = !musicPlayer.hidden; // l'ovale disparaît tant que le lecteur est ouvert
     };
     const basculer = () => {
       if (!musicFrame) {
@@ -652,16 +661,20 @@
     };
     // Infos envoyées par le lecteur YouTube : son en cours et état lecture / pause
     window.addEventListener("message", e => {
-      if (!musicFrame || e.source !== musicFrame.contentWindow) return;
+      if (!musicFrame || e.source !== musicFrame.contentWindow || !/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
       let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
       const info = d && d.info;
       if (!info || typeof info !== "object") return;
-      if (Number.isInteger(info.playlistIndex) && sons[info.playlistIndex]) piste = info.playlistIndex;
+      const vid = info.videoData && info.videoData.video_id;
+      const i = vid ? sons.findIndex(x => x.id === vid) : -1;
+      if (i >= 0) piste = i;
+      else if (Number.isInteger(info.playlistIndex) && sons[info.playlistIndex]) piste = info.playlistIndex;
       if (info.playerState === 1) enLecture = true;
       if (info.playerState === 2) enLecture = false;
       majBouton();
     });
     musicBtn.addEventListener("click", basculer);
+    document.getElementById("musicPP").addEventListener("click", basculer);
     document.getElementById("musicOverlay").addEventListener("click", basculer);
     document.getElementById("musicNext").addEventListener("click", () => { yt("nextVideo"); enLecture = true; piste = (piste + 1) % sons.length; majBouton(); });
     document.getElementById("musicPrev").addEventListener("click", () => { yt("previousVideo"); enLecture = true; piste = (piste - 1 + sons.length) % sons.length; majBouton(); });
@@ -671,6 +684,7 @@
       musicPlayer.hidden = true;
       enLecture = false; piste = 0;
       majBouton();
+      musicBtn.hidden = false;
       musicBtn.focus();
     });
 
