@@ -54,7 +54,7 @@
 
     /* ================= Base ================= */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       background: var(--bg); color: var(--text);
       font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.65;
@@ -133,30 +133,28 @@
       padding: 10px 14px; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
     }
     .stage .tag b { color: var(--text); font-weight: 600; }
-    .spot {
-      position: absolute; z-index: 1; width: 44%; aspect-ratio: 1; pointer-events: none;
-      background: radial-gradient(circle, rgba(255,226,205,.95) 0%, rgba(var(--glow), .55) 18%, rgba(var(--glow), .16) 45%, transparent 70%);
-      filter: blur(6px); mix-blend-mode: screen; animation: flash 4s ease-in-out infinite;
+    /* Faisceaux de lumière qui partent du centre, derrière la photo */
+    .hero > div:first-child { position: relative; z-index: 2; }
+    .stage { z-index: 1; }
+    .rays {
+      position: absolute; left: 50%; top: 50%; width: 460%; aspect-ratio: 1; z-index: 0; pointer-events: none;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(circle closest-side, rgba(255,226,205,.55) 0%, rgba(var(--glow), .35) 9%, rgba(var(--glow), .08) 22%, transparent 40%),
+        repeating-conic-gradient(from 3deg, transparent 0deg 5deg, rgba(255,205,175,.20) 6.5deg, transparent 8deg 13deg, rgba(var(--glow), .26) 14.5deg, transparent 16.5deg 23deg),
+        repeating-conic-gradient(from 11deg, transparent 0deg 9deg, rgba(255,230,210,.12) 10deg 11deg, transparent 12deg 19deg);
+      -webkit-mask-image: radial-gradient(ellipse 50% 22% at center, #000 14%, rgba(0,0,0,.6) 50%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 22% at center, #000 14%, rgba(0,0,0,.6) 50%, transparent 100%);
+      filter: blur(1.5px);
+      animation: rays 14s ease-in-out infinite;
     }
-    .spot::after {
-      content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%;
-      background: #fff0e6; box-shadow: 0 0 12px 4px rgba(255,214,190,.9), 0 0 40px 12px rgba(var(--glow), .6);
+    @keyframes rays {
+      0%, 100% { opacity: .85; transform: translate(-50%, -50%) rotate(0deg); }
+      50%      { opacity: 1;   transform: translate(-50%, -50%) rotate(4deg); }
     }
-    .spot.tl { top: -17%; left: -17%; }
-    .spot.tr { top: -17%; right: -17%; animation-delay: 1s; }
-    .spot.br { bottom: -17%; right: -17%; animation-delay: 2s; }
-    .spot.bl { bottom: -17%; left: -17%; animation-delay: 3s; }
-    @keyframes flash {
-      0%, 100% { opacity: .5; transform: scale(.96); }
-      8% { opacity: 1; transform: scale(1.06); }
-      14% { opacity: .7; transform: scale(1); }
-      20% { opacity: .95; transform: scale(1.03); }
-      40% { opacity: .55; transform: scale(.98); }
-    }
-    :root[data-theme="light"] .spot { mix-blend-mode: multiply; opacity: .45;
-      background: radial-gradient(circle, rgba(var(--glow), .55) 0%, rgba(var(--glow), .18) 35%, transparent 70%); }
-    :root[data-theme="light"] .spot::after { background: rgba(var(--glow), .9); box-shadow: none; }
-    @media (prefers-reduced-motion: reduce) { .spot { animation: none; opacity: .75; } }
+    :root[data-theme="light"] .rays { mix-blend-mode: multiply; opacity: .55; }
+    @media (prefers-reduced-motion: reduce) { .rays { animation: none; } }
+    @media (max-width: 860px) { .rays { width: 300%; opacity: .7; } }
     @media (max-width: 860px) { .stage { max-width: 260px; order: -1; justify-self: start; margin-left: 20px; } }
 
     /* ================= Sections ================= */
@@ -302,8 +300,7 @@
         </div>
       </div>
       <div class="stage">
-        <span class="spot tl"></span><span class="spot tr"></span>
-        <span class="spot bl"></span><span class="spot br"></span>
+        <span class="rays"></span>
         <div class="frame"></div>
         <div class="photo"><img src="images/moi-paris-v2.jpg" alt="Nasr-Designer à Paris"></div>
         <div class="tag"><b>Nasr-Designer</b> · Fondateur</div>
