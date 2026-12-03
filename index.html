@@ -156,13 +156,38 @@
       .step::before { top: 6px; left: -4px; }
     }
 
-    /* Galerie */
-    .gallery { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; }
-    .gallery figure { position: relative; overflow: hidden; aspect-ratio: 3/4; background: var(--surface-2); border-radius: 2px; }
-    .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease, filter .7s; filter: saturate(.9); }
-    .gallery figure:hover img { transform: scale(1.04); filter: saturate(1); }
-    .gallery figcaption { position: absolute; right: 12px; bottom: 10px; font-size: .7rem; letter-spacing: .06em; color: #fff; opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
-    @media (max-width: 760px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery figure:first-child { grid-column: 1 / -1; aspect-ratio: 4/5; } }
+    /* Galerie en vitrines (zigzag + brillance) */
+    .showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 36px 28px; padding-bottom: 80px; }
+    .showcase .item:nth-child(even) { transform: translateY(80px); }
+    .vitrine {
+      position: relative; padding: 12px; border-radius: 6px;
+      background: linear-gradient(160deg, rgba(255,235,220,.10), rgba(255,235,220,.02) 40%, rgba(var(--glow), .06));
+      border: 1px solid rgba(255,225,205,.16);
+      box-shadow: inset 0 1px 0 rgba(255,240,230,.22), inset 0 0 30px rgba(var(--glow), .07), 0 30px 60px -30px rgba(0,0,0,.8), 0 0 50px -18px rgba(var(--glow), .45);
+      transition: transform .5s ease, box-shadow .5s ease;
+    }
+    .vitrine:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 rgba(255,240,230,.3), inset 0 0 30px rgba(var(--glow), .1), 0 40px 70px -30px rgba(0,0,0,.85), 0 0 70px -14px rgba(var(--glow), .6); }
+    .vitrine figure { position: relative; overflow: hidden; aspect-ratio: 3/4; border-radius: 3px; background: var(--surface-2); }
+    .vitrine img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+    .vitrine:hover img { transform: scale(1.04); }
+    /* reflet de vitre fixe */
+    .vitrine figure::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.03) 28%, transparent 45%); }
+    /* éclat de brillance qui traverse la vitre */
+    .vitrine figure::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 35%; z-index: 3; pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255,245,235,.38), transparent); transform: skewX(-18deg);
+      animation: shine 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 140%; } }
+    /* socle lumineux sous la vitrine */
+    .item .socle { height: 10px; margin: 0 10%; border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      background: radial-gradient(ellipse at top, rgba(var(--glow), .55), transparent 70%); filter: blur(4px); }
+    .vitrine figcaption { position: absolute; right: 10px; bottom: 8px; z-index: 4; font-size: .7rem; letter-spacing: .06em; color: #fff; opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+    @media (prefers-reduced-motion: reduce) { .vitrine figure::after { animation: none; display: none; } }
+    @media (max-width: 760px) {
+      .showcase { grid-template-columns: 1fr 1fr; gap: 20px 14px; padding-bottom: 56px; }
+      .showcase .item:nth-child(even) { transform: translateY(56px); }
+      .vitrine { padding: 7px; }
+    }
 
     /* Portfolio */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -341,11 +366,7 @@
         <div class="num">03<span>En images</span></div>
         <h2>Un peu de <em>moi</em></h2>
       </div>
-      <div class="gallery">
-        <figure><img src="images/moi-portrait.jpg" alt="Nasr-Designer dans une rue de Paris" style="object-position:50% 20%"></figure>
-        <figure><img src="images/moi-printemps.jpg" alt="Nasr-Designer devant le Printemps" style="object-position:50% 40%"><figcaption>Photo : @ynx_visual</figcaption></figure>
-        <figure><img src="images/moi-veste.jpg" alt="Nasr-Designer en veste en cuir" style="object-position:50% 20%"></figure>
-      </div>
+      <div class="showcase" id="vitrines"></div>
     </section>
 
     <!-- ===================== RÉALISATIONS ===================== -->
@@ -476,6 +497,26 @@
           <span class="visit">Voir le site</span>
         </div>
       </a>`).join("");
+
+    /* =========================================================
+       TES PHOTOS (vitrines) : ajoute une ligne pour chaque photo.
+       pos = cadrage (ex: "50% 20%" pour voir plus le haut)
+       ========================================================= */
+    const photos = [
+      { src: "images/moi-portrait.jpg",  alt: "Nasr-Designer dans une rue de Paris", pos: "50% 20%" },
+      { src: "images/moi-printemps.jpg", alt: "Nasr-Designer devant le Printemps",   pos: "50% 40%", credit: "Photo : @ynx_visual" },
+      { src: "images/moi-veste.jpg",     alt: "Nasr-Designer en veste en cuir",      pos: "50% 20%" }
+    ];
+    document.getElementById("vitrines").innerHTML = photos.map((p, i) => `
+      <div class="item">
+        <div class="vitrine">
+          <figure style="--d:${(i * 1.6).toFixed(1)}s">
+            <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
+            ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
+          </figure>
+        </div>
+        <div class="socle"></div>
+      </div>`).join("");
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
     const mailBtn = document.getElementById("mailBtn");
