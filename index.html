@@ -531,7 +531,7 @@
     </div>
     <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">
       <span class="ico"><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></span>
-      <span class="txt">Lancer la musique</span>
+      <span class="txt">Lancer mes musiques</span>
     </button>
   </div>
   <footer>
@@ -627,7 +627,7 @@
     let musicFrame = null, enLecture = false, piste = 0;
     const yt = func => musicFrame && musicFrame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
     const majBouton = () => {
-      musicBtn.querySelector(".txt").textContent = enLecture ? "Pause" : "Lancer la musique";
+      musicBtn.querySelector(".txt").textContent = enLecture ? "Pause" : "Lancer mes musiques";
       musicBtn.setAttribute("aria-pressed", String(enLecture));
       musicBtn.querySelector(".play").toggleAttribute("hidden", enLecture);
       musicBtn.querySelector(".pause").toggleAttribute("hidden", !enLecture);
