@@ -92,8 +92,7 @@
 
     /* Photo + 4 projecteurs */
     .stage { position: relative; isolation: isolate; width: 100%; max-width: 308px; justify-self: center; }
-    .stage .frame { position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--accent-2); z-index: 0; opacity: .6; }
-    .stage .photo { position: relative; z-index: 2; border-radius: 4px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(var(--glow), .55); }
+    .stage .photo { position: relative; z-index: 2; border-radius: 4px; overflow: hidden; box-shadow: 0 50px 70px -40px rgba(0,0,0,.85), 0 30px 90px -40px rgba(var(--glow), .5); animation: flotte 9s ease-in-out infinite; }
     .stage .photo img { display: block; width: 100%; height: auto; }
     /* Faisceaux de lumière qui partent du centre, derrière la photo */
     .hero > div:first-child { position: relative; z-index: 2; }
@@ -149,63 +148,24 @@
       .step::before { top: 6px; left: -4px; }
     }
 
-    /* ===== Galerie : une seule vitrine avec cadre doré ouvragé ===== */
-    .cabinet {
-      --t: 26px;                                   /* épaisseur du cadre */
-      position: relative; padding: var(--t); border-radius: 10px; margin: 0 6px;
-      background:
-        repeating-linear-gradient(92deg, rgba(30,14,4,.0) 0 7px, rgba(30,14,4,.16) 8px 9px, rgba(30,14,4,0) 10px 19px), /* veinage léger du bois */
-        linear-gradient(120deg, #3b2210 0%, #6b4220 14%, #a8723c 22%, #d9a86a 26%, #8a5a2c 34%, #4e2e15 46%, #95633a 58%, #cf9c5e 63%, #74482a 72%, #45280f 86%, #8b5c2e 100%);
-      
-      box-shadow: 0 0 0 1px #24130a, inset 0 1px 0 rgba(255,220,170,.35), inset 0 -2px 4px rgba(0,0,0,.45), 0 30px 80px -30px rgba(0,0,0,.9), 0 0 60px -24px rgba(200,130,70,.4);
-    }
-    /* moulures : filet intérieur + rang de perles */
-    .cabinet::before { content: ""; position: absolute; inset: calc(var(--t) - 4px); border-radius: 5px; border: 2px solid rgba(40,20,6,.8); box-shadow: 0 0 0 1px rgba(235,190,130,.4); pointer-events: none; z-index: 2; }
-    /* moulure : frise de spirales continue en relief */
-    .band { position: absolute; pointer-events: none; z-index: 1; background-size: var(--t) var(--t); filter: drop-shadow(0 1px 0 rgba(240,190,130,.22)); }
-    .band.top    { top: 0; left: var(--t); right: var(--t); height: var(--t); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'%3E%3Cg transform=''%3E%3Cg transform='translate(0.7 0.9)' opacity='.55'%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%23180b03' stroke-width='2.6' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%23180b03' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%232a1606' stroke-width='2.6' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%232a1606' stroke-width='2.6' stroke-linecap='round'/%3E%3Cg transform='translate(-0.5 -0.6)' opacity='.9'%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%23f0c48a' stroke-width='1' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%23f0c48a' stroke-width='1' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat-x; }
-    .band.bottom { bottom: 0; left: var(--t); right: var(--t); height: var(--t); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'%3E%3Cg transform='translate(0 40) scale(1 -1)'%3E%3Cg transform='translate(0.7 0.9)' opacity='.55'%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%23180b03' stroke-width='2.6' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%23180b03' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%232a1606' stroke-width='2.6' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%232a1606' stroke-width='2.6' stroke-linecap='round'/%3E%3Cg transform='translate(-0.5 -0.6)' opacity='.9'%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%23f0c48a' stroke-width='1' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%23f0c48a' stroke-width='1' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat-x; }
-    .band.left   { left: 0; top: var(--t); bottom: var(--t); width: var(--t); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'%3E%3Cg transform='translate(0 40) rotate(-90)'%3E%3Cg transform='translate(0.7 0.9)' opacity='.55'%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%23180b03' stroke-width='2.6' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%23180b03' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%232a1606' stroke-width='2.6' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%232a1606' stroke-width='2.6' stroke-linecap='round'/%3E%3Cg transform='translate(-0.5 -0.6)' opacity='.9'%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%23f0c48a' stroke-width='1' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%23f0c48a' stroke-width='1' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat-y; }
-    .band.right  { right: 0; top: var(--t); bottom: var(--t); width: var(--t); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'%3E%3Cg transform='translate(40 0) rotate(90)'%3E%3Cg transform='translate(0.7 0.9)' opacity='.55'%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%23180b03' stroke-width='2.6' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%23180b03' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%232a1606' stroke-width='2.6' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%232a1606' stroke-width='2.6' stroke-linecap='round'/%3E%3Cg transform='translate(-0.5 -0.6)' opacity='.9'%3E%3Cpath d='M0 32C12 32 12 10 24 10C36 10 34 32 40 32' fill='none' stroke='%23f0c48a' stroke-width='1' stroke-linecap='round'/%3E %3Cpath d='M24 10C30 10 33 17 29 21C26 24 21 21 23 17C24 15 27 15 27 18' fill='none' stroke='%23f0c48a' stroke-width='1' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat-y; }
-    /* ornements aux 4 coins */
-    .orn { position: absolute; width: 74px; height: 74px; z-index: 3; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(40,25,0,.6)); }
-    .orn.tl { top: -14px; left: -14px; }
-    .orn.tr { top: -14px; right: -14px; transform: scaleX(-1); }
-    .orn.bl { bottom: -14px; left: -14px; transform: scaleY(-1); }
-    .orn.br { bottom: -14px; right: -14px; transform: scale(-1, -1); }
-    /* la fenêtre : carreaux séparés par des montants dorés */
-    .glass {
-      position: relative; z-index: 0; border-radius: 3px; overflow: hidden;
-      background: linear-gradient(120deg, #3b2210, #8a5a2c 30%, #c8955a 45%, #6b4220 60%, #3b2210 85%);
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,.6);
-    }
-    /* reflet de lumière qui traverse toute la vitre */
-    .glass::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 45%; z-index: 4; pointer-events: none;
-      background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.05) 30%, rgba(255,250,240,.32) 48%, rgba(255,255,255,.5) 50%, rgba(255,250,240,.32) 52%, rgba(255,255,255,.05) 70%, transparent 100%);
-      transform: skewX(-18deg); mix-blend-mode: screen; animation: vitre 7s ease-in-out infinite; }
-    @keyframes vitre { 0%, 40% { left: -60%; } 100% { left: 130%; } }
-    .glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-      background: linear-gradient(120deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 22%, transparent 38%, transparent 66%, rgba(255,255,255,.08) 76%, rgba(255,255,255,.02) 80%, transparent 90%); }
-    .showcase { position: relative; z-index: 1; display: grid; gap: 8px; grid-template-rows: repeat(2, auto); grid-template-columns: repeat(var(--cols), 1fr); }
-    .pane { position: relative; overflow: hidden; aspect-ratio: 4/5; grid-column: var(--c); grid-row: var(--r);
-      background: radial-gradient(120% 90% at 30% 10%, #2a1a14 0%, #150d0a 65%, #0d0806 100%);
-      box-shadow: inset 0 0 0 1px rgba(40,25,5,.8), inset 0 0 24px rgba(0,0,0,.7); }
-    .pane::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-      background:
-        linear-gradient(125deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.03) 24%, transparent 40%, transparent 72%, rgba(255,255,255,.07) 86%, transparent 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 1px 0 0 rgba(255,255,255,.1); }
-    .pane img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
-    .pane:hover img { transform: scale(1.04); }
-    .pane figcaption { position: absolute; right: 10px; bottom: 8px; z-index: 3; font-size: .7rem; letter-spacing: .06em; color: #fff; opacity: .85; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
-    @media (prefers-reduced-motion: reduce) { .glass::before { animation: none; } .glass::before { display: none; } }
+    /* ===== Galerie : photos qui flottent, sans cadre ===== */
+    @keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .floating { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); padding-bottom: 80px; }
+    .floating figure { margin: 0; position: relative; }
+    .floating figure:nth-child(3n+2) { transform: translateY(80px); }
+    .floating figure:nth-child(3n+3) { transform: translateY(32px); }
+    .floating .ph { border-radius: 4px; overflow: hidden; aspect-ratio: 4/5;
+      box-shadow: 0 40px 50px -34px rgba(0,0,0,.9), 0 18px 60px -30px rgba(var(--glow), .35);
+      animation: flotte var(--d, 8s) ease-in-out var(--delai, 0s) infinite; }
+    .floating img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+    .floating figure:hover img { transform: scale(1.03); }
+    .floating figcaption { margin-top: 12px; font-size: .72rem; letter-spacing: .06em; color: var(--muted); }
     @media (max-width: 760px) {
-      .cabinet { --t: 16px; margin: 0; }
-      .orn { width: 48px; height: 48px; }
-      .orn.tl, .orn.tr { top: -10px; } .orn.bl, .orn.br { bottom: -10px; }
-      .orn.tl, .orn.bl { left: -10px; } .orn.tr, .orn.br { right: -10px; }
-      .showcase { gap: 6px; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
-      .pane { grid-column: var(--mc); grid-row: var(--mr); }
+      .floating { grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 48px; }
+      .floating figure:nth-child(3n+2), .floating figure:nth-child(3n+3) { transform: none; }
+      .floating figure:nth-child(even) { transform: translateY(48px); }
     }
+    @media (prefers-reduced-motion: reduce) { .floating .ph, .stage .photo { animation: none; } }
 
     /* Portfolio */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -263,40 +223,6 @@
     @media (max-width: 860px) { .contact { grid-template-columns: 1fr; padding: 56px 24px; margin-top: 88px; } }
     @media (max-width: 420px) { .socials a { flex-direction: column; gap: 2px; } }
 
-    /* Bouton musique (lecteur YouTube chargé seulement au clic) */
-    .music { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-    .music-btn { display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 12px; border-radius: 999px; border: 1px solid rgba(217,168,106,.45);
-      background: rgba(26,18,16,.92); color: var(--text); font: 500 .85rem Inter, sans-serif; cursor: pointer; box-shadow: 0 12px 30px -12px rgba(0,0,0,.8); backdrop-filter: blur(6px); }
-    .music-btn:hover { border-color: var(--accent-text); }
-    .music-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
-    .music-btn .ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
-    .music-btn .ico svg { width: 14px; height: 14px; }
-    .music-btn svg[hidden] { display: none; }
-    .music-btn[hidden] { display: none; }
-    .music-player { width: 200px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(217,168,106,.4); background: #000; box-shadow: 0 16px 40px -16px rgba(0,0,0,.9); }
-    .music-player { position: relative; }
-    .music-overlay { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
-    .music-overlay span { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(17,11,9,.75); opacity: 0; transition: opacity .2s;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='6.5' y='5' width='4' height='14' rx='1'/%3E%3Crect x='13.5' y='5' width='4' height='14' rx='1'/%3E%3C/svg%3E");
-      background-size: 18px; background-repeat: no-repeat; background-position: center; }
-    .music-overlay:hover span, .music-overlay:focus-visible span, .music-player.paused .music-overlay span { opacity: 1; }
-    .music-player.paused .music-overlay span { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5.5v13l11-6.5z'/%3E%3C/svg%3E"); }
-    .music-close { position: absolute; top: 4px; right: 4px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
-      background: rgba(17,11,9,.85); color: #fff; font: 600 16px/1 Inter, sans-serif; display: grid; place-items: center; cursor: pointer; padding: 0; }
-    .music-close:hover { background: var(--accent); border-color: var(--accent); }
-    .music-close:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-    .music-video { position: relative; aspect-ratio: 16/9; }
-    .music-video iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
-    .music-bar { display: flex; align-items: center; gap: 4px; padding: 5px 6px; background: #1a1210; border-top: 1px solid rgba(217,168,106,.25); }
-    .music-title { flex: 1; min-width: 0; font-size: .72rem; color: var(--text); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .music-skip { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 0; background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; }
-    .music-skip svg { width: 13px; height: 13px; }
-    .music-skip svg[hidden] { display: none; }
-    .music-pp { background: var(--accent); color: var(--on-accent); }
-    .music-pp:hover { background: var(--accent-text); }
-    .music-skip:hover { background: var(--accent); }
-    .music-skip:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
-    @media (max-width: 520px) { .music-btn .txt { display: none; } .music-btn { padding: 8px; } }
     footer { margin-top: 64px; border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 36px; color: var(--muted); font-size: .82rem; }
     footer .logo { font-size: 1.1rem; color: var(--text); }
@@ -346,7 +272,6 @@
       </div>
       <div class="stage">
         <span class="rays"></span>
-        <div class="frame"></div>
         <div class="photo"><img src="images/moi-paris-v2.jpg" alt="Nasr-Designer à Paris"></div>
       </div>
     </section>
@@ -416,30 +341,7 @@
       <div class="head">
         <h2>Un peu de <em>moi</em></h2>
       </div>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <defs>
-          <linearGradient id="or" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#45280f"/><stop offset=".3" stop-color="#b07a42"/><stop offset=".45" stop-color="#e2b37a"/>
-            <stop offset=".6" stop-color="#8a5a2c"/><stop offset="1" stop-color="#3b2210"/>
-          </linearGradient>
-          <g id="ornement" fill="url(#or)" stroke="#24130a" stroke-width=".8">
-            <circle cx="18" cy="18" r="10"/>
-            <circle cx="18" cy="18" r="4.5" fill="#e8bf8a"/>
-            <path d="M27 14 C42 10 52 18 64 13 C70 11 74 15 71 20 C68 24 62 21 64 17 C55 24 42 19 30 22 Z"/>
-            <path d="M14 27 C10 42 18 52 13 64 C11 70 15 74 20 71 C24 68 21 62 17 64 C24 55 19 42 22 30 Z"/>
-            <path d="M26 26 Q38 30 44 44 Q30 38 26 26 Z"/>
-            <circle cx="47" cy="47" r="3"/>
-          </g>
-        </defs>
-      </svg>
-      <div class="cabinet">
-        
-        <span class="band top"></span><span class="band bottom"></span><span class="band left"></span><span class="band right"></span>
-        <svg class="orn tl" viewBox="0 0 80 80" aria-hidden="true"><use href="#ornement"/></svg><svg class="orn tr" viewBox="0 0 80 80" aria-hidden="true"><use href="#ornement"/></svg><svg class="orn bl" viewBox="0 0 80 80" aria-hidden="true"><use href="#ornement"/></svg><svg class="orn br" viewBox="0 0 80 80" aria-hidden="true"><use href="#ornement"/></svg>
-        <div class="glass">
-          <div class="showcase" id="vitrines"></div>
-        </div>
-      </div>
+      <div class="floating" id="vitrines"></div>
     </section>
 
     <!-- ===================== RÉALISATIONS ===================== -->
@@ -517,23 +419,6 @@
     </section>
   </main>
 
-  <!-- Musique : petit lecteur YouTube (sans cookies), chargé seulement au clic -->
-  <div class="music" id="music">
-    <div class="music-player" id="musicPlayer" hidden>
-      <div class="music-video" id="musicVideo"><button class="music-overlay" id="musicOverlay" type="button" aria-label="Lecture ou pause"><span></span></button></div>
-      <div class="music-bar">
-        <button class="music-skip" id="musicPrev" type="button" aria-label="Son précédent"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.5" height="14" rx="1"/><path d="M19 5.5v13L8.5 12z"/></svg></button>
-        <button class="music-skip music-pp" id="musicPP" type="button" aria-label="Lecture ou pause"><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></button>
-        <span class="music-title" id="musicTitle" aria-live="polite"></span>
-        <button class="music-skip" id="musicNext" type="button" aria-label="Son suivant"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16.5" y="5" width="2.5" height="14" rx="1"/><path d="M5 5.5v13L15.5 12z"/></svg></button>
-      </div>
-      <button class="music-close" id="musicClose" type="button" aria-label="Fermer le lecteur et couper la musique">×</button>
-    </div>
-    <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">
-      <span class="ico"><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></span>
-      <span class="txt">Lancer mes musiques</span>
-    </button>
-  </div>
   <footer>
     <div class="wrap">
       <a href="#" class="logo">Nasr-<em>Designer</em></a>
@@ -588,7 +473,7 @@
       </a>`).join("");
 
     /* =========================================================
-       TES PHOTOS (vitrines) : ajoute une ligne pour chaque photo.
+       TES PHOTOS (galerie) : ajoute une ligne pour chaque photo.
        pos = cadrage (ex: "50% 20%" pour voir plus le haut)
        ========================================================= */
     const photos = [
@@ -599,95 +484,15 @@
       { src: "images/moi-balcon.jpg",    alt: "Nasr-Designer accoudé à une rambarde", pos: "35% 25%" },
       { src: "images/moi-ombre.jpg",     alt: "Portrait de Nasr-Designer dans l'ombre", pos: "55% 50%" }
     ];
-    // Fenêtre : 2 lignes, une colonne par photo, photos en zigzag (haut, bas, haut…)
-    // Sur téléphone : 2 colonnes, une ligne par photo, zigzag (gauche, droite, gauche…)
-    const vitrine = document.getElementById("vitrines");
-    vitrine.style.setProperty("--cols", photos.length);
-    vitrine.innerHTML = photos.map((p, i) => {
-      const haut = i % 2 === 0;
-      const photo = `<figure class="pane" style="--c:${i + 1};--r:${haut ? 1 : 2};--mc:${haut ? 1 : 2};--mr:${i + 1}">
-          <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
+    // Photos qui flottent doucement, chacune à son rythme
+    document.getElementById("vitrines").innerHTML = photos.map((p, i) => `
+        <figure>
+          <div class="ph" style="--d:${7 + (i % 3) * 1.5}s;--delai:-${i * 1.3}s">
+            <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
+          </div>
           ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
-        </figure>`;
-      const vide = `<div class="pane" style="--c:${i + 1};--r:${haut ? 2 : 1};--mc:${haut ? 2 : 1};--mr:${i + 1}"></div>`;
-      return photo + vide;
-    }).join("");
+        </figure>`).join("");
 
-    // Playlist « Un peu de moi, version musicale » : petit lecteur YouTube (sans cookies), chargé au clic
-    // Pour ajouter un son : ajoute une ligne { id: "identifiant YouTube", titre: "Titre — Artiste" }
-    const sons = [
-      { id: "ji1TIBybjp4", titre: "Golden Brown — The Stranglers" },
-      { id: "9F3dRooPpqg", titre: "Mal au cœur — Oddyel" },
-      { id: "PhxPYdBRgYs", titre: "One Track Mind — Naïka" }
-    ];
-    const musicBtn = document.getElementById("musicBtn");
-    const musicPlayer = document.getElementById("musicPlayer");
-    const musicVideo = document.getElementById("musicVideo");
-    const musicTitle = document.getElementById("musicTitle");
-    let musicFrame = null, enLecture = false, piste = 0;
-    const yt = func => musicFrame && musicFrame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
-    const majBouton = () => {
-      musicBtn.querySelector(".txt").textContent = enLecture ? "Pause" : "Lancer mes musiques";
-      musicBtn.setAttribute("aria-pressed", String(enLecture));
-      musicBtn.querySelector(".play").toggleAttribute("hidden", enLecture);
-      musicBtn.querySelector(".pause").toggleAttribute("hidden", !enLecture);
-      musicPlayer.classList.toggle("paused", !enLecture);
-      musicTitle.textContent = sons[piste].titre;
-      const pp = document.getElementById("musicPP");
-      pp.querySelector(".play").toggleAttribute("hidden", enLecture);
-      pp.querySelector(".pause").toggleAttribute("hidden", !enLecture);
-      musicBtn.hidden = !musicPlayer.hidden; // l'ovale disparaît tant que le lecteur est ouvert
-    };
-    const basculer = () => {
-      if (!musicFrame) {
-        const suite = sons.slice(1).map(s => s.id).join(",");
-        musicFrame = document.createElement("iframe");
-        musicFrame.src = "https://www.youtube-nocookie.com/embed/" + sons[0].id + "?autoplay=1&enablejsapi=1&controls=0&fs=0&disablekb=1&playsinline=1&rel=0&iv_load_policy=3&loop=1"
-          + (suite ? "&playlist=" + suite : "") + "&origin=" + encodeURIComponent(location.origin);
-        musicFrame.title = "Un peu de moi, version musicale — lecteur YouTube";
-        musicFrame.allow = "autoplay; encrypted-media";
-        musicFrame.referrerPolicy = "strict-origin-when-cross-origin";
-        musicFrame.tabIndex = -1;
-        // demande à YouTube de nous prévenir des changements (son en cours, lecture / pause)
-        musicFrame.addEventListener("load", () => musicFrame && musicFrame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "nasr" }), "*"));
-        musicVideo.prepend(musicFrame);
-        musicPlayer.hidden = false;
-        piste = 0;
-        enLecture = true;
-      } else {
-        enLecture = !enLecture;
-        yt(enLecture ? "playVideo" : "pauseVideo");
-      }
-      majBouton();
-    };
-    // Infos envoyées par le lecteur YouTube : son en cours et état lecture / pause
-    window.addEventListener("message", e => {
-      if (!musicFrame || e.source !== musicFrame.contentWindow || !/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
-      let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
-      const info = d && d.info;
-      if (!info || typeof info !== "object") return;
-      const vid = info.videoData && info.videoData.video_id;
-      const i = vid ? sons.findIndex(x => x.id === vid) : -1;
-      if (i >= 0) piste = i;
-      else if (Number.isInteger(info.playlistIndex) && sons[info.playlistIndex]) piste = info.playlistIndex;
-      if (info.playerState === 1) enLecture = true;
-      if (info.playerState === 2) enLecture = false;
-      majBouton();
-    });
-    musicBtn.addEventListener("click", basculer);
-    document.getElementById("musicPP").addEventListener("click", basculer);
-    document.getElementById("musicOverlay").addEventListener("click", basculer);
-    document.getElementById("musicNext").addEventListener("click", () => { yt("nextVideo"); enLecture = true; piste = (piste + 1) % sons.length; majBouton(); });
-    document.getElementById("musicPrev").addEventListener("click", () => { yt("previousVideo"); enLecture = true; piste = (piste - 1 + sons.length) % sons.length; majBouton(); });
-    // La croix retire le lecteur et coupe la musique
-    document.getElementById("musicClose").addEventListener("click", () => {
-      if (musicFrame) { musicFrame.remove(); musicFrame = null; }
-      musicPlayer.hidden = true;
-      enLecture = false; piste = 0;
-      majBouton();
-      musicBtn.hidden = false;
-      musicBtn.focus();
-    });
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
     const mailBtn = document.getElementById("mailBtn");
