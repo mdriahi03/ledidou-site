@@ -121,13 +121,17 @@
       50%      { opacity: 1;   transform: translate(-50%, -50%) rotate(4deg); }
     }
     @media (prefers-reduced-motion: reduce) { .rays { animation: none; } }
-    @media (max-width: 860px) { .rays { width: 300%; opacity: .7; } }
-    /* Mobile : titre, puis photo à droite avec ses effets, puis le texte à gauche */
+    @media (max-width: 860px) {
+      .rays { width: 560%; opacity: 1;
+        -webkit-mask-image: radial-gradient(ellipse 50% 36% at center, #000 18%, rgba(0,0,0,.7) 55%, transparent 100%);
+                mask-image: radial-gradient(ellipse 50% 36% at center, #000 18%, rgba(0,0,0,.7) 55%, transparent 100%); }
+    }
+    /* Mobile : titre, puis photo au centre avec ses rayons, puis le texte */
     @media (max-width: 860px) {
       .hero { gap: 0; }
       .hero > div:first-child { display: contents; }
       .hero h1 { order: 1; margin-bottom: 32px; }
-      .stage { order: 2; max-width: 240px; justify-self: end; margin: 0 12px 48px 0; }
+      .stage { order: 2; max-width: 250px; justify-self: center; margin: 24px auto 72px; }
       .hero .lead { order: 3; }
       .hero .btns { order: 4; }
       .hero .stats { order: 5; }
