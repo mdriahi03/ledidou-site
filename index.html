@@ -122,7 +122,16 @@
     }
     @media (prefers-reduced-motion: reduce) { .rays { animation: none; } }
     @media (max-width: 860px) { .rays { width: 300%; opacity: .7; } }
-    @media (max-width: 860px) { .stage { max-width: 260px; order: -1; justify-self: start; margin-left: 20px; } }
+    /* Mobile : titre, puis photo à droite avec ses effets, puis le texte à gauche */
+    @media (max-width: 860px) {
+      .hero { gap: 0; }
+      .hero > div:first-child { display: contents; }
+      .hero h1 { order: 1; margin-bottom: 32px; }
+      .stage { order: 2; max-width: 240px; justify-self: end; margin: 0 12px 48px 0; }
+      .hero .lead { order: 3; }
+      .hero .btns { order: 4; }
+      .hero .stats { order: 5; }
+    }
 
     /* ================= Sections ================= */
     section.block { padding: 104px 0 0; }
