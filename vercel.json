@@ -43,5 +43,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nasr-designer.vercel.app"
+        }
+      ],
+      "destination": "https://www.nasr-designer.com/:path*",
+      "permanent": true
+    }
   ]
 }
