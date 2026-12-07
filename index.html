@@ -207,6 +207,9 @@
     .toile-or img { box-shadow: 0 0 0 3px #3b2a0c; }
     .toile-cadre-noir { padding: clamp(8px, 1.2vw, 12px); background: #151110; border: 3px solid #050404; box-shadow: 0 40px 50px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(242,232,222,.12); }
     .toile-cadre-noir img { box-shadow: 4px 4px 0 #3a302a; }
+    .signature { margin: 8px 0 0; text-align: right; font-family: "Patrick Hand", cursive; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1; color: var(--accent-text); }
+    .signature::after { content: ""; display: block; width: min(320px, 70%); height: 14px; margin: 4px 0 0 auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14 C60 4 130 4 196 10' fill='none' stroke='%23b8432f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+    .signature { rotate: -3deg; transform-origin: 100% 50%; padding-right: 10px; }
     /* Le Didou peint devant la toile sur chevalet */
     .floating .ph .didou-peintre { width: 50%; aspect-ratio: auto; object-fit: contain; box-shadow: none; }
     .didou-peintre { position: absolute; z-index: 2; left: -12%; bottom: 0; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-peint 2.4s ease-in-out infinite; }
@@ -433,6 +436,7 @@
         <h2>Un peu de <em>moi</em></h2>
       </div>
       <div class="floating" id="vitrines"></div>
+      <p class="signature">Je suis BG en vrai</p>
     </section>
 
     <!-- ===================== RÉALISATIONS ===================== -->
