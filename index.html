@@ -189,18 +189,34 @@
     .floating figure { margin: 0; position: relative; }
     .floating figure:nth-child(3n+2) { transform: translateY(80px); }
     .floating figure:nth-child(3n+3) { transform: translateY(32px); }
-    .floating .ph { border-radius: 4px; overflow: hidden; aspect-ratio: 4/5;
+    .floating .ph { position: relative;
       box-shadow: 0 40px 50px -34px rgba(0,0,0,.9), 0 18px 60px -30px rgba(var(--glow), .35);
       animation: flotte var(--d, 8s) ease-in-out var(--delai, 0s) infinite; }
-    .floating img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
-    .floating figure:hover img { transform: scale(1.03); }
-    .floating figcaption { margin-top: 12px; font-size: .72rem; letter-spacing: .06em; color: var(--muted); }
+    .floating img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .floating figcaption { margin-top: 16px; font-size: .74rem; letter-spacing: .04em; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+    .floating figcaption strong { font-family: Fraunces, serif; font-style: italic; font-weight: 400; font-size: 1.05rem; letter-spacing: 0; color: var(--text); }
+    /* Les cadres : chaque photo est une œuvre différente */
+    .oeuvre-or { padding: clamp(10px, 1.6vw, 18px); background: linear-gradient(135deg, #8a6a24, #f1d27a 22%, #a8842f 45%, #f6dc8c 62%, #8f6d26 85%, #d9b560); box-shadow: inset 0 0 0 3px #5f4614, inset 0 0 0 6px #e8c86c, 0 40px 50px -30px rgba(0,0,0,.95); }
+    .oeuvre-or img { box-shadow: 0 0 0 3px #3b2a0c; }
+    .oeuvre-polaroid { padding: 10px 10px 46px; background: #fbf8f1; rotate: -2.2deg; box-shadow: 0 30px 40px -26px rgba(0,0,0,.9); }
+    .oeuvre-papier { padding: clamp(14px, 2.4vw, 26px); background: #f4eee2; border: 7px solid #1c1a19; box-shadow: 0 40px 50px -30px rgba(0,0,0,.95); }
+    .oeuvre-scotch { rotate: 1.6deg; box-shadow: 0 30px 40px -26px rgba(0,0,0,.9); }
+    .oeuvre-scotch::before, .oeuvre-affiche::before, .oeuvre-affiche::after { content: ""; position: absolute; z-index: 1; height: 26px; background: rgba(238,226,196,.72); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+    .oeuvre-scotch::before { top: -11px; left: 33%; width: 34%; rotate: -3deg; }
+    .oeuvre-pop { padding: 6px; background: #fff; box-shadow: 0 40px 50px -30px rgba(0,0,0,.95); }
+    .oeuvre-affiche { padding: 10px; background: #f2e8de; rotate: -1.2deg; box-shadow: 0 30px 40px -26px rgba(0,0,0,.9); }
+    .oeuvre-affiche::before { top: -6px; left: -18px; width: 70px; rotate: -38deg; }
+    .oeuvre-affiche::after { top: -6px; right: -18px; width: 70px; rotate: 38deg; }
+    /* Le Didou peintre, à côté du titre */
+    .head-atelier { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .didou-pinceau { width: clamp(96px, 12vw, 150px); height: auto; flex: none; margin-bottom: -24px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 4s ease-in-out infinite; }
+    @keyframes didou-balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @media (max-width: 760px) {
       .floating { grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 48px; }
       .floating figure:nth-child(3n+2), .floating figure:nth-child(3n+3) { transform: none; }
       .floating figure:nth-child(even) { transform: translateY(48px); }
     }
-    @media (prefers-reduced-motion: reduce) { .floating .ph, .stage .photo { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .floating .ph, .stage .photo, .didou-pinceau, .didou-crayon { animation: none; } }
 
     /* Portfolio */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -220,6 +236,11 @@
     @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
 
     /* ================= Animations réalisées ================= */
+    /* Grosse bulle de BD qui contient les animations, et le Didou qui l'a dessinée */
+    .bulle-wrap { position: relative; padding-bottom: clamp(150px, 18vw, 210px); }
+    .bulle-anims { position: relative; background: var(--surface-2); border: 4px solid var(--text); border-radius: clamp(28px, 4vw, 56px); padding: clamp(16px, 3vw, 36px); }
+    .bulle-anims .queue { position: absolute; right: clamp(120px, 15vw, 180px); bottom: -58px; width: 72px; height: 62px; overflow: visible; }
+    .didou-crayon { position: absolute; right: clamp(4px, 3vw, 40px); bottom: 0; width: clamp(100px, 13vw, 150px); height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 4.6s ease-in-out infinite; }
     .anims { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; align-items: stretch; }
     .anim { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
     .anim .card-body { padding: 22px 22px 24px; }
@@ -406,8 +427,9 @@
 
     <!-- ===================== EN IMAGES ===================== -->
     <section id="photos" class="block reveal">
-      <div class="head">
+      <div class="head head-atelier">
         <h2>Un peu de <em>moi</em></h2>
+        <img class="didou-pinceau" src="images/logo/le-didou-pinceau.png" alt="Le Didou, pinceau à la main, a peint ces portraits" width="300" height="479" loading="lazy">
       </div>
       <div class="floating" id="vitrines"></div>
     </section>
@@ -425,6 +447,8 @@
       <div class="head">
         <h2>Les animations que j'ai <em>réalisées</em></h2>
       </div>
+      <div class="bulle-wrap">
+      <div class="bulle-anims">
       <div class="anims">
         <article class="anim">
           <div class="scene-od" id="sceneOd">
@@ -461,6 +485,10 @@
             <div class="tags"><span>Animation</span><span>Vidéo</span><span>Club</span></div>
           </div>
         </article>
+      </div>
+      <svg class="queue" viewBox="0 0 72 62" aria-hidden="true"><path d="M0 0 L70 58 L52 0 Z" fill="#221714"/><path d="M1 0 L70 58 L52 0" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="2" y="-4" width="48" height="6" fill="#221714"/></svg>
+      </div>
+      <img class="didou-crayon" src="images/logo/le-didou-crayon.png" alt="Le Didou, la mascotte, tient son crayon : c'est lui qui a tout dessiné" width="290" height="480" loading="lazy">
       </div>
     </section>
 
@@ -630,20 +658,20 @@
        pos = cadrage (ex: "50% 20%" pour voir plus le haut)
        ========================================================= */
     const photos = [
-      { src: "images/moi-portrait.jpg",  alt: "Nasr-Designer dans une rue de Paris", pos: "50% 20%" },
-      { src: "images/moi-printemps.jpg", alt: "Nasr-Designer devant le Printemps",   pos: "50% 40%", credit: "Photo : @ynx_visual" },
-      { src: "images/moi-veste.jpg",     alt: "Nasr-Designer en veste en cuir",      pos: "50% 20%" },
-      { src: "images/moi-seine.jpg",     alt: "Nasr-Designer au bord de la Seine",   pos: "50% 45%" },
-      { src: "images/moi-balcon.jpg",    alt: "Nasr-Designer accoudé à une rambarde", pos: "35% 25%" },
-      { src: "images/moi-ombre.jpg",     alt: "Portrait de Nasr-Designer dans l'ombre", pos: "55% 50%" }
+      { src: "images/art/huile.jpg",       style: "or",       titre: "Le Parisien",   tech: "Huile sur toile",              alt: "Portrait de Nasr-Designer dans une rue de Paris, façon peinture à l'huile" },
+      { src: "images/art/polaroid.jpg",    style: "polaroid", titre: "Printemps",     tech: "Polaroïd · photo @ynx_visual", alt: "Nasr-Designer devant le Printemps, en polaroïd" },
+      { src: "images/art/crayon.jpg",      style: "papier",   titre: "En cuir",       tech: "Mine de plomb sur papier",     alt: "Nasr-Designer en veste en cuir, dessiné au crayon" },
+      { src: "images/art/aquarelle.jpg",   style: "scotch",   titre: "Bord de Seine", tech: "Aquarelle",                    alt: "Nasr-Designer au bord de la Seine, à l'aquarelle" },
+      { src: "images/art/pop.jpg",         style: "pop",      titre: "Balcon ×4",     tech: "Pop art",                      alt: "Nasr-Designer accoudé à une rambarde, quatre fois en pop art" },
+      { src: "images/art/serigraphie.jpg", style: "affiche",  titre: "Dans l'ombre",  tech: "Sérigraphie deux tons",        alt: "Portrait de Nasr-Designer dans l'ombre, en sérigraphie" }
     ];
-    // Photos qui flottent doucement, chacune à son rythme
+    // Chaque photo devient une œuvre différente, avec son cartel comme au musée
     document.getElementById("vitrines").innerHTML = photos.map((p, i) => `
         <figure>
-          <div class="ph" style="--d:${7 + (i % 3) * 1.5}s;--delai:-${i * 1.3}s">
-            <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
+          <div class="ph oeuvre-${p.style}" style="--d:${7 + (i % 3) * 1.5}s;--delai:-${i * 1.3}s">
+            <img src="${p.src}" alt="${p.alt}" width="640" height="800" loading="lazy">
           </div>
-          ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
+          <figcaption><strong>${p.titre}</strong>${p.tech}</figcaption>
         </figure>`).join("");
 
 
