@@ -79,8 +79,8 @@
     .logo { font-family: Fraunces, serif; font-size: 1.35rem; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
     .logo em { color: var(--accent-text); }
     .logo { display: inline-flex; align-items: center; gap: 9px; }
-    .logo-perso { height: 36px; width: auto; flex: none; }
-    footer .logo-perso { height: 28px; }
+    .logo-perso { height: 56px; width: auto; flex: none; margin: -10px 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+    footer .logo-perso { height: 46px; margin: 0; }
     .links { display: flex; gap: 30px; list-style: none; align-items: center; }
     .links a { text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
     .links a:hover { color: var(--text); }
@@ -296,7 +296,9 @@
     .offer.star { background: var(--surface-2); box-shadow: inset 0 3px 0 var(--accent); }
     .offer .badge { align-self: flex-start; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); font-weight: 600; }
     .offer h3 { font-size: 1.6rem; }
-    .offer .price { font-family: Fraunces, serif; font-size: 2.6rem; line-height: 1; }
+    .offer .sous { color: var(--muted); font-size: .93rem; line-height: 1.55; }
+    .offer .price { font-family: Fraunces, serif; font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--accent-text); }
+    .head-intro { color: var(--muted); max-width: 40em; margin-top: 14px; font-size: 1.05rem; }
     .offer .price small { font-family: Inter, sans-serif; font-size: .78rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; }
     .offer ul { list-style: none; color: var(--muted); font-size: .93rem; flex: 1; border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
     .offer li { padding-left: 20px; position: relative; }
@@ -347,7 +349,7 @@
 
   <header>
     <nav class="wrap">
-      <a href="#" class="logo"><img src="/images/logo/le-didou-tete.png" alt="" width="34" height="36" class="logo-perso"><span>Nasr-<em>Designer</em></span></a>
+      <a href="#" class="logo"><img src="/images/logo/le-didou-logo.png" alt="" width="91" height="150" class="logo-perso"><span>Nasr-<em>Designer</em></span></a>
       <ul class="links">
         <li class="hide-md"><a href="#apropos">À propos</a></li>
         <li class="hide-md"><a href="#methode">Méthode</a></li>
@@ -512,49 +514,63 @@
     <!-- ===================== OFFRES ===================== -->
     <section id="offres" class="block reveal">
       <div class="head">
-        <h2>Mes <em>tarifs</em></h2>
+        <h2>Mes <em>offres</em></h2>
+        <p class="head-intro">Chaque projet est différent, alors je ne mets pas de prix tout fait. Dis-moi ce que tu veux construire et je te fais un devis gratuit, sur mesure.</p>
       </div>
       <div class="offers">
         <div class="offer">
           <span class="badge placeholder">—</span>
-          <h3>Site artiste</h3>
-          <div class="price">300 €<small>à partir de</small></div>
+          <h3>Landing page</h3>
+          <p class="sous">Un site sur une seule page (one-page), pensé pour présenter un artiste, un projet ou une sortie et donner envie d'agir tout de suite.</p>
+          <div class="price">Prix sur devis</div>
           <ul>
-            <li>Une page à ton image</li>
-            <li>Bio, sons, clips</li>
-            <li>Liens Spotify, Apple Music, Deezer, YouTube</li>
-            <li>Tes réseaux et ton contact</li>
-            <li>Adapté au téléphone</li>
+            <li>Design sur mesure à ton image (UI/UX)</li>
+            <li>Sections bio, projets, sons, clips, dates</li>
+            <li>Intégration des lecteurs Spotify, Apple Music, Deezer et YouTube</li>
+            <li>Boutons d'action (écouter, réserver, me contacter)</li>
+            <li>Animations et effets au défilement</li>
+            <li>Responsive : téléphone, tablette et ordinateur</li>
+            <li>Référencement de base (SEO) et aperçu soigné quand le lien est partagé</li>
+            <li>Mise en ligne, nom de domaine et HTTPS</li>
           </ul>
           <a href="#contact" class="btn">Demander un devis</a>
         </div>
         <div class="offer star">
           <span class="badge">Le plus demandé</span>
-          <h3>Site complet</h3>
-          <div class="price">500 €<small>à partir de</small></div>
+          <h3>Site vitrine multipage</h3>
+          <p class="sous">Un site complet avec plusieurs pages, pour un club, un coach, une marque, un commerce ou un collectif.</p>
+          <div class="price">Prix sur devis</div>
           <ul>
-            <li>Plusieurs parties (planning, tarifs, équipe…)</li>
+            <li>Arborescence sur mesure : accueil, services, planning, tarifs, équipe, galerie, contact…</li>
+            <li>Design sur mesure (UI/UX) et identité visuelle respectée</li>
+            <li>Intro animée ou vidéo, animations et transitions</li>
             <li>Galerie photos et vidéos</li>
-            <li>Formulaire de contact</li>
-            <li>Pour les clubs, coachs, collectifs, commerces</li>
-            <li>Adapté au téléphone</li>
+            <li>Formulaire de contact et boutons d'appel, WhatsApp, itinéraire</li>
+            <li>Référencement local (SEO) pour ressortir sur Google dans ta ville</li>
+            <li>Site rapide, accessible et responsive</li>
+            <li>Mentions légales et page de confidentialité (RGPD)</li>
+            <li>Mise en ligne, nom de domaine et HTTPS</li>
           </ul>
           <a href="#contact" class="btn primary">Demander un devis <span class="arrow">→</span></a>
         </div>
         <div class="offer">
-          <span class="badge placeholder">—</span>
-          <h3>Suivi mensuel</h3>
-          <div class="price">25 €<small>/ mois</small></div>
+          <span class="badge">Abonnement mensuel</span>
+          <h3>Maintenance &amp; évolutions</h3>
+          <p class="sous">Ton site évolue avec toi : tu m'envoies ce que tu veux changer, je m'en occupe.</p>
+          <div class="price">Prix sur devis</div>
           <ul>
-            <li>J'ajoute tes nouveaux sons et clips</li>
-            <li>J'annonce tes concerts et événements</li>
-            <li>Petites retouches quand tu veux</li>
-            <li>Ton site reste à jour</li>
+            <li>Mises à jour de contenu : textes, photos, vidéos, dates, tarifs, planning</li>
+            <li>Ajout de tes nouveaux sons, clips et projets</li>
+            <li>Nouvelles sections ou nouvelles pages</li>
+            <li>Retouches de design et nouvelles animations</li>
+            <li>Corrections et vérifications sur tous les écrans</li>
+            <li>Suivi du référencement et de la vitesse du site</li>
+            <li>Je reste joignable et j'interviens rapidement</li>
           </ul>
           <a href="#contact" class="btn">En parler ensemble</a>
         </div>
       </div>
-      <p class="offers-note">Nom de domaine (ex. tonnom.fr) en plus, environ 10 à 15 € par an. Modification ponctuelle sans suivi : 30 €. Devis gratuit.</p>
+      <p class="offers-note">Aussi à la carte : animation ou intro vidéo pour ton site, mascotte et visuels, refonte d'un site existant. Le devis est gratuit et sans engagement.</p>
     </section>
 
     <!-- ===================== CONTACT ===================== -->
@@ -578,7 +594,7 @@
 
   <footer>
     <div class="wrap">
-      <a href="#" class="logo"><img src="/images/logo/le-didou-tete.png" alt="" width="34" height="36" class="logo-perso"><span>Nasr-<em>Designer</em></span></a>
+      <a href="#" class="logo"><img src="/images/logo/le-didou-logo.png" alt="" width="91" height="150" class="logo-perso"><span>Nasr-<em>Designer</em></span></a>
       <span>© <span id="annee"></span> Nasr-Designer · Création de sites web · Saint-Denis / Paris</span>
     </div>
     <nav class="legal" aria-label="Informations légales">
