@@ -148,6 +148,13 @@
     .head { margin-bottom: 48px; }
     .recit { max-width: 62ch; margin-top: 16px; color: var(--muted); font-size: 1.02rem; }
     .head h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); max-width: 16em; }
+    /* Qui suis-je ? : la question dans une bulle au-dessus du Didou */
+    .head-question { display: flex; align-items: flex-start; gap: clamp(4px, 1vw, 14px); }
+    .didou-question { flex: none; width: clamp(88px, 10vw, 128px); height: auto; margin-top: clamp(46px, 5.5vw, 70px); filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+    .bulle-question { position: relative; background: var(--text); color: #160f0d; border-radius: 999px; padding: .32em 1em .42em; box-shadow: 0 18px 30px -18px rgba(0,0,0,.8); }
+    .bulle-question h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); color: #160f0d; white-space: nowrap; }
+    .bulle-question h2 em { color: var(--accent); }
+    .queue-q { position: absolute; left: 10%; bottom: -34px; width: 44px; height: 38px; }
     @media (max-width: 760px) { .head { margin-bottom: 36px; } section.block { padding-top: 80px; } }
 
     /* À propos */
@@ -210,6 +217,13 @@
     .signature { margin: 8px 0 0; text-align: right; font-family: "Patrick Hand", cursive; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1; color: var(--accent-text); }
     .signature::after { content: ""; display: block; width: min(320px, 70%); height: 14px; margin: 4px 0 0 auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14 C60 4 130 4 196 10' fill='none' stroke='%23b8432f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
     .signature { rotate: -3deg; transform-origin: 100% 50%; padding-right: 10px; }
+    /* Le Didou sourire qui brille, sous la signature */
+    .sourire-wrap { position: relative; width: clamp(92px, 10vw, 130px); margin: 18px 6px 0 auto; }
+    .didou-sourire { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); }
+    .eclat { position: absolute; left: 69%; top: 75%; width: 17%; translate: -50% -50%; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(255,236,170,.9)); animation: eclat 2.6s ease-in-out infinite; }
+    @keyframes eclat { 0%, 62%, 100% { transform: scale(.35) rotate(0deg); opacity: 0; } 72% { transform: scale(1) rotate(45deg); opacity: 1; } 84% { transform: scale(.7) rotate(90deg); opacity: .85; } }
+    #photos.show .sourire-wrap { animation: sourire-pop .7s cubic-bezier(.34,1.56,.64,1) .5s both; }
+    @keyframes sourire-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
     /* Le Didou peint devant la toile sur chevalet */
     .floating .ph .didou-peintre { width: 50%; aspect-ratio: auto; object-fit: contain; box-shadow: none; }
     .didou-peintre { position: absolute; z-index: 2; left: -12%; bottom: 0; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-peint 2.4s ease-in-out infinite; }
@@ -221,7 +235,7 @@
       .floating figure:nth-child(even) { transform: translateY(48px); }
       .didou-peintre { left: -4%; }
     }
-    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-peintre, .didou-crayon { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-peintre, .didou-crayon, .eclat, #photos.show .sourire-wrap { animation: none; } .eclat { opacity: 1; transform: scale(.8); } }
 
     /* Portfolio */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -374,8 +388,12 @@
 
     <!-- ===================== À PROPOS ===================== -->
     <section id="apropos" class="block reveal">
-      <div class="head">
-        <h2>Qui <em>suis-je</em>&nbsp;?</h2>
+      <div class="head head-question">
+        <img class="didou-question" src="images/logo/le-didou-question.png" alt="Le Didou se gratte la tête en se demandant qui je suis" width="263" height="600">
+        <div class="bulle-question">
+          <h2>Qui <em>suis-je</em>&nbsp;?</h2>
+          <svg class="queue-q" viewBox="0 0 60 50" aria-hidden="true"><path d="M14 0 L0 48 L44 0 Z" fill="#f2e8de"/></svg>
+        </div>
       </div>
       <div class="about">
         <div>
@@ -437,6 +455,10 @@
       </div>
       <div class="floating" id="vitrines"></div>
       <p class="signature">Je suis BG en vrai</p>
+      <div class="sourire-wrap">
+        <img class="didou-sourire" src="images/logo/le-didou-sourire.png" alt="Le Didou avec un grand sourire qui brille" width="330" height="360" loading="lazy">
+        <svg class="eclat" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C21.5 14 26 18.5 40 20 C26 21.5 21.5 26 20 40 C18.5 26 14 21.5 0 20 C14 18.5 18.5 14 20 0 Z" fill="#fff"/></svg>
+      </div>
     </section>
 
     <!-- ===================== RÉALISATIONS ===================== -->
