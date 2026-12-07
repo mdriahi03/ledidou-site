@@ -203,11 +203,12 @@
     .didou-anim.gauche .sens { transform: scaleX(-1); }
     .didou-anim img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; }
     .didou-anim.marche img { animation: didou-marche .32s ease-in-out infinite alternate; }
-    .didou-anim.peint img { animation: didou-coup .45s ease-in-out infinite alternate; }
+    .didou-anim.peint img { animation: didou-coup .22s ease-in-out infinite alternate; }
     @keyframes didou-marche { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
     @keyframes didou-coup { from { transform: rotate(-2deg); } to { transform: rotate(4deg) translateY(-3px); } }
     .goutte { position: absolute; z-index: 2; pointer-events: none; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
     .goutte.vue { transform: scale(1); }
+    .vol { position: absolute; z-index: 4; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; pointer-events: none; margin: -4px 0 0 -4px; box-shadow: inset -2px -2px 0 rgba(0,0,0,.18); }
     /* Le Didou peint devant la toile sur chevalet */
     @keyframes didou-balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @media (max-width: 760px) {
@@ -611,9 +612,7 @@
             <span class="adresse">Mon adresse e-mail</span>
           </a>
           <ul class="socials">
-            <li><a href="https://www.instagram.com/nasr_designer_" target="_blank" rel="noopener"><span>Instagram perso</span><span class="pseudo"><svg class="insta" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>@nasr_designer_</span></a></li>
-            <li><a href="https://www.instagram.com/gearless_moe" target="_blank" rel="noopener"><span>Combattant</span><span class="pseudo"><svg class="insta" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>@gearless_moe</span></a></li>
-            <li><a href="https://www.instagram.com/gearless_moe_coaching" target="_blank" rel="noopener"><span>Coaching</span><span class="pseudo"><svg class="insta" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>@gearless_moe_coaching</span></a></li>
+            <li><a href="https://www.instagram.com/nasr_designer_" target="_blank" rel="noopener"><span>Insta</span><span class="pseudo"><svg class="insta" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>@nasr_designer_</span></a></li>
           </ul>
         </div>
       </div>
@@ -772,8 +771,24 @@
       let pos = placeDevant(0), actuelle = 0;
       const poser = p => { pos = p; didou.style.transform = `translate(${p.x}px, ${p.y}px)`; };
       poser(pos);
-      const eclabousser = i => {
-        const t = boite(toiles[i]);
+      // une goutte qui vole en arc de cercle (x0,y0) -> (x1,y1)
+      const voler = (x0, y0, x1, y1, coul, taille, duree) => {
+        const v = document.createElement("div");
+        v.className = "vol";
+        v.style.cssText = `left:${x0}px;top:${y0}px;width:${taille}px;height:${taille}px;background:${coul}`;
+        vitrines.appendChild(v);
+        const dx = x1 - x0, dy = y1 - y0, haut = -Math.max(30, Math.abs(dx) * 0.45);
+        const anim = v.animate([
+          { transform: "translate(0,0) scale(.6)", opacity: 1 },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 + haut}px) scale(1.15)`, opacity: 1, offset: .5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(.8)`, opacity: .95 }
+        ], { duration: duree, easing: "cubic-bezier(.3,.6,.5,1)" });
+        anim.finished.then(() => v.remove());
+        return anim.finished;
+      };
+      const eclabousser = (i, sansVol) => {
+        const t = boite(toiles[i]), img = boite(toiles[i].querySelector("img"));
+        const cx = img.x + img.w / 2, cy = img.y + img.h / 2;
         const nb = 8 + Math.floor(hasard() * 4);
         for (let k = 0; k < nb; k++) {
           // autour de la toile : bords, sol du chevalet, un peu sur le cadre
@@ -783,41 +798,58 @@
           else if (cote === 1) { x = t.x + t.w - taille * 0.5 - hasard() * t.w * 0.15; y = t.y + hasard() * t.h * 0.7; }
           else if (cote === 2) { x = t.x + hasard() * (t.w - taille); y = t.y + t.h - taille * (0.4 + hasard() * 0.5); }
           else { x = t.x + hasard() * (t.w - taille); y = t.y - taille * 0.45; }
-          const g = tache(taille, couleurs[Math.floor(hasard() * couleurs.length)]);
+          const coul = couleurs[Math.floor(hasard() * couleurs.length)];
+          const g = tache(taille, coul);
           g.style.left = x + "px"; g.style.top = y + "px";
           vitrines.appendChild(g);
-          setTimeout(() => g.classList.add("vue"), 60 + k * 90);
+          if (sansVol) { g.classList.add("vue"); continue; }
+          // la goutte part du centre de la toile, vole, et s'écrase en tache
+          setTimeout(() => voler(cx, cy, x + taille / 2, y + taille / 2, coul, Math.max(8, taille * 0.18), 420 + hasard() * 220)
+            .then(() => g.classList.add("vue")), k * 45);
         }
       };
-      if (calme) { vitrines.classList.add("fini"); toiles.forEach((_, i) => eclabousser(i)); return; }
+      if (calme) { vitrines.classList.add("fini"); toiles.forEach((_, i) => eclabousser(i, true)); return; }
       const attendre = ms => new Promise(r => setTimeout(r, ms));
       const marcher = async i => {
         const cible = placeDevant(i), dist = Math.hypot(cible.x - pos.x, cible.y - pos.y);
         if (dist < 2) return;
         didou.classList.toggle("gauche", cible.x < pos.x - 4);
         didou.classList.add("marche");
-        const duree = Math.max(450, dist / 0.6);
+        const duree = Math.max(350, dist / 0.95);
         await didou.animate([{ transform: `translate(${pos.x}px, ${pos.y}px)` }, { transform: `translate(${cible.x}px, ${cible.y}px)` }], { duration: duree, easing: "ease-in-out", fill: "forwards" }).finished;
         poser(cible); didou.getAnimations().forEach(a => a.cancel());
         didou.classList.remove("marche", "gauche");
-        await attendre(150);
+        await attendre(80);
       };
+      // la photo apparaît depuis le milieu de la toile, en tache de peinture qui s'étale
       const peindre = i => new Promise(fin => {
-        const img = toiles[i].querySelector("img"), bandes = 5, duree = 1700, t0 = performance.now();
+        const img = toiles[i].querySelector("img"), duree = 1050, t0 = performance.now(), graineT = hasard() * 6.28;
+        const zone = boite(img); let dernier = 0;
         didou.classList.add("peint");
         const pas = now => {
-          const p = Math.min(1, (now - t0) / duree), f = p * bandes, k = Math.min(bandes - 1, Math.floor(f)), w = (f - k) * 100;
-          const y0 = k / bandes * 100, y1 = (k + 1) / bandes * 100;
-          img.style.clipPath = p >= 1 ? "none" : (k % 2 === 0
-            ? `polygon(0 0, 100% 0, 100% ${y0}%, ${w}% ${y0}%, ${w}% ${y1}%, 0 ${y1}%)`
-            : `polygon(0 0, 100% 0, 100% ${y1}%, ${100 - w}% ${y1}%, ${100 - w}% ${y0}%, 0 ${y0}%)`);
+          const p = Math.min(1, (now - t0) / duree), e = 1 - Math.pow(1 - p, 2.2), pts = [];
+          for (let k = 0; k < 40; k++) {
+            const a = k / 40 * Math.PI * 2;
+            const bruit = 1 + 0.2 * Math.sin(3 * a + graineT + p * 4) + 0.12 * Math.sin(7 * a - graineT * 2 + p * 6) + 0.06 * Math.sin(13 * a + p * 9);
+            const r = e * 92 * bruit;
+            pts.push(`${(50 + Math.cos(a) * r).toFixed(1)}% ${(50 + Math.sin(a) * r * 0.85).toFixed(1)}%`);
+          }
+          img.style.clipPath = p >= 1 ? "none" : `polygon(${pts.join(",")})`;
+          // pendant qu'il peint, des petites gouttes s'envolent du bord de la tache
+          if (now - dernier > 70 && p < 0.95) {
+            dernier = now;
+            const a = hasard() * Math.PI * 2, r = e * 0.42;
+            const x0 = zone.x + zone.w * (0.5 + Math.cos(a) * r), y0 = zone.y + zone.h * (0.5 + Math.sin(a) * r * 0.85);
+            const d = 40 + hasard() * 70;
+            voler(x0, y0, x0 + Math.cos(a) * d, y0 + Math.sin(a) * d + 30, couleurs[Math.floor(hasard() * couleurs.length)], 4 + hasard() * 6, 380 + hasard() * 200);
+          }
           if (p < 1) requestAnimationFrame(pas); else { toiles[i].classList.add("peinte"); didou.classList.remove("peint"); eclabousser(i); fin(); }
         };
         requestAnimationFrame(pas);
       });
       let lance = false;
       const atelier = async () => {
-        for (let i = 0; i < toiles.length; i++) { await marcher(i); actuelle = i; await peindre(i); await attendre(350); }
+        for (let i = 0; i < toiles.length; i++) { await marcher(i); actuelle = i; await peindre(i); await attendre(200); }
         vitrines.classList.add("fini");
       };
       new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !lance) { lance = true; o.disconnect(); atelier(); } }, { threshold: .25 }).observe(vitrines);
