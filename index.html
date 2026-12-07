@@ -208,15 +208,15 @@
     .toile-cadre-noir { padding: clamp(8px, 1.2vw, 12px); background: #151110; border: 3px solid #050404; box-shadow: 0 40px 50px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(242,232,222,.12); }
     .toile-cadre-noir img { box-shadow: 4px 4px 0 #3a302a; }
     /* Le Didou peint devant la toile sur chevalet */
-    .floating .ph .didou-peintre { width: 40%; aspect-ratio: auto; object-fit: contain; box-shadow: none; }
-    .didou-peintre { position: absolute; z-index: 2; left: -20%; bottom: -1%; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-peint 2.4s ease-in-out infinite; }
-    @keyframes didou-peint { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg) translateY(-3px); } }
+    .floating .ph .didou-peintre { width: 50%; aspect-ratio: auto; object-fit: contain; box-shadow: none; }
+    .didou-peintre { position: absolute; z-index: 2; left: -12%; bottom: 0; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-peint 2.4s ease-in-out infinite; }
+    @keyframes didou-peint { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.5deg) translateY(-2px); } }
     @keyframes didou-balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @media (max-width: 760px) {
       .floating { grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 48px; }
       .floating figure:nth-child(3n+2), .floating figure:nth-child(3n+3) { transform: none; }
       .floating figure:nth-child(even) { transform: translateY(48px); }
-      .didou-peintre { left: -6%; }
+      .didou-peintre { left: -4%; }
     }
     @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-peintre, .didou-crayon { animation: none; } }
 
@@ -671,7 +671,7 @@
         <figure>
           <div class="ph toile-${p.toile}">
             <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
-            ${i === 0 ? '<img class="didou-peintre" src="images/logo/le-didou-pinceau.png" alt="Le Didou en train de peindre" width="300" height="479" loading="lazy">' : ""}
+            ${i === 0 ? '<img class="didou-peintre" src="images/logo/le-didou-peintre.png" alt="Le Didou en train de peindre la toile" width="360" height="531" loading="lazy">' : ""}
           </div>
           ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
         </figure>`).join("");
