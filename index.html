@@ -300,7 +300,18 @@
     .offer .price { font-family: Fraunces, serif; font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--accent-text); }
     .head-intro { color: var(--muted); max-width: 40em; margin-top: 14px; font-size: 1.05rem; }
     .offer .price small { font-family: Inter, sans-serif; font-size: .78rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; }
-    .offer ul { list-style: none; color: var(--muted); font-size: .93rem; flex: 1; border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
+    .offer ul { list-style: none; color: var(--muted); font-size: .93rem; border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
+    /* Détail des offres : replié au départ, s'ouvre en douceur */
+    .offer .detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.4,0,.2,1); }
+    .offer .detail.ouvert { grid-template-rows: 1fr; }
+    .offer .detail-in { overflow: hidden; min-height: 0; opacity: 0; transition: opacity .35s ease; }
+    .offer .detail.ouvert .detail-in { opacity: 1; transition: opacity .45s ease .15s; }
+    .offer .voir { align-self: flex-start; margin-top: auto; background: none; border: 0; padding: 4px 0; color: var(--accent-text); font: 600 .78rem/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+    .offer .voir:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+    .offer .voir .chev { transition: transform .4s ease; }
+    .offer .voir[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .offer .voir + .btn { margin-top: 4px; }
+    @media (prefers-reduced-motion: reduce) { .offer .detail, .offer .detail-in, .offer .voir .chev { transition: none; } }
     .offer li { padding-left: 20px; position: relative; }
     .offer li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--accent); }
     .offer .btn { margin-top: 8px; }
@@ -523,6 +534,7 @@
           <h3>Landing page</h3>
           <p class="sous">Un site sur une seule page (one-page), pensé pour présenter un artiste, un projet ou une sortie et donner envie d'agir tout de suite.</p>
           <div class="price">Prix sur devis</div>
+          <div class="detail" id="detail-1"><div class="detail-in">
           <ul>
             <li>Design sur mesure à ton image (UI/UX)</li>
             <li>Sections bio, projets, sons, clips, dates</li>
@@ -533,6 +545,8 @@
             <li>Référencement de base (SEO) et aperçu soigné quand le lien est partagé</li>
             <li>Mise en ligne, nom de domaine et HTTPS</li>
           </ul>
+          </div></div>
+          <button type="button" class="voir" aria-expanded="false" aria-controls="detail-1"><span class="t">Voir le détail</span><span class="chev" aria-hidden="true">↓</span></button>
           <a href="#contact" class="btn">Demander un devis</a>
         </div>
         <div class="offer star">
@@ -540,6 +554,7 @@
           <h3>Site vitrine multipage</h3>
           <p class="sous">Un site complet avec plusieurs pages, pour un club, un coach, une marque, un commerce ou un collectif.</p>
           <div class="price">Prix sur devis</div>
+          <div class="detail" id="detail-2"><div class="detail-in">
           <ul>
             <li>Arborescence sur mesure : accueil, services, planning, tarifs, équipe, galerie, contact…</li>
             <li>Design sur mesure (UI/UX) et identité visuelle respectée</li>
@@ -551,6 +566,8 @@
             <li>Mentions légales et page de confidentialité (RGPD)</li>
             <li>Mise en ligne, nom de domaine et HTTPS</li>
           </ul>
+          </div></div>
+          <button type="button" class="voir" aria-expanded="false" aria-controls="detail-2"><span class="t">Voir le détail</span><span class="chev" aria-hidden="true">↓</span></button>
           <a href="#contact" class="btn primary">Demander un devis <span class="arrow">→</span></a>
         </div>
         <div class="offer">
@@ -558,6 +575,7 @@
           <h3>Maintenance &amp; évolutions</h3>
           <p class="sous">Ton site évolue avec toi : tu m'envoies ce que tu veux changer, je m'en occupe.</p>
           <div class="price">Prix sur devis</div>
+          <div class="detail" id="detail-3"><div class="detail-in">
           <ul>
             <li>Mises à jour de contenu : textes, photos, vidéos, dates, tarifs, planning</li>
             <li>Ajout de tes nouveaux sons, clips et projets</li>
@@ -567,6 +585,8 @@
             <li>Suivi du référencement et de la vitesse du site</li>
             <li>Je reste joignable et j'interviens rapidement</li>
           </ul>
+          </div></div>
+          <button type="button" class="voir" aria-expanded="false" aria-controls="detail-3"><span class="t">Voir le détail</span><span class="chev" aria-hidden="true">↓</span></button>
           <a href="#contact" class="btn">En parler ensemble</a>
         </div>
       </div>
@@ -812,6 +832,16 @@
       addEventListener("resize", maj);
       maj();
     }
+
+    // Offres : voir / masquer le détail, sans saut de page à la fermeture
+    document.querySelectorAll(".offer .voir").forEach(b => b.addEventListener("click", () => {
+      const d = document.getElementById(b.getAttribute("aria-controls")), ouvre = !d.classList.contains("ouvert");
+      const carte = b.closest(".offer"), haut = carte.getBoundingClientRect().top;
+      d.classList.toggle("ouvert", ouvre);
+      b.setAttribute("aria-expanded", ouvre);
+      b.querySelector(".t").textContent = ouvre ? "Masquer" : "Voir le détail";
+      if (!ouvre && haut < 0) carte.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }));
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
     const mailBtn = document.getElementById("mailBtn");
