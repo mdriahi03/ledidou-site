@@ -98,7 +98,7 @@
     .stats b { display: block; font-family: Fraunces, serif; font-weight: 400; font-size: 2rem; line-height: 1; }
     .stats span { font-size: .78rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; gap: 48px; padding: 48px 0 56px; }
+      .hero { grid-template-columns: 1fr; gap: 48px; padding: 32px 0 56px; }
       .stats { gap: 24px; }
     }
     @media (max-width: 420px) { .stats b { font-size: 1.6rem; } .stats span { font-size: .7rem; } }
@@ -106,7 +106,7 @@
     /* Photo + 4 projecteurs */
     .stage { position: relative; isolation: isolate; width: 100%; max-width: 308px; justify-self: center; }
     .stage .photo { position: relative; z-index: 2; border-radius: 4px; overflow: hidden; box-shadow: 0 50px 70px -40px rgba(0,0,0,.85), 0 30px 90px -40px rgba(var(--glow), .5); animation: flotte 9s ease-in-out infinite; }
-    .stage .photo img { display: block; width: 100%; height: auto; }
+    .stage .photo img { display: block; width: 100%; height: auto; filter: brightness(1.14) contrast(1.04) saturate(1.06); }
     /* Faisceaux de lumière qui partent du centre, derrière la photo */
     .hero > div:first-child { position: relative; z-index: 2; }
     .stage { z-index: 1; }
@@ -136,9 +136,9 @@
     @media (max-width: 860px) {
       .hero { gap: 0; }
       .hero > div:first-child { display: contents; }
-      .hero h1 { order: 1; margin-bottom: 32px; text-align: center; }
-      .stage { order: 2; max-width: 250px; justify-self: center; margin: 24px auto 72px; }
-      .hero .lead { order: 3; }
+      .hero h1 { order: 1; margin-bottom: 14px; text-align: center; }
+      .hero .lead { order: 2; text-align: center; margin: 0 auto 8px; }
+      .stage { order: 3; max-width: 190px; justify-self: center; margin: 40px auto 56px; }
       .hero .btns { order: 4; }
       .hero .stats { order: 5; }
     }
