@@ -213,6 +213,40 @@
     @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
 
+    /* ================= Animations réalisées ================= */
+    .anims { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; align-items: stretch; }
+    .anim { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+    .anim .card-body { padding: 22px 22px 24px; }
+    .scene-od { position: relative; aspect-ratio: 4/3.4; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 70% 60% at 50% 100%, #2a1a14 0%, #0d0807 70%); cursor: pointer; }
+    .scene-od::before, .scene-od::after { content: ""; position: absolute; top: -6%; width: 46%; height: 96%; background: linear-gradient(180deg, rgba(253,240,220,.42), rgba(253,240,220,0) 85%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(3px); mix-blend-mode: screen; opacity: .35; transition: opacity .4s; pointer-events: none; z-index: 0; }
+    .scene-od::before { left: 4%; transform: rotate(-18deg); transform-origin: 50% 0; }
+    .scene-od::after { right: 4%; transform: rotate(18deg); transform-origin: 50% 0; }
+    .scene-od.joue::before { opacity: .7; animation: od-g 3s ease-in-out infinite alternate; }
+    .scene-od.joue::after { opacity: .7; animation: od-d 2.6s ease-in-out infinite alternate; }
+    @keyframes od-g { to { transform: rotate(-6deg); } }
+    @keyframes od-d { to { transform: rotate(6deg); } }
+    .scene-od .estrade { position: absolute; z-index: 1; left: 22%; right: 22%; bottom: 9%; height: 9%; background: linear-gradient(180deg, #4a4b50 0 20%, #1d1e21 20%); clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+    .scene-od img { position: absolute; z-index: 1; left: 50%; bottom: 17%; height: 70%; transform: translateX(-50%); filter: drop-shadow(0 10px 14px rgba(0,0,0,.7)); }
+    .scene-od .lancer-od { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); font-size: 1.4rem; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.55); transition: opacity .3s, transform .2s; z-index: 2; }
+    .scene-od .lancer-od:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .scene-od.joue .lancer-od { opacity: 0; pointer-events: none; }
+    .notes-od { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .notes-od span { position: absolute; left: var(--x); top: var(--y); font: 700 var(--s) Arial, sans-serif; color: var(--text); text-shadow: 0 0 8px rgba(0,0,0,.8); opacity: 0; animation: od-note 1.9s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes od-note { 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -90px) scale(1.15) rotate(var(--r)); } }
+    .lecteur-od { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .lecteur-od button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: .9rem; display: grid; place-items: center; transition: border-color .2s; }
+    .lecteur-od button:hover { border-color: var(--accent); }
+    .lecteur-od .titre-son { font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .videos-asp { display: grid; grid-template-columns: .42fr 1fr; gap: 14px; padding: 18px 18px 0; align-items: end; }
+    .videos-asp figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .videos-asp video { width: 100%; display: block; border-radius: 3px; background: #000; border: 1px solid var(--line); }
+    .videos-asp .v-mobile video { aspect-ratio: 9/16; object-fit: cover; }
+    .videos-asp .v-pc video { aspect-ratio: 16/9; }
+    .videos-asp figcaption { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+    @media (max-width: 900px) { .anims { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .videos-asp { grid-template-columns: 1fr; } .videos-asp .v-mobile { width: 64%; justify-self: center; } }
+    @media (prefers-reduced-motion: reduce) { .scene-od.joue::before, .scene-od.joue::after { animation: none; } .notes-od { display: none; } }
+
     /* Offres */
     .offers { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
     .offer { padding: 36px 30px; display: flex; flex-direction: column; gap: 16px; position: relative; background: var(--surface); }
@@ -276,6 +310,7 @@
         <li class="hide-md"><a href="#apropos">À propos</a></li>
         <li class="hide-md"><a href="#methode">Méthode</a></li>
         <li class="hide-sm"><a href="#sites">Réalisations</a></li>
+        <li class="hide-md"><a href="#animations">Animations</a></li>
         <li class="hide-md"><a href="#offres">Offres</a></li>
         <li><a href="#contact" class="btn primary nav-cta"><span class="long">Me contacter</span><span class="short">Contact</span></a></li>
       </ul>
@@ -377,6 +412,50 @@
         <h2>Les sites que j'ai <em>créés</em></h2>
       </div>
       <div class="grid" id="projets"></div>
+    </section>
+
+    <!-- ===================== ANIMATIONS ===================== -->
+    <section id="animations" class="block reveal">
+      <div class="head">
+        <h2>Les animations que j'ai <em>réalisées</em></h2>
+      </div>
+      <div class="anims">
+        <article class="anim">
+          <div class="scene-od" id="sceneOd">
+            <div class="estrade" aria-hidden="true"></div>
+            <img id="rappeurOd" src="anim/oddyel-repos.png" alt="Le personnage d'Oddyel qui rappe sur scène" width="240" height="317">
+            <div class="notes-od" id="notesOd" aria-hidden="true"></div>
+            <button class="lancer-od" id="lancerOd" type="button" aria-label="Écouter un son d'Oddyel">▶</button>
+          </div>
+          <div class="card-body">
+            <h3>Oddyel, sur scène</h3>
+            <p>Sur le site d'Oddyel, on lance un son et son personnage se met à rapper sur une mini-scène, avec la foule et les projecteurs. Clique pour écouter.</p>
+            <div class="lecteur-od">
+              <button type="button" id="playOd" aria-label="Lecture">▶</button>
+              <button type="button" id="suivantOd" aria-label="Son suivant">›</button>
+              <span class="titre-son" id="titreOd">Mal au cœur</span>
+            </div>
+            <div class="tags"><span>Animation</span><span>Musique</span><span>Client</span></div>
+          </div>
+        </article>
+        <article class="anim">
+          <div class="videos-asp">
+            <figure class="v-mobile">
+              <video src="anim/asp-intro-mobile.mp4" poster="anim/asp-intro-mobile.jpg" controls playsinline preload="none"></video>
+              <figcaption>Version mobile</figcaption>
+            </figure>
+            <figure class="v-pc">
+              <video src="anim/asp-intro-pc.mp4" poster="anim/asp-intro-pc.jpg" controls playsinline preload="none"></video>
+              <figcaption>Version PC</figcaption>
+            </figure>
+          </div>
+          <div class="card-body">
+            <h3>ASP Fight Impact 93, l'intro</h3>
+            <p>La vidéo d'entrée du site du club : le gorille enchaîne les coups, explose le sac, puis le titre et le logo apparaissent. Une version pour téléphone, une pour ordinateur, avec les bruitages.</p>
+            <div class="tags"><span>Animation</span><span>Vidéo</span><span>Club</span></div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- ===================== OFFRES ===================== -->
@@ -498,6 +577,47 @@
           <span class="visit">Voir le site</span>
         </div>
       </a>`).join("");
+
+    /* =========================================================
+       ANIMATION ODDYEL : on clique, un son se lance et il rappe
+       ========================================================= */
+    (() => {
+      const sons = [
+        { t: "Mal au cœur", src: "anim/oddyel-mal-au-coeur.mp3" },
+        { t: "On side", src: "anim/oddyel-on-side.mp3" }
+      ];
+      const scene = document.getElementById("sceneOd"), img = document.getElementById("rappeurOd"),
+            notes = document.getElementById("notesOd"), play = document.getElementById("playOd"),
+            titre = document.getElementById("titreOd"), audio = new Audio();
+      const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let i = 0, minuteur = 0;
+      audio.preload = "none";
+      const note = () => {
+        const n = document.createElement("span"), micro = Math.random() < .5;
+        n.textContent = ["♪", "♫", "♪", "♬"][Math.floor(Math.random() * 4)];
+        n.style.cssText = `--x:${micro ? 45 : 50}%;--y:${micro ? 34 : 30}%;--dx:${Math.round(-40 + Math.random() * 70)}px;--r:${Math.round(-30 + Math.random() * 60)}deg;--s:${Math.round(15 + Math.random() * 10)}px`;
+        notes.appendChild(n); n.addEventListener("animationend", () => n.remove());
+      };
+      const etat = on => {
+        scene.classList.toggle("joue", on);
+        img.src = on && !calme ? "anim/oddyel-rappe.webp" : "anim/oddyel-repos.png";
+        play.textContent = on ? "❚❚" : "▶"; play.setAttribute("aria-label", on ? "Pause" : "Lecture");
+        clearInterval(minuteur); if (on && !calme) minuteur = setInterval(note, 480);
+      };
+      const charger = k => { i = (k + sons.length) % sons.length; audio.src = sons[i].src; titre.textContent = sons[i].t; };
+      const lire = () => { if (!audio.src) charger(i); audio.play().catch(() => etat(false)); };
+      audio.addEventListener("play", () => etat(true));
+      audio.addEventListener("pause", () => etat(false));
+      audio.addEventListener("ended", () => { charger(i + 1); lire(); });
+      scene.addEventListener("click", () => audio.paused ? lire() : audio.pause());
+      play.addEventListener("click", () => audio.paused ? lire() : audio.pause());
+      document.getElementById("suivantOd").addEventListener("click", () => { charger(i + 1); lire(); });
+      // une seule vidéo ou un seul son à la fois
+      document.querySelectorAll(".videos-asp video").forEach(v => v.addEventListener("play", () => {
+        audio.pause(); document.querySelectorAll(".videos-asp video").forEach(o => o !== v && o.pause());
+      }));
+      audio.addEventListener("play", () => document.querySelectorAll(".videos-asp video").forEach(v => v.pause()));
+    })();
 
     /* =========================================================
        TES PHOTOS (galerie) : ajoute une ligne pour chaque photo.
