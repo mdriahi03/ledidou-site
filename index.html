@@ -319,6 +319,9 @@
     .offers-note { color: var(--muted); font-size: .88rem; margin-top: 18px; }
     @media (max-width: 900px) { .offers { grid-template-columns: 1fr; } .offer + .offer { border-left: 0; border-top: 1px solid var(--line); } .offer .placeholder { display: none; } }
 
+    .btn.mail { display: inline-flex; align-items: center; gap: 12px; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+    .btn.mail .gmail { width: 26px; height: auto; flex: none; }
+    .btn.mail .adresse { overflow-wrap: anywhere; }
     /* Contact */
     .contact {
       margin-top: 120px; padding: 80px 56px; border-radius: 4px; position: relative; overflow: hidden;
@@ -601,7 +604,10 @@
           <p>Raconte-moi ton idée, je te réponds sous 24 h avec une proposition et un devis gratuit.</p>
         </div>
         <div class="side">
-          <a class="btn" id="mailBtn" href="#contact" data-u="10rengisedrsan" data-d="moc.liamg">M'écrire un email <span class="arrow">→</span></a>
+          <a class="btn mail" id="mailBtn" href="#contact" data-u="10rengisedrsan" data-d="moc.liamg" aria-label="Envoyer un e-mail sur Gmail">
+            <svg class="gmail" viewBox="0 0 48 36" aria-hidden="true"><path d="M4 36h7V18L0 10v22a4 4 0 0 0 4 4z" fill="#4285F4"/><path d="M37 36h7a4 4 0 0 0 4-4V10l-11 8z" fill="#34A853"/><path d="M37 4v14l11-8V6c0-4.4-5-6.9-8.6-4.3z" fill="#FBBC04"/><path d="M11 18V4l13 9.7L37 4v14l-13 9.7z" fill="#EA4335"/><path d="M0 6v4l11 8V4L8.6 1.7C5 -.9 0 1.6 0 6z" fill="#C5221F"/></svg>
+            <span class="adresse">Mon adresse e-mail</span>
+          </a>
           <ul class="socials">
             <li><a href="https://www.instagram.com/mohaa_93p" target="_blank" rel="noopener"><span>Instagram perso</span>@mohaa_93p</a></li>
             <li><a href="https://www.instagram.com/gearless_moe" target="_blank" rel="noopener"><span>Combattant</span>@gearless_moe</a></li>
@@ -845,6 +851,8 @@
 
     // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
     const mailBtn = document.getElementById("mailBtn");
+    // L'adresse est reconstituée par le navigateur : lisible par les visiteurs, pas par les robots qui lisent le code
+    if (mailBtn) { const r = x => x.split("").reverse().join(""); mailBtn.querySelector(".adresse").textContent = r(mailBtn.dataset.u) + "@" + r(mailBtn.dataset.d); }
     if (mailBtn) mailBtn.addEventListener("click", () => {
       const r = x => x.split("").reverse().join("");
       mailBtn.href = "mailto:" + r(mailBtn.dataset.u) + "@" + r(mailBtn.dataset.d);
