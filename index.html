@@ -189,34 +189,36 @@
     .floating figure { margin: 0; position: relative; }
     .floating figure:nth-child(3n+2) { transform: translateY(80px); }
     .floating figure:nth-child(3n+3) { transform: translateY(32px); }
-    .floating .ph { position: relative;
-      box-shadow: 0 40px 50px -34px rgba(0,0,0,.9), 0 18px 60px -30px rgba(var(--glow), .35);
-      animation: flotte var(--d, 8s) ease-in-out var(--delai, 0s) infinite; }
+    .floating .ph { position: relative; }
     .floating img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; }
-    .floating figcaption { margin-top: 16px; font-size: .74rem; letter-spacing: .04em; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
-    .floating figcaption strong { font-family: Fraunces, serif; font-style: italic; font-weight: 400; font-size: 1.05rem; letter-spacing: 0; color: var(--text); }
-    /* Les cadres : chaque photo est une œuvre différente */
-    .oeuvre-or { padding: clamp(10px, 1.6vw, 18px); background: linear-gradient(135deg, #8a6a24, #f1d27a 22%, #a8842f 45%, #f6dc8c 62%, #8f6d26 85%, #d9b560); box-shadow: inset 0 0 0 3px #5f4614, inset 0 0 0 6px #e8c86c, 0 40px 50px -30px rgba(0,0,0,.95); }
-    .oeuvre-or img { box-shadow: 0 0 0 3px #3b2a0c; }
-    .oeuvre-polaroid { padding: 10px 10px 46px; background: #fbf8f1; rotate: -2.2deg; box-shadow: 0 30px 40px -26px rgba(0,0,0,.9); }
-    .oeuvre-papier { padding: clamp(14px, 2.4vw, 26px); background: #f4eee2; border: 7px solid #1c1a19; box-shadow: 0 40px 50px -30px rgba(0,0,0,.95); }
-    .oeuvre-scotch { rotate: 1.6deg; box-shadow: 0 30px 40px -26px rgba(0,0,0,.9); }
-    .oeuvre-scotch::before, .oeuvre-affiche::before, .oeuvre-affiche::after { content: ""; position: absolute; z-index: 1; height: 26px; background: rgba(238,226,196,.72); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
-    .oeuvre-scotch::before { top: -11px; left: 33%; width: 34%; rotate: -3deg; }
-    .oeuvre-pop { padding: 6px; background: #fff; box-shadow: 0 40px 50px -30px rgba(0,0,0,.95); }
-    .oeuvre-affiche { padding: 10px; background: #f2e8de; rotate: -1.2deg; box-shadow: 0 30px 40px -26px rgba(0,0,0,.9); }
-    .oeuvre-affiche::before { top: -6px; left: -18px; width: 70px; rotate: -38deg; }
-    .oeuvre-affiche::after { top: -6px; right: -18px; width: 70px; rotate: 38deg; }
-    /* Le Didou peintre, à côté du titre */
-    .head-atelier { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-    .didou-pinceau { width: clamp(96px, 12vw, 150px); height: auto; flex: none; margin-bottom: -24px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 4s ease-in-out infinite; }
+    .floating figcaption { margin-top: 14px; font-size: .72rem; letter-spacing: .06em; color: var(--muted); }
+    /* Chaque photo est montée sur une toile différente (les photos ne sont pas retouchées) */
+    .toile-chevalet { padding-bottom: 34%; }
+    .toile-chevalet::before { content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; top: -8%; bottom: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260' preserveAspectRatio='none'%3E%3Cg stroke='%23140c09' stroke-width='3' fill='%238a5a36'%3E%3Cpath d='M92 0h16l64 260h-14z'/%3E%3Cpath d='M92 0h16L42 260H28z'/%3E%3Cpath d='M95 40h10v220H95z'/%3E%3Crect x='20' y='150' width='160' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+    .toile-chevalet img { box-shadow: 5px 5px 0 #6b5a48, 0 30px 40px -24px rgba(0,0,0,.95); }
+    .toile-clou { margin-top: 46px; }
+    .toile-clou::before { content: ""; position: absolute; left: 0; right: 0; top: -46px; height: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M20 60 L100 8 L180 60' fill='none' stroke='%23c9b48e' stroke-width='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+    .toile-clou::after { content: ""; position: absolute; left: calc(50% - 6px); top: -46px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d8d2c8, #6d675f); }
+    .toile-clou img { box-shadow: 6px 6px 0 #5e5040, 0 34px 44px -26px rgba(0,0,0,.95); }
+    .toile-bois { padding: clamp(10px, 1.4vw, 16px); background: linear-gradient(90deg, #5b3820, #8a5a36 30%, #6d4427 55%, #9a6a42 80%, #5b3820); box-shadow: inset 0 0 0 2px #2c1a0e, 0 40px 50px -30px rgba(0,0,0,.95); }
+    .toile-bois img { box-shadow: 0 0 0 2px #2c1a0e; }
+    .toile-brute img { box-shadow: 3px 3px 0 #d7cbb5, 6px 6px 0 #bcae95, 9px 9px 0 #a1937a, 0 40px 50px -26px rgba(0,0,0,.95); rotate: 1.4deg; }
+    .toile-or { padding: clamp(10px, 1.6vw, 18px); background: linear-gradient(135deg, #8a6a24, #f1d27a 22%, #a8842f 45%, #f6dc8c 62%, #8f6d26 85%, #d9b560); box-shadow: inset 0 0 0 3px #5f4614, inset 0 0 0 6px #e8c86c, 0 40px 50px -30px rgba(0,0,0,.95); }
+    .toile-or img { box-shadow: 0 0 0 3px #3b2a0c; }
+    .toile-cadre-noir { padding: clamp(8px, 1.2vw, 12px); background: #151110; border: 3px solid #050404; box-shadow: 0 40px 50px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(242,232,222,.12); }
+    .toile-cadre-noir img { box-shadow: 4px 4px 0 #3a302a; }
+    /* Le Didou peint devant la toile sur chevalet */
+    .floating .ph .didou-peintre { width: 40%; aspect-ratio: auto; object-fit: contain; box-shadow: none; }
+    .didou-peintre { position: absolute; z-index: 2; left: -20%; bottom: -1%; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-peint 2.4s ease-in-out infinite; }
+    @keyframes didou-peint { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg) translateY(-3px); } }
     @keyframes didou-balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @media (max-width: 760px) {
       .floating { grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 48px; }
       .floating figure:nth-child(3n+2), .floating figure:nth-child(3n+3) { transform: none; }
       .floating figure:nth-child(even) { transform: translateY(48px); }
+      .didou-peintre { left: -6%; }
     }
-    @media (prefers-reduced-motion: reduce) { .floating .ph, .stage .photo, .didou-pinceau, .didou-crayon { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-peintre, .didou-crayon { animation: none; } }
 
     /* Portfolio */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -427,9 +429,8 @@
 
     <!-- ===================== EN IMAGES ===================== -->
     <section id="photos" class="block reveal">
-      <div class="head head-atelier">
+      <div class="head">
         <h2>Un peu de <em>moi</em></h2>
-        <img class="didou-pinceau" src="images/logo/le-didou-pinceau.png" alt="Le Didou, pinceau à la main, a peint ces portraits" width="300" height="479" loading="lazy">
       </div>
       <div class="floating" id="vitrines"></div>
     </section>
@@ -658,20 +659,21 @@
        pos = cadrage (ex: "50% 20%" pour voir plus le haut)
        ========================================================= */
     const photos = [
-      { src: "images/art/huile.jpg",       style: "or",       titre: "Le Parisien",   tech: "Huile sur toile",              alt: "Portrait de Nasr-Designer dans une rue de Paris, façon peinture à l'huile" },
-      { src: "images/art/polaroid.jpg",    style: "polaroid", titre: "Printemps",     tech: "Polaroïd · photo @ynx_visual", alt: "Nasr-Designer devant le Printemps, en polaroïd" },
-      { src: "images/art/crayon.jpg",      style: "papier",   titre: "En cuir",       tech: "Mine de plomb sur papier",     alt: "Nasr-Designer en veste en cuir, dessiné au crayon" },
-      { src: "images/art/aquarelle.jpg",   style: "scotch",   titre: "Bord de Seine", tech: "Aquarelle",                    alt: "Nasr-Designer au bord de la Seine, à l'aquarelle" },
-      { src: "images/art/pop.jpg",         style: "pop",      titre: "Balcon ×4",     tech: "Pop art",                      alt: "Nasr-Designer accoudé à une rambarde, quatre fois en pop art" },
-      { src: "images/art/serigraphie.jpg", style: "affiche",  titre: "Dans l'ombre",  tech: "Sérigraphie deux tons",        alt: "Portrait de Nasr-Designer dans l'ombre, en sérigraphie" }
+      { src: "images/moi-portrait.jpg",  toile: "chevalet",   alt: "Nasr-Designer dans une rue de Paris", pos: "50% 20%" },
+      { src: "images/moi-printemps.jpg", toile: "clou",       alt: "Nasr-Designer devant le Printemps",   pos: "50% 40%", credit: "Photo : @ynx_visual" },
+      { src: "images/moi-veste.jpg",     toile: "bois",       alt: "Nasr-Designer en veste en cuir",      pos: "50% 20%" },
+      { src: "images/moi-seine.jpg",     toile: "brute",      alt: "Nasr-Designer au bord de la Seine",   pos: "50% 45%" },
+      { src: "images/moi-balcon.jpg",    toile: "or",         alt: "Nasr-Designer accoudé à une rambarde", pos: "35% 25%" },
+      { src: "images/moi-ombre.jpg",     toile: "cadre-noir", alt: "Portrait de Nasr-Designer dans l'ombre", pos: "55% 50%" }
     ];
-    // Chaque photo devient une œuvre différente, avec son cartel comme au musée
+    // Chaque photo est présentée sur une toile différente ; le Didou peint la première
     document.getElementById("vitrines").innerHTML = photos.map((p, i) => `
         <figure>
-          <div class="ph oeuvre-${p.style}" style="--d:${7 + (i % 3) * 1.5}s;--delai:-${i * 1.3}s">
-            <img src="${p.src}" alt="${p.alt}" width="640" height="800" loading="lazy">
+          <div class="ph toile-${p.toile}">
+            <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
+            ${i === 0 ? '<img class="didou-peintre" src="images/logo/le-didou-pinceau.png" alt="Le Didou en train de peindre" width="300" height="479" loading="lazy">' : ""}
           </div>
-          <figcaption><strong>${p.titre}</strong>${p.tech}</figcaption>
+          ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
         </figure>`).join("");
 
 
