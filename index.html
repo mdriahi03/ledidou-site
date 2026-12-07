@@ -215,7 +215,7 @@
       .floating figure:nth-child(3n+2), .floating figure:nth-child(3n+3) { transform: none; }
       .floating figure:nth-child(even) { transform: translateY(48px); }
     }
-    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-anim img, .didou-crayon, .didou-question { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-anim img, .didou-crayon, .didou-question, .didou-ordi .lueur { animation: none; } }
 
     /* Portfolio */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -249,6 +249,13 @@
     .bulle-qui .about p:last-of-type { margin-bottom: 22px; }
     .didou-question { order: -1; flex: none; width: var(--dw); height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 5s ease-in-out infinite; }
     @media (max-width: 560px) { .bulle-gauche { --dw: 62px; gap: 44px; } .bulle-qui .head h2 { font-size: 1.9rem; } }
+    /* Les sites que j'ai créés : le Didou concentré derrière son ordi */
+    .head-ordi { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .didou-ordi { position: relative; flex: none; width: clamp(96px, 13vw, 170px); margin-bottom: -18px; }
+    .didou-ordi img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+    .didou-ordi .lueur { position: absolute; top: 56%; width: 15%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(190,235,255,.85) 0 18%, rgba(120,200,255,.35) 45%, transparent 70%); mix-blend-mode: screen; opacity: 0; animation: lueur 3.4s ease-in-out infinite; }
+    .didou-ordi .lueur + .lueur { animation-delay: .12s; }
+    @keyframes lueur { 0%, 55%, 100% { opacity: 0; transform: scale(.6); } 65% { opacity: 1; transform: scale(1.1); } 78% { opacity: .2; transform: scale(.9); } 86% { opacity: .8; transform: scale(1); } }
     .anims { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; align-items: stretch; }
     .anim { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
     .anim .card-body { padding: 22px 22px 24px; }
@@ -444,8 +451,12 @@
 
     <!-- ===================== RÉALISATIONS ===================== -->
     <section id="sites" class="block reveal">
-      <div class="head">
+      <div class="head head-ordi">
         <h2>Les sites que j'ai <em>créés</em></h2>
+        <div class="didou-ordi">
+          <img src="images/logo/le-didou-ordi.png" alt="Le Didou, avec ses lunettes, concentré derrière son ordinateur" width="320" height="380" loading="lazy">
+          <span class="lueur" style="left:38.9%"></span><span class="lueur" style="left:60.8%"></span>
+        </div>
       </div>
       <div class="grid" id="projets"></div>
     </section>
