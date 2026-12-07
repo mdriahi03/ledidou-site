@@ -151,16 +151,12 @@
     @media (max-width: 760px) { .head { margin-bottom: 36px; } section.block { padding-top: 80px; } }
 
     /* À propos */
-    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; }
+    .about { max-width: 46em; }
     .about p { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; }
     .about p strong { color: var(--text); font-weight: 600; }
     .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .skills span { border: 1px solid var(--line); padding: 7px 14px; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-radius: 2px; }
-    .facts { list-style: none; border-top: 1px solid var(--line); }
-    .facts li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-    .facts dt, .facts .k { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-    .facts .v { font-size: 1rem; }
-    @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 36px; } .facts li { grid-template-columns: 110px 1fr; } }
+    @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 36px; } }
 
     /* Histoire */
     .timeline { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
@@ -254,10 +250,13 @@
     .bulle-anims .queue { position: absolute; right: clamp(120px, 15vw, 180px); bottom: -58px; width: 72px; height: 62px; overflow: visible; }
     .didou-crayon { position: absolute; right: clamp(4px, 3vw, 40px); bottom: 0; width: clamp(100px, 13vw, 150px); height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 4.6s ease-in-out infinite; }
     /* Qui suis-je ? : tout le texte dans la grosse bulle, le Didou perplexe en bas à gauche */
-    .bulle-gauche .queue { right: auto; left: clamp(120px, 15vw, 180px); transform: scaleX(-1); }
-    .bulle-qui .head { margin-bottom: 32px; }
-    .bulle-gauche { padding-bottom: clamp(165px, 19vw, 230px); }
-    .didou-question { position: absolute; left: clamp(4px, 3vw, 40px); bottom: 0; width: clamp(80px, 9vw, 110px); height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 5s ease-in-out infinite; }
+    .bulle-gauche { --dw: clamp(68px, 9vw, 120px); display: flex; align-items: flex-end; gap: clamp(26px, 4vw, 60px); padding-bottom: 0; }
+    .bulle-gauche .bulle-anims { flex: 1; min-width: 0; }
+    .bulle-gauche .queue-g { position: absolute; left: -58px; bottom: calc(var(--dw) * 1.55); width: 62px; height: 72px; overflow: visible; }
+    .bulle-qui .head { margin-bottom: 28px; }
+    .bulle-qui .about p:last-of-type { margin-bottom: 22px; }
+    .didou-question { order: -1; flex: none; width: var(--dw); height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 5s ease-in-out infinite; }
+    @media (max-width: 560px) { .bulle-gauche { --dw: 62px; gap: 44px; } .bulle-qui .head h2 { font-size: 1.9rem; } }
     .anims { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; align-items: stretch; }
     .anim { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
     .anim .card-body { padding: 22px 22px 24px; }
@@ -404,15 +403,8 @@
             <span>Design sur mesure</span><span>Adapté mobile</span>
           </div>
         </div>
-        <ul class="facts">
-          <li><span class="k">Âge</span><span class="v">23 ans</span></li>
-          <li><span class="k">Basé à</span><span class="v">Saint-Denis / Paris</span></li>
-          <li><span class="k">Passions</span><span class="v">MMA, gaming, photo, web design</span></li>
-          <li><span class="k">Sport</span><span class="v">MMA fighter</span></li>
-          <li><span class="k">En ligne</span><span class="v">3 sites, et ça continue</span></li>
-        </ul>
       </div>
-      <svg class="queue" viewBox="0 0 72 62" aria-hidden="true"><path d="M0 0 L70 58 L52 0 Z" fill="#221714"/><path d="M1 0 L70 58 L52 0" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="2" y="-4" width="48" height="6" fill="#221714"/></svg>
+      <svg class="queue-g" viewBox="0 0 62 72" aria-hidden="true"><path d="M62 8 L2 64 L62 44 Z" fill="#221714"/><path d="M62 8 L2 64 L62 44" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="53" y="11" width="6" height="31" fill="#221714"/></svg>
       </div>
       <img class="didou-question" src="images/logo/le-didou-question.png" alt="Le Didou se gratte la tête en se demandant qui je suis" width="263" height="600" loading="lazy">
       </div>
