@@ -208,13 +208,6 @@
     @keyframes didou-coup { from { transform: rotate(-2deg); } to { transform: rotate(4deg) translateY(-3px); } }
     .goutte { position: absolute; z-index: 2; pointer-events: none; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
     .goutte.vue { transform: scale(1); }
-    /* Le Didou sourire qui brille, sous la signature */
-    .sourire-wrap { position: relative; width: clamp(92px, 10vw, 130px); margin: 18px 6px 0 auto; }
-    .didou-sourire { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); }
-    .eclat { position: absolute; left: 69%; top: 75%; width: 17%; translate: -50% -50%; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px rgba(255,236,170,.9)); animation: eclat 2.6s ease-in-out infinite; }
-    @keyframes eclat { 0%, 62%, 100% { transform: scale(.35) rotate(0deg); opacity: 0; } 72% { transform: scale(1) rotate(45deg); opacity: 1; } 84% { transform: scale(.7) rotate(90deg); opacity: .85; } }
-    #photos.show .sourire-wrap { animation: sourire-pop .7s cubic-bezier(.34,1.56,.64,1) .5s both; }
-    @keyframes sourire-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
     /* Le Didou peint devant la toile sur chevalet */
     @keyframes didou-balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @media (max-width: 760px) {
@@ -222,7 +215,7 @@
       .floating figure:nth-child(3n+2), .floating figure:nth-child(3n+3) { transform: none; }
       .floating figure:nth-child(even) { transform: translateY(48px); }
     }
-    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-anim img, .didou-crayon, .didou-question, .eclat, #photos.show .sourire-wrap { animation: none; } .eclat { opacity: 1; transform: scale(.8); } }
+    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-anim img, .didou-crayon, .didou-question { animation: none; } }
 
     /* Portfolio */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -447,10 +440,6 @@
         <h2>Un peu de <em>moi</em></h2>
       </div>
       <div class="floating" id="vitrines"></div>
-      <div class="sourire-wrap">
-        <img class="didou-sourire" src="images/logo/le-didou-sourire.png" alt="Le Didou avec un grand sourire qui brille" width="330" height="360" loading="lazy">
-        <svg class="eclat" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C21.5 14 26 18.5 40 20 C26 21.5 21.5 26 20 40 C18.5 26 14 21.5 0 20 C14 18.5 18.5 14 20 0 Z" fill="#fff"/></svg>
-      </div>
     </section>
 
     <!-- ===================== RÉALISATIONS ===================== -->
