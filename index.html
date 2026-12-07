@@ -249,7 +249,29 @@
     .bulle-qui .head { margin-bottom: 28px; }
     .bulle-qui .about p:last-of-type { margin-bottom: 22px; }
     .didou-question { order: -1; flex: none; width: var(--dw); height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 5s ease-in-out infinite; }
-    @media (max-width: 560px) { .bulle-gauche { --dw: 62px; gap: 44px; } .bulle-qui .head h2 { font-size: 1.9rem; } }
+    .qui-nav, .queue-m { display: none; }
+    @media (max-width: 560px) {
+      .bulle-gauche { --dw: 96px; flex-direction: column; align-items: flex-start; gap: 46px; }
+      .bulle-gauche .bulle-anims { width: 100%; padding: 22px 20px 18px; }
+      .didou-question { margin-left: 10px; }
+      .bulle-gauche .queue-g { display: none; }
+      .queue-m { display: block; position: absolute; top: -50px; left: 34px; width: 62px; height: 50px; overflow: visible; }
+      .bulle-qui .head { margin-bottom: 16px; }
+      .bulle-qui .head h2 { font-size: 1.9rem; }
+      .bulle-qui .about p { font-size: .98rem; margin-bottom: 14px; }
+      .qui-pages { display: grid; }
+      .qui-page { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(18px); transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
+      .qui-page.actif { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease .05s, transform .35s ease .05s; }
+      .qui-page > :last-child, .bulle-qui .about .qui-page p:last-of-type { margin-bottom: 0; }
+      .qui-nav { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .qui-nav button { font: inherit; cursor: pointer; border-radius: 999px; }
+      .qui-prec { width: 40px; height: 40px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 1.1rem; }
+      .qui-dots { display: flex; gap: 6px; }
+      .qui-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .3s, width .3s; }
+      .qui-dots i.on { width: 20px; border-radius: 4px; background: var(--accent-text); }
+      .qui-suite { margin-left: auto; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: .92rem; padding: 11px 18px; }
+    }
+    @media (max-width: 560px) and (prefers-reduced-motion: reduce) { .qui-page, .qui-page.actif { transition: none; transform: none; } }
     /* Les sites que j'ai créés : le Didou concentré derrière son ordi */
     .head-ordi { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
     .didou-ordi { position: relative; flex: none; width: clamp(96px, 13vw, 170px); margin-bottom: -18px; }
@@ -409,10 +431,13 @@
         <h2>Qui <em>suis-je</em>&nbsp;?</h2>
       </div>
       <div class="about">
-        <div>
+        <div class="qui-pages">
+          <div class="qui-page actif">
           <p>Moi, c'est <strong>Nasr-Designer</strong>, j'ai 23 ans et je viens de Seine-Saint-Denis.</p>
           <p>Je suis passionné de sports de combat (MMA), d'animation japonaise (One Piece, DBZ),
              de gaming (Smash Bros, Pokémon, Zelda) et de Paris, que ce soit pour son histoire, son architecture ou juste pour y aller prendre quelques photos.</p>
+          </div>
+          <div class="qui-page">
           <p>Aujourd'hui, je crée des sites web. J'aime partir d'une idée et m'y immerger complètement,
              pour façonner un site qui reflète vraiment ta vision. J'y ajoute une touche de ma personnalité
              et je donne naissance au site que tu imagines.</p>
@@ -420,8 +445,15 @@
             <span>Sites vitrines</span><span>Sites d'artistes</span><span>Clubs &amp; coachs</span>
             <span>Design sur mesure</span><span>Adapté mobile</span>
           </div>
+          </div>
+        </div>
+        <div class="qui-nav">
+          <button type="button" class="qui-prec" aria-label="Partie précédente">←</button>
+          <span class="qui-dots" aria-hidden="true"><i></i><i></i></span>
+          <button type="button" class="qui-suite">Lire la suite →</button>
         </div>
       </div>
+      <svg class="queue-m" viewBox="0 0 62 50" aria-hidden="true"><path d="M26 50 L6 2 L56 50 Z" fill="#221714"/><path d="M26 50 L6 2 L56 50" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="27" y="45" width="27" height="9" fill="#221714"/></svg>
       <svg class="queue-g" viewBox="0 0 62 72" aria-hidden="true"><path d="M62 8 L2 64 L62 44 Z" fill="#221714"/><path d="M62 8 L2 64 L62 44" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="53" y="11" width="6" height="31" fill="#221714"/></svg>
       </div>
       <img class="didou-question" src="images/logo/le-didou-question.png" alt="Le Didou se gratte la tête en se demandant qui je suis" width="263" height="600" loading="lazy">
@@ -906,5 +938,22 @@
     }), { threshold: .12 });
     document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
   </script>
+<script>
+(() => {
+  const b = document.querySelector('.bulle-qui'); if (!b) return;
+  const pages = [...b.querySelectorAll('.qui-page')], dots = [...b.querySelectorAll('.qui-dots i')];
+  const prec = b.querySelector('.qui-prec'), suite = b.querySelector('.qui-suite'); let i = 0;
+  const go = n => {
+    i = n;
+    pages.forEach((p, k) => p.classList.toggle('actif', k === i));
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    prec.style.visibility = i === 0 ? 'hidden' : 'visible';
+    suite.textContent = i === pages.length - 1 ? 'Revenir au début ↺' : 'Lire la suite →';
+  };
+  suite.addEventListener('click', () => go((i + 1) % pages.length));
+  prec.addEventListener('click', () => go(i - 1));
+  go(0);
+})();
+</script>
 </body>
 </html>
