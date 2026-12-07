@@ -191,21 +191,23 @@
     /* Chaque photo est montée sur une toile différente (les photos ne sont pas retouchées) */
     .toile-chevalet { padding-bottom: 34%; }
     .toile-chevalet::before { content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; top: -8%; bottom: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260' preserveAspectRatio='none'%3E%3Cg stroke='%23140c09' stroke-width='3' fill='%238a5a36'%3E%3Cpath d='M92 0h16l64 260h-14z'/%3E%3Cpath d='M92 0h16L42 260H28z'/%3E%3Cpath d='M95 40h10v220H95z'/%3E%3Crect x='20' y='150' width='160' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-    .toile-chevalet img { box-shadow: 5px 5px 0 #6b5a48, 0 30px 40px -24px rgba(0,0,0,.95); }
-    .toile-clou { margin-top: 46px; }
-    .toile-clou::before { content: ""; position: absolute; left: 0; right: 0; top: -46px; height: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M20 60 L100 8 L180 60' fill='none' stroke='%23c9b48e' stroke-width='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-    .toile-clou::after { content: ""; position: absolute; left: calc(50% - 6px); top: -46px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d8d2c8, #6d675f); }
-    .toile-clou img { box-shadow: 6px 6px 0 #5e5040, 0 34px 44px -26px rgba(0,0,0,.95); }
-    .toile-bois { padding: clamp(10px, 1.4vw, 16px); background: linear-gradient(90deg, #5b3820, #8a5a36 30%, #6d4427 55%, #9a6a42 80%, #5b3820); box-shadow: inset 0 0 0 2px #2c1a0e, 0 40px 50px -30px rgba(0,0,0,.95); }
-    .toile-bois img { box-shadow: 0 0 0 2px #2c1a0e; }
-    .toile-brute img { box-shadow: 3px 3px 0 #d7cbb5, 6px 6px 0 #bcae95, 9px 9px 0 #a1937a, 0 40px 50px -26px rgba(0,0,0,.95); rotate: 1.4deg; }
-    .toile-or { padding: clamp(10px, 1.6vw, 18px); background: linear-gradient(135deg, #8a6a24, #f1d27a 22%, #a8842f 45%, #f6dc8c 62%, #8f6d26 85%, #d9b560); box-shadow: inset 0 0 0 3px #5f4614, inset 0 0 0 6px #e8c86c, 0 40px 50px -30px rgba(0,0,0,.95); }
-    .toile-or img { box-shadow: 0 0 0 3px #3b2a0c; }
-    .toile-cadre-noir { padding: clamp(8px, 1.2vw, 12px); background: #151110; border: 3px solid #050404; box-shadow: 0 40px 50px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(242,232,222,.12); }
-    .toile-cadre-noir img { box-shadow: 4px 4px 0 #3a302a; }
-    .signature { margin: 8px 0 0; text-align: right; font-family: "Patrick Hand", cursive; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1; color: var(--accent-text); }
-    .signature::after { content: ""; display: block; width: min(320px, 70%); height: 14px; margin: 4px 0 0 auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14 C60 4 130 4 196 10' fill='none' stroke='%23b8432f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-    .signature { rotate: -3deg; transform-origin: 100% 50%; padding-right: 10px; }
+    .toile-surface { position: relative; background: #f4efe6; box-shadow: 5px 5px 0 #6b5a48, 0 30px 40px -24px rgba(0,0,0,.95); }
+    .toile-surface::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 3px); }
+    .atelier .toile-surface img { position: relative; clip-path: inset(0 100% 0 0); }
+    .atelier.fini .toile-surface img, .atelier .peinte img { clip-path: none; }
+    /* L'atelier : le Didou va de toile en toile et les peint */
+    .floating.atelier { position: relative; }
+    #photos { overflow-x: clip; }
+    .didou-anim { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; will-change: transform; }
+    .didou-anim .sens { transition: transform .25s; transform-origin: 50% 100%; }
+    .didou-anim.gauche .sens { transform: scaleX(-1); }
+    .didou-anim img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; }
+    .didou-anim.marche img { animation: didou-marche .32s ease-in-out infinite alternate; }
+    .didou-anim.peint img { animation: didou-coup .45s ease-in-out infinite alternate; }
+    @keyframes didou-marche { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
+    @keyframes didou-coup { from { transform: rotate(-2deg); } to { transform: rotate(4deg) translateY(-3px); } }
+    .goutte { position: absolute; z-index: 2; pointer-events: none; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+    .goutte.vue { transform: scale(1); }
     /* Le Didou sourire qui brille, sous la signature */
     .sourire-wrap { position: relative; width: clamp(92px, 10vw, 130px); margin: 18px 6px 0 auto; }
     .didou-sourire { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); }
@@ -214,17 +216,13 @@
     #photos.show .sourire-wrap { animation: sourire-pop .7s cubic-bezier(.34,1.56,.64,1) .5s both; }
     @keyframes sourire-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
     /* Le Didou peint devant la toile sur chevalet */
-    .floating .ph .didou-peintre { width: 50%; aspect-ratio: auto; object-fit: contain; box-shadow: none; }
-    .didou-peintre { position: absolute; z-index: 2; left: -12%; bottom: 0; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-peint 2.4s ease-in-out infinite; }
-    @keyframes didou-peint { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.5deg) translateY(-2px); } }
     @keyframes didou-balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @media (max-width: 760px) {
       .floating { grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 48px; }
       .floating figure:nth-child(3n+2), .floating figure:nth-child(3n+3) { transform: none; }
       .floating figure:nth-child(even) { transform: translateY(48px); }
-      .didou-peintre { left: -4%; }
     }
-    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-peintre, .didou-crayon, .didou-question, .eclat, #photos.show .sourire-wrap { animation: none; } .eclat { opacity: 1; transform: scale(.8); } }
+    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-anim img, .didou-crayon, .didou-question, .eclat, #photos.show .sourire-wrap { animation: none; } .eclat { opacity: 1; transform: scale(.8); } }
 
     /* Portfolio */
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -446,7 +444,6 @@
         <h2>Un peu de <em>moi</em></h2>
       </div>
       <div class="floating" id="vitrines"></div>
-      <p class="signature">Je suis BG en vrai</p>
       <div class="sourire-wrap">
         <img class="didou-sourire" src="images/logo/le-didou-sourire.png" alt="Le Didou avec un grand sourire qui brille" width="330" height="360" loading="lazy">
         <svg class="eclat" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C21.5 14 26 18.5 40 20 C26 21.5 21.5 26 20 40 C18.5 26 14 21.5 0 20 C14 18.5 18.5 14 20 0 Z" fill="#fff"/></svg>
@@ -677,22 +674,110 @@
        pos = cadrage (ex: "50% 20%" pour voir plus le haut)
        ========================================================= */
     const photos = [
-      { src: "images/moi-portrait.jpg",  toile: "chevalet",   alt: "Nasr-Designer dans une rue de Paris", pos: "50% 20%" },
-      { src: "images/moi-printemps.jpg", toile: "clou",       alt: "Nasr-Designer devant le Printemps",   pos: "50% 40%", credit: "Photo : @ynx_visual" },
-      { src: "images/moi-veste.jpg",     toile: "bois",       alt: "Nasr-Designer en veste en cuir",      pos: "50% 20%" },
-      { src: "images/moi-seine.jpg",     toile: "brute",      alt: "Nasr-Designer au bord de la Seine",   pos: "50% 45%" },
-      { src: "images/moi-balcon.jpg",    toile: "or",         alt: "Nasr-Designer accoudé à une rambarde", pos: "35% 25%" },
-      { src: "images/moi-ombre.jpg",     toile: "cadre-noir", alt: "Portrait de Nasr-Designer dans l'ombre", pos: "55% 50%" }
+      { src: "images/moi-portrait.jpg",  alt: "Nasr-Designer dans une rue de Paris", pos: "50% 20%" },
+      { src: "images/moi-printemps.jpg", alt: "Nasr-Designer devant le Printemps",   pos: "50% 40%", credit: "Photo : @ynx_visual" },
+      { src: "images/moi-veste.jpg",     alt: "Nasr-Designer en veste en cuir",      pos: "50% 20%" },
+      { src: "images/moi-seine.jpg",     alt: "Nasr-Designer au bord de la Seine",   pos: "50% 45%" },
+      { src: "images/moi-balcon.jpg",    alt: "Nasr-Designer accoudé à une rambarde", pos: "35% 25%" },
+      { src: "images/moi-ombre.jpg",     alt: "Portrait de Nasr-Designer dans l'ombre", pos: "55% 50%" }
     ];
-    // Chaque photo est présentée sur une toile différente ; le Didou peint la première
-    document.getElementById("vitrines").innerHTML = photos.map((p, i) => `
+    // Toutes les photos sur une toile posée sur un chevalet
+    const vitrines = document.getElementById("vitrines");
+    vitrines.innerHTML = photos.map(p => `
         <figure>
-          <div class="ph toile-${p.toile}">
-            <img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy">
-            ${i === 0 ? '<img class="didou-peintre" src="images/logo/le-didou-peintre.png" alt="Le Didou en train de peindre la toile" width="360" height="531" loading="lazy">' : ""}
+          <div class="ph toile-chevalet">
+            <div class="toile-surface"><img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy"></div>
           </div>
           ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
         </figure>`).join("");
+
+    // L'atelier : le Didou marche jusqu'à chaque toile, la peint, et la peinture gicle autour
+    (() => {
+      const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const toiles = [...vitrines.querySelectorAll(".toile-chevalet")];
+      const didou = document.createElement("div");
+      didou.className = "didou-anim";
+      didou.innerHTML = '<div class="sens"><img src="images/logo/le-didou-peintre.png" alt="Le Didou en train de peindre" width="360" height="531"></div>';
+      vitrines.classList.add("atelier");
+      vitrines.appendChild(didou);
+      const couleurs = ["#b8432f", "#e0806a", "#f2e8de", "#e0b13a", "#2a1a14", "#9a5b34"];
+      let graine = 7; const hasard = () => (graine = (graine * 9301 + 49297) % 233280) / 233280;
+      const tache = (taille, coul) => {
+        const n = 11, pts = [];
+        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, r = 0.32 + hasard() * 0.16; pts.push([50 + Math.cos(a) * r * 100, 50 + Math.sin(a) * r * 100]); }
+        let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        pts.forEach((p, k) => { const q = pts[(k + 1) % n]; d += ` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`; });
+        let gouttes = "";
+        for (let k = 0; k < 4 + Math.floor(hasard() * 4); k++) { const a = hasard() * Math.PI * 2, r = 46 + hasard() * 38; gouttes += `<circle cx="${(50 + Math.cos(a) * r).toFixed(1)}" cy="${(50 + Math.sin(a) * r).toFixed(1)}" r="${(2 + hasard() * 5).toFixed(1)}"/>`; }
+        const coulure = hasard() < .5 ? `<rect x="${(44 + hasard() * 10).toFixed(1)}" y="55" width="7" height="${(30 + hasard() * 40).toFixed(1)}" rx="3.5"/><circle cx="0" cy="0" r="0"/>` : "";
+        const g = document.createElement("div");
+        g.className = "goutte";
+        g.style.width = g.style.height = taille + "px";
+        g.innerHTML = `<svg viewBox="-40 -40 180 180" width="100%" height="100%" aria-hidden="true"><g fill="${coul}"><path d="${d} Z"/>${gouttes}${coulure}</g></svg>`;
+        return g;
+      };
+      // positions relatives à l'atelier
+      const boite = el => { const a = el.getBoundingClientRect(), b = vitrines.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+      const placeDevant = i => {
+        const t = boite(toiles[i]), W = t.w * 0.5, mobile = innerWidth <= 760;
+        didou.style.width = W + "px";
+        const H = W * 531 / 360;
+        return { x: t.x - t.w * (mobile ? 0.04 : 0.12), y: t.y + t.h - H };
+      };
+      let pos = placeDevant(0), actuelle = 0;
+      const poser = p => { pos = p; didou.style.transform = `translate(${p.x}px, ${p.y}px)`; };
+      poser(pos);
+      const eclabousser = i => {
+        const t = boite(toiles[i]);
+        const nb = 8 + Math.floor(hasard() * 4);
+        for (let k = 0; k < nb; k++) {
+          // autour de la toile : bords, sol du chevalet, un peu sur le cadre
+          const cote = k % 4, taille = t.w * (0.16 + hasard() * 0.2);
+          let x, y;
+          if (cote === 0) { x = t.x - taille * 0.5 + hasard() * t.w * 0.2; y = t.y + hasard() * t.h * 0.6; }
+          else if (cote === 1) { x = t.x + t.w - taille * 0.5 - hasard() * t.w * 0.15; y = t.y + hasard() * t.h * 0.7; }
+          else if (cote === 2) { x = t.x + hasard() * (t.w - taille); y = t.y + t.h - taille * (0.4 + hasard() * 0.5); }
+          else { x = t.x + hasard() * (t.w - taille); y = t.y - taille * 0.45; }
+          const g = tache(taille, couleurs[Math.floor(hasard() * couleurs.length)]);
+          g.style.left = x + "px"; g.style.top = y + "px";
+          vitrines.appendChild(g);
+          setTimeout(() => g.classList.add("vue"), 60 + k * 90);
+        }
+      };
+      if (calme) { vitrines.classList.add("fini"); toiles.forEach((_, i) => eclabousser(i)); return; }
+      const attendre = ms => new Promise(r => setTimeout(r, ms));
+      const marcher = async i => {
+        const cible = placeDevant(i), dist = Math.hypot(cible.x - pos.x, cible.y - pos.y);
+        if (dist < 2) return;
+        didou.classList.toggle("gauche", cible.x < pos.x - 4);
+        didou.classList.add("marche");
+        const duree = Math.max(450, dist / 0.6);
+        await didou.animate([{ transform: `translate(${pos.x}px, ${pos.y}px)` }, { transform: `translate(${cible.x}px, ${cible.y}px)` }], { duration: duree, easing: "ease-in-out", fill: "forwards" }).finished;
+        poser(cible); didou.getAnimations().forEach(a => a.cancel());
+        didou.classList.remove("marche", "gauche");
+        await attendre(150);
+      };
+      const peindre = i => new Promise(fin => {
+        const img = toiles[i].querySelector("img"), bandes = 5, duree = 1700, t0 = performance.now();
+        didou.classList.add("peint");
+        const pas = now => {
+          const p = Math.min(1, (now - t0) / duree), f = p * bandes, k = Math.min(bandes - 1, Math.floor(f)), w = (f - k) * 100;
+          const y0 = k / bandes * 100, y1 = (k + 1) / bandes * 100;
+          img.style.clipPath = p >= 1 ? "none" : (k % 2 === 0
+            ? `polygon(0 0, 100% 0, 100% ${y0}%, ${w}% ${y0}%, ${w}% ${y1}%, 0 ${y1}%)`
+            : `polygon(0 0, 100% 0, 100% ${y1}%, ${100 - w}% ${y1}%, ${100 - w}% ${y0}%, 0 ${y0}%)`);
+          if (p < 1) requestAnimationFrame(pas); else { toiles[i].classList.add("peinte"); didou.classList.remove("peint"); eclabousser(i); fin(); }
+        };
+        requestAnimationFrame(pas);
+      });
+      let lance = false;
+      const atelier = async () => {
+        for (let i = 0; i < toiles.length; i++) { await marcher(i); actuelle = i; await peindre(i); await attendre(350); }
+        vitrines.classList.add("fini");
+      };
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !lance) { lance = true; o.disconnect(); atelier(); } }, { threshold: .25 }).observe(vitrines);
+      addEventListener("resize", () => { if (!didou.getAnimations().length) poser(placeDevant(actuelle)); });
+    })();
 
 
     // Comment je travaille : la ligne avance avec le scroll et allume les étapes
