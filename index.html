@@ -322,6 +322,8 @@
     .videos-asp .v-mobile video { aspect-ratio: 9/16; object-fit: cover; }
     .videos-asp .v-pc video { aspect-ratio: 16/9; }
     .videos-asp figcaption { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+    .anim--large { grid-column: 1 / -1; }
+    .anim-boucle { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
     @media (max-width: 900px) { .anims { grid-template-columns: 1fr; } }
     @media (max-width: 620px) { .videos-asp { grid-template-columns: 1fr; } .videos-asp .v-mobile { width: 64%; justify-self: center; } }
     @media (prefers-reduced-motion: reduce) { .scene-od.joue::before, .scene-od.joue::after { animation: none; } .notes-od { display: none; } }
@@ -557,6 +559,14 @@
             <h3>ASP Fight Impact 93, l'intro</h3>
             <p>La vidéo d'entrée du site du club : le gorille enchaîne les coups, explose le sac, puis le titre et le logo apparaissent. Une version pour téléphone, une pour ordinateur, avec les bruitages.</p>
             <div class="tags"><span>Animation</span><span>Vidéo</span><span>Club</span></div>
+          </div>
+        </article>
+        <article class="anim anim--large">
+          <video class="anim-boucle" src="anim/gearless-pattes-ours.mp4" poster="anim/gearless-pattes-ours.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="L'aigle de Gearless Moe frappe dans les pattes d'ours tenues par le gorille de l'ASP Fight Impact 93"></video>
+          <div class="card-body">
+            <h3>Gearless Moe, l'aigle aux pattes d'ours</h3>
+            <p>Le personnage du coach Gearless Moe, un aigle en feu, enchaîne jab, direct et coups de genou dans les pattes d'ours tenues par le gorille de l'ASP Fight Impact 93. Elle tourne en boucle sur son site, à côté du choix des formules.</p>
+            <div class="tags"><span>Animation</span><span>Personnage</span><span>Coach</span></div>
           </div>
         </article>
       </div>
