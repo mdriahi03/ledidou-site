@@ -296,22 +296,40 @@
     .anims { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; align-items: stretch; }
     .anim { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
     .anim .card-body { padding: 22px 22px 24px; }
-    .scene-od { position: relative; aspect-ratio: 4/3.4; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 70% 60% at 50% 100%, #2a1a14 0%, #0d0807 70%); cursor: pointer; }
-    .scene-od::before, .scene-od::after { content: ""; position: absolute; top: -6%; width: 46%; height: 96%; background: linear-gradient(180deg, rgba(253,240,220,.42), rgba(253,240,220,0) 85%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(3px); mix-blend-mode: screen; opacity: .35; transition: opacity .4s; pointer-events: none; z-index: 0; }
-    .scene-od::before { left: 4%; transform: rotate(-18deg); transform-origin: 50% 0; }
-    .scene-od::after { right: 4%; transform: rotate(18deg); transform-origin: 50% 0; }
-    .scene-od.joue::before { opacity: .7; animation: od-g 3s ease-in-out infinite alternate; }
-    .scene-od.joue::after { opacity: .7; animation: od-d 2.6s ease-in-out infinite alternate; }
-    @keyframes od-g { to { transform: rotate(-6deg); } }
-    @keyframes od-d { to { transform: rotate(6deg); } }
-    .scene-od .estrade { position: absolute; z-index: 1; left: 22%; right: 22%; bottom: 9%; height: 9%; background: linear-gradient(180deg, #4a4b50 0 20%, #1d1e21 20%); clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
-    .scene-od img { position: absolute; z-index: 1; left: 50%; bottom: 17%; height: 70%; transform: translateX(-50%); filter: drop-shadow(0 10px 14px rgba(0,0,0,.7)); }
-    .scene-od .lancer-od { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); font-size: 1.4rem; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.55); transition: opacity .3s, transform .2s; z-index: 2; }
-    .scene-od .lancer-od:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .scene-od { position: relative; aspect-ratio: 1 / .92; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 70% 55% at 50% 62%, #1f1712 0%, #070606 75%); cursor: pointer; isolation: isolate; }
+    .scene-od > * { position: absolute; }
+    .od-fond { inset: 0; background: linear-gradient(0deg, rgba(3,3,4,.95) 0 22%, rgba(3,3,4,0) 40%); }
+    .od-portique { left: 4%; right: 4%; top: 4%; height: 4px; background: repeating-linear-gradient(90deg, #3a3b3f 0 6px, #1c1d20 6px 9px); border-radius: 2px; box-shadow: 0 1px 0 #000; }
+    .od-spot { top: 1%; width: 15%; aspect-ratio: 1; }
+    .od-spot.g { left: 1%; transform: rotate(-28deg); } .od-spot.d { right: 1%; transform: rotate(28deg); }
+    .od-mini { top: 5%; width: 6.5%; aspect-ratio: 1; }
+    .od-mini.m1 { left: 29%; } .od-mini.m2 { left: 46.75%; } .od-mini.m3 { left: 64.5%; }
+    .od-spot svg, .od-mini svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .od-faisceaux { inset: 0; pointer-events: none; mix-blend-mode: screen; }
+    .od-faisceaux i { position: absolute; top: 10%; height: 72%; background: linear-gradient(180deg, rgba(253,246,227,.55), rgba(253,246,227,.08) 75%, transparent); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(2px); opacity: .75; }
+    .od-faisceaux .fx-g { left: 3%; width: 52%; transform-origin: 18% 0; animation: od-balaye-g 3.2s ease-in-out infinite alternate; }
+    .od-faisceaux .fx-d { right: 3%; width: 52%; transform-origin: 82% 0; animation: od-balaye-d 2.7s ease-in-out infinite alternate; }
+    .od-faisceaux .fx-p { top: 11%; height: 58%; width: 22%; animation: od-clignote 1.4s ease-in-out infinite alternate; }
+    .od-faisceaux .fx-1 { left: 21%; } .od-faisceaux .fx-2 { left: 38.75%; animation-delay: -.5s; } .od-faisceaux .fx-3 { left: 56.5%; animation-delay: -1s; }
+    @keyframes od-balaye-g { from { transform: rotate(-32deg); } to { transform: rotate(-14deg); } }
+    @keyframes od-balaye-d { from { transform: rotate(32deg); } to { transform: rotate(14deg); } }
+    @keyframes od-clignote { from { opacity: .12; } to { opacity: .4; } }
+    .scene-od .estrade { left: 19%; right: 19%; top: 66%; height: 10%; background: linear-gradient(180deg, #4a4b50 0 18%, #1d1e21 18%); clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); box-shadow: 0 6px 12px rgba(0,0,0,.7); }
+    .scene-od img { left: 50%; bottom: 32%; height: 58%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+    .od-foule { left: -2%; bottom: 0; width: 104%; height: 30%; overflow: visible; }
+    .od-foule .p { fill: #0e0e10; stroke: rgba(233,231,227,.3); stroke-width: .7; transform-box: fill-box; transform-origin: 50% 100%; animation: od-saute .48s ease-in-out infinite alternate; animation-delay: var(--d); }
+    .od-foule .bras { stroke: #0e0e10; }
+    .od-foule .rang-fond .p { fill: #19191c; stroke: rgba(233,231,227,.18); }
+    .od-foule .rang-fond .bras { stroke: #19191c; }
+    .od-foule .tel { fill: #fdf6e3; stroke: none; opacity: .85; }
+    @keyframes od-saute { from { transform: translateY(0); } to { transform: translateY(calc(var(--h) * -1)); } }
+    .scene-od .lancer-od { right: 14px; top: 14%; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); font-size: 1rem; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.55); transition: opacity .3s, transform .2s; z-index: 2; }
+    .scene-od .lancer-od:hover { transform: scale(1.06); }
     .scene-od.joue .lancer-od { opacity: 0; pointer-events: none; }
-    .notes-od { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .scene-od.pause-anim *, .scene-od.pause-anim .p { animation-play-state: paused !important; }
+    .notes-od { inset: 0; pointer-events: none; z-index: 1; }
     .notes-od span { position: absolute; left: var(--x); top: var(--y); font: 700 var(--s) Arial, sans-serif; color: var(--text); text-shadow: 0 0 8px rgba(0,0,0,.8); opacity: 0; animation: od-note 1.9s cubic-bezier(.2,.7,.3,1) forwards; }
-    @keyframes od-note { 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -90px) scale(1.15) rotate(var(--r)); } }
+    @keyframes od-note { 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -70px) scale(1.15) rotate(var(--r)); } }
     .lecteur-od { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
     .lecteur-od button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: .9rem; display: grid; place-items: center; transition: border-color .2s; }
     .lecteur-od button:hover { border-color: var(--accent); }
@@ -331,7 +349,7 @@
     .anim-boucle { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
     @media (max-width: 900px) { .anims { grid-template-columns: 1fr; } }
     @media (max-width: 620px) { .videos-asp { grid-template-columns: 1fr; } .videos-asp .v-mobile { width: 64%; justify-self: center; } }
-    @media (prefers-reduced-motion: reduce) { .scene-od.joue::before, .scene-od.joue::after { animation: none; } .notes-od { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .od-faisceaux i, .od-foule .p { animation: none; } .notes-od { display: none; } }
 
     /* Offres */
     .offers { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
@@ -533,14 +551,20 @@
       <div class="anims">
         <article class="anim">
           <div class="scene-od" id="sceneOd">
+            <div class="od-fond" aria-hidden="true"></div>
+            <div class="od-faisceaux" aria-hidden="true"><i class="fx-g"></i><i class="fx-d"></i><i class="fx-p fx-1"></i><i class="fx-p fx-2"></i><i class="fx-p fx-3"></i></div>
+            <div class="od-portique" aria-hidden="true"></div>
+            <span class="od-spot g" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="17" y="0" width="6" height="9" fill="#2a2b2e"/><path d="M8 12 h24 l-3 20 h-18 z" fill="#1b1c1f" stroke="#000" stroke-width="2"/><ellipse cx="20" cy="32" rx="10" ry="4" fill="#fdf6e3"/></svg></span><span class="od-spot d" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="17" y="0" width="6" height="9" fill="#2a2b2e"/><path d="M8 12 h24 l-3 20 h-18 z" fill="#1b1c1f" stroke="#000" stroke-width="2"/><ellipse cx="20" cy="32" rx="10" ry="4" fill="#fdf6e3"/></svg></span>
+            <span class="od-mini m1" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span><span class="od-mini m2" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span><span class="od-mini m3" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span>
             <div class="estrade" aria-hidden="true"></div>
-            <img id="rappeurOd" src="anim/oddyel-repos.png" alt="Le personnage d'Oddyel qui rappe sur scène" width="240" height="317">
+            <img id="rappeurOd" src="anim/oddyel-rappe.webp" alt="Le personnage d'Oddyel qui rappe sur scène devant la foule" width="240" height="317">
             <div class="notes-od" id="notesOd" aria-hidden="true"></div>
+            <svg class="od-foule" viewBox="0 0 240 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="rang-fond"><g class="p" style="--d:-0.70s;--h:2.8px"><path d="M-7.0 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="3.8" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.47s;--h:3.6px"><path d="M10.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="21.2" cy="23.8" r="5.0"/><path class="bras" d="M15.3 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.00s;--h:2.2px"><path d="M28.9 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="39.7" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.37s;--h:3.4px"><path d="M44.1 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="54.9" cy="23.8" r="5.0"/><path class="bras" d="M60.8 37.1 L64.4 21.3" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect class="tel" x="63.0" y="16.2" width="2.9" height="4.3" rx=".8"/></g><g class="p" style="--d:-0.64s;--h:2.8px"><path d="M61.2 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="72.0" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.46s;--h:2.1px"><path d="M78.5 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="89.3" cy="23.8" r="5.0"/><path class="bras" d="M83.4 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.36s;--h:4.1px"><path d="M93.9 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="104.7" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.06s;--h:2.0px"><path d="M112.2 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="123.0" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.19s;--h:4.3px"><path d="M129.7 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="140.5" cy="23.8" r="5.0"/><path class="bras" d="M134.6 37.1 L131.0 21.3" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect class="tel" x="129.5" y="16.2" width="2.9" height="4.3" rx=".8"/></g><g class="p" style="--d:-0.42s;--h:4.5px"><path d="M147.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="158.2" cy="23.8" r="5.0"/><path class="bras" d="M152.2 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.38s;--h:3.4px"><path d="M161.6 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="172.4" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.70s;--h:2.7px"><path d="M179.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="190.2" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.28s;--h:2.0px"><path d="M195.6 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="206.4" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.68s;--h:2.3px"><path d="M215.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="226.2" cy="23.8" r="5.0"/><path class="bras" d="M232.2 37.1 q1.4 -10.1 5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.64s;--h:2.0px"><path d="M232.0 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="242.8" cy="23.8" r="5.0"/></g></g><rect x="-10" y="47" width="260" height="20" fill="#121214"/><g class="rang-devant"><g class="p" style="--d:-0.72s;--h:2.4px"><path d="M-7.7 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="7.3" cy="35.5" r="7.0"/><path class="bras" d="M15.5 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.40s;--h:2.5px"><path d="M20.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="35.9" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.38s;--h:3.0px"><path d="M43.8 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="58.8" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.38s;--h:2.5px"><path d="M64.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="79.9" cy="35.5" r="7.0"/><path class="bras" d="M88.2 54.0 L93.2 32.0" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect class="tel" x="91.2" y="25.0" width="4.0" height="6.0" rx=".8"/></g><g class="p" style="--d:-0.78s;--h:4.4px"><path d="M87.7 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="102.7" cy="35.5" r="7.0"/><path class="bras" d="M110.9 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.90s;--h:2.0px"><path d="M107.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="122.9" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.35s;--h:4.1px"><path d="M130.1 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="145.1" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.04s;--h:2.4px"><path d="M156.2 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="171.2" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.23s;--h:3.9px"><path d="M176.4 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="191.4" cy="35.5" r="7.0"/><path class="bras" d="M199.6 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.75s;--h:3.0px"><path d="M200.1 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="215.1" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.08s;--h:3.5px"><path d="M223.5 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="238.5" cy="35.5" r="7.0"/><path class="bras" d="M230.2 54.0 L225.2 32.0" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect class="tel" x="223.2" y="25.0" width="4.0" height="6.0" rx=".8"/></g></g><rect x="0" y="56" width="240" height="10" fill="#0a0a0c"/></svg>
             <button class="lancer-od" id="lancerOd" type="button" aria-label="Écouter un son d'Oddyel">▶</button>
           </div>
           <div class="card-body">
             <h3>Oddyel, sur scène</h3>
-            <p>Sur le site d'Oddyel, on lance un son et son personnage se met à rapper sur une mini-scène, avec la foule et les projecteurs. Clique pour écouter.</p>
+            <p>Le personnage d'Oddyel rappe sur sa mini-scène, sous les projecteurs, devant une foule qui saute. Lance un son pour l'écouter.</p>
             <div class="lecteur-od">
               <button type="button" id="playOd" aria-label="Lecture">▶</button>
               <button type="button" id="suivantOd" aria-label="Son suivant">›</button>
@@ -759,7 +783,7 @@
             notes = document.getElementById("notesOd"), play = document.getElementById("playOd"),
             titre = document.getElementById("titreOd"), audio = new Audio();
       const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let i = 0, minuteur = 0;
+      let i = 0;
       audio.preload = "none";
       const note = () => {
         const n = document.createElement("span"), micro = Math.random() < .5;
@@ -767,11 +791,16 @@
         n.style.cssText = `--x:${micro ? 45 : 50}%;--y:${micro ? 34 : 30}%;--dx:${Math.round(-40 + Math.random() * 70)}px;--r:${Math.round(-30 + Math.random() * 60)}deg;--s:${Math.round(15 + Math.random() * 10)}px`;
         notes.appendChild(n); n.addEventListener("animationend", () => n.remove());
       };
+      // la scène tourne en continu ; la musique ne change que les boutons
+      if (calme) img.src = "anim/oddyel-repos.png";
+      else {
+        let vu = false;
+        new IntersectionObserver(e => { vu = e[0].isIntersecting; scene.classList.toggle("pause-anim", !vu); }).observe(scene);
+        setInterval(() => { if (vu && !document.hidden) note(); }, 480);
+      }
       const etat = on => {
         scene.classList.toggle("joue", on);
-        img.src = on && !calme ? "anim/oddyel-rappe.webp" : "anim/oddyel-repos.png";
         play.textContent = on ? "❚❚" : "▶"; play.setAttribute("aria-label", on ? "Pause" : "Lecture");
-        clearInterval(minuteur); if (on && !calme) minuteur = setInterval(note, 480);
       };
       const charger = k => { i = (k + sons.length) % sons.length; audio.src = sons[i].src; titre.textContent = sons[i].t; };
       const lire = () => { if (!audio.src) charger(i); audio.play().catch(() => etat(false)); };
