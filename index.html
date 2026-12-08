@@ -927,12 +927,22 @@
         off.getContext("2d").drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) / 2, img.width * sc, img.height * sc);
         if (calme) { ctx.drawImage(off, 0, 0); return; }
         const motif = ctx.createPattern(off, "no-repeat");
-        const NX = 7, NY = 4; let cases = [], n = 0, phase = "peint", attente = 0, visible = false;
+        const NX = 7, NY = 4; let cases = [], n = 0, visible = false;
         const melanger = () => { cases = []; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) cases.push([x, y]); cases.sort(() => Math.random() - .5); };
         melanger();
+        // les ~20 % que le Didou ne finit jamais : des zones restées blanches sur les bords, aux contours de pinceau
+        const trous = document.createElement("canvas"); trous.width = W; trous.height = H;
+        const tc = trous.getContext("2d"); tc.strokeStyle = tc.fillStyle = CREME; tc.lineCap = "round";
+        [[0, 1, .36, .5], [1, 0, .3, .46], [1, .8, .22, .4], [.33, 1, .16, .2], [0, .25, .12, .3]].forEach(([fx, fy, rx, ry]) => {
+          for (let k = 0; k < 70; k++) {
+            const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random());
+            const x = fx * W + Math.cos(a) * d * rx * W, y = fy * H + Math.sin(a) * d * ry * H;
+            tc.lineWidth = 10 + Math.random() * 16; tc.beginPath(); tc.moveTo(x - 12, y - 4 + Math.random() * 8); tc.lineTo(x + 12, y + Math.random() * 8 - 4); tc.stroke();
+          }
+        });
         // un coup de pinceau : une courbe épaisse qui "peint" l'image
         const coup = () => {
-          const [cx, cy] = cases[n % cases.length], passe = Math.floor(n / cases.length);
+          const [cx, cy] = cases[n % cases.length], passe = Math.min(4, Math.floor(n / cases.length));
           const x = (cx + Math.random()) / NX * W, y = (cy + Math.random()) / NY * H;
           const a = Math.random() * Math.PI, l = 18 + Math.random() * 34;
           ctx.save();
@@ -941,15 +951,11 @@
           ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l);
           ctx.quadraticCurveTo(x + (Math.random() - .5) * 20, y + (Math.random() - .5) * 20, x + Math.cos(a) * l, y + Math.sin(a) * l);
           ctx.stroke(); ctx.restore();
+          ctx.drawImage(trous, 0, 0);
           if (++n % cases.length === 0) melanger();
         };
-        const tic = () => {
-          if (!visible || document.hidden) return;
-          if (phase === "peint") { coup(); if (n > cases.length * 7) { phase = "pause"; attente = 30; } }
-          else if (phase === "pause") { if (--attente <= 0) { phase = "efface"; attente = 40; } }
-          else { ctx.globalAlpha = .07; ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-                 if (--attente <= 0) { ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H); n = 0; melanger(); phase = "peint"; } }
-        };
+        // il peint sans arrêt, mais le tableau plafonne à ~80 % : jamais fini, jamais effacé
+        const tic = () => { if (visible && !document.hidden) coup(); };
         new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: "100px" }).observe(zone);
         setInterval(tic, 85);
       };
