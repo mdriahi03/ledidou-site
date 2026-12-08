@@ -248,8 +248,8 @@
     .bulle-anims .queue { position: absolute; right: clamp(120px, 15vw, 180px); bottom: -58px; width: 72px; height: 62px; overflow: visible; }
     /* Le Didou assis qui peint en continu, dans le coin de la bulle des animations */
     .atelier-assis { position: absolute; right: clamp(0px, 2vw, 30px); bottom: 0; width: clamp(230px, 30vw, 370px); aspect-ratio: 1 / .82; pointer-events: none; }
-    .chevalet-vivant { position: absolute; left: 2%; bottom: 0; width: 44%; height: 100%; }
-    .chevalet-vivant .toile-vivante { position: absolute; left: 0; top: 6%; width: 100%; aspect-ratio: 300 / 370; height: auto; background: #efe8de; box-shadow: 5px 5px 0 #5a4030, 0 18px 30px rgba(0,0,0,.5); }
+    .chevalet-vivant { position: absolute; left: -6%; bottom: 0; width: 60%; height: 100%; }
+    .chevalet-vivant .toile-vivante { position: absolute; left: 0; top: 18%; width: 100%; aspect-ratio: 400 / 250; height: auto; background: #efe8de; box-shadow: 5px 5px 0 #5a4030, 0 18px 30px rgba(0,0,0,.5); }
     .chevalet-vivant .pied { position: absolute; bottom: 0; width: 7%; height: 62%; background: #8a5530; border-radius: 3px; }
     .chevalet-vivant .p1 { left: 10%; transform: rotate(8deg); } .chevalet-vivant .p2 { left: 46%; height: 58%; } .chevalet-vivant .p3 { right: 10%; transform: rotate(-8deg); }
     .didou-assis { position: absolute; left: auto; top: auto; right: 0; bottom: 0; width: 58%; height: 100%; }
@@ -565,7 +565,7 @@
       <div class="atelier-assis" role="img" aria-label="Le Didou, assis sur son tabouret, peint une toile sans jamais s'arrêter">
         <div class="chevalet-vivant" aria-hidden="true">
           <span class="pied p1"></span><span class="pied p2"></span><span class="pied p3"></span>
-          <canvas class="toile-vivante" width="300" height="370" data-image="images/toile-didou.jpg"></canvas>
+          <canvas class="toile-vivante" width="400" height="250" data-image="images/toile-didou.jpg"></canvas>
         </div>
         <div class="didou-anim didou-assis" aria-hidden="true"><div class="sens"><img src="images/logo/le-didou-peintre.png" alt="" width="360" height="531" loading="lazy"></div></div>
       </div>
@@ -927,7 +927,7 @@
         off.getContext("2d").drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) / 2, img.width * sc, img.height * sc);
         if (calme) { ctx.drawImage(off, 0, 0); return; }
         const motif = ctx.createPattern(off, "no-repeat");
-        const NX = 5, NY = 6; let cases = [], n = 0, phase = "peint", attente = 0, visible = false;
+        const NX = 7, NY = 4; let cases = [], n = 0, phase = "peint", attente = 0, visible = false;
         const melanger = () => { cases = []; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) cases.push([x, y]); cases.sort(() => Math.random() - .5); };
         melanger();
         // un coup de pinceau : une courbe épaisse qui "peint" l'image
