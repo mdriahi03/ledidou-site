@@ -204,6 +204,12 @@
     .didou-anim img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; }
     .didou-anim.marche img { animation: didou-marche .32s ease-in-out infinite alternate; }
     .didou-anim.peint img { animation: didou-coup .22s ease-in-out infinite alternate; }
+    /* Didou 3D (chargé à part) : remplace l'image dès qu'il est prêt */
+    .didou-anim .didou-3d { position: absolute; left: -30%; top: -12%; width: 160%; height: 112%; display: block;
+      filter: drop-shadow(2px 0 0 #ebe2d3) drop-shadow(-2px 0 0 #ebe2d3) drop-shadow(0 2px 0 #ebe2d3) drop-shadow(0 -2px 0 #ebe2d3) drop-shadow(0 14px 16px rgba(0,0,0,.55)); }
+    .didou-anim.d3 img { visibility: hidden; animation: none; }
+    .didou-anim.d3 .sens, .didou-anim.d3.gauche .sens { transform: none; transition: none; }
+    .didou-anim .sens { position: relative; }
     @keyframes didou-marche { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
     @keyframes didou-coup { from { transform: rotate(-2deg); } to { transform: rotate(4deg) translateY(-3px); } }
     .goutte { position: absolute; z-index: 2; pointer-events: none; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
@@ -776,6 +782,8 @@
       didou.innerHTML = '<div class="sens"><img src="images/logo/le-didou-peintre.png" alt="Le Didou en train de peindre" width="360" height="531"></div>';
       vitrines.classList.add("atelier");
       vitrines.appendChild(didou);
+      // version 3D (Three.js), chargée seulement si les animations sont permises
+      if (!calme) import("/js/didou3d.js").then(m => m.monter(didou)).catch(() => {});
       const couleurs = ["#b8432f", "#e0806a", "#f2e8de", "#e0b13a", "#2a1a14", "#9a5b34"];
       let graine = 7; const hasard = () => (graine = (graine * 9301 + 49297) % 233280) / 233280;
       const tache = (taille, coul) => {
