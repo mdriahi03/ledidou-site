@@ -92,20 +92,24 @@ function construire() {
   const bassin = new Group(); bassin.position.y = 1.0; corps.add(bassin); P.bassin = bassin;
   const ceinture = piece(sphere(1), mPant); ceinture.scale.set(0.5, 0.3, 0.4); bassin.add(ceinture);
 
-  // jambes : pantalon large (profil tourné) + revers + baskets
-  const profilJambe = [[0, 0.06], [0.24, 0.04], [0.28, -0.12], [0.29, -0.38], [0.26, -0.6], [0.22, -0.74], [0.21, -0.79], [0, -0.8]].reverse()
-    .map(([r, y]) => new Vector2(r, y));
-  const geoJambe = new LatheGeometry(profilJambe, 28);
+  // jambes : cuisse + genou + tibia (pantalon large), revers, baskets
+  const lathe = pts => new LatheGeometry(pts.reverse().map(([r, y]) => new Vector2(r, y)), 28);
+  const geoCuisse = lathe([[0, 0.06], [0.24, 0.04], [0.28, -0.12], [0.29, -0.38], [0.27, -0.46], [0, -0.48]]);
+  const geoTibia = lathe([[0, 0.03], [0.27, 0.0], [0.26, -0.2], [0.22, -0.34], [0.21, -0.39], [0, -0.4]]);
   for (const s of [1, -1]) {
     const hanche = new Group(); hanche.position.set(0.22 * s, 0, 0); bassin.add(hanche);
-    hanche.add(piece(geoJambe, mPant));
+    hanche.add(piece(geoCuisse, mPant));
+    const genou = new Group(); genou.position.y = -0.4; hanche.add(genou);
+    genou.add(new Mesh(sphere(0.268), mPant));
+    genou.add(piece(geoTibia, mPant));
     const revers = piece(new TorusGeometry(0.2, 0.045, 10, 24), toon(COUL.revers), 0.015);
-    revers.rotation.x = Math.PI / 2; revers.position.y = -0.76; hanche.add(revers);
-    const pied = new Group(); pied.position.y = -0.86; hanche.add(pied);
+    revers.rotation.x = Math.PI / 2; revers.position.y = -0.36; genou.add(revers);
+    const pied = new Group(); pied.position.y = -0.46; genou.add(pied);
     const basket = piece(sphere(1), toon(COUL.basket)); basket.scale.set(0.2, 0.13, 0.32); basket.position.z = 0.08; pied.add(basket);
     const semelle = piece(new CylinderGeometry(1, 1, 1, 24), toon(COUL.semelle), 0.012);
     semelle.scale.set(0.21, 0.05, 0.33); semelle.position.set(0, -0.1, 0.08); pied.add(semelle);
     P[s > 0 ? "hancheG" : "hancheD"] = hanche;
+    P[s > 0 ? "genouG" : "genouD"] = genou;
   }
 
   // buste : pull noir
@@ -190,11 +194,23 @@ function construire() {
   visiere.scale.set(1, 1, 0.62); visiere.position.set(0, -0.03, 0.58); visiere.rotation.x = 0.28; casq.add(visiere);
   const bouton = piece(sphere(0.06, 12, 8), mCasq, 0.012); bouton.position.set(0, 0.28, 0.05); casq.add(bouton);
 
+  // tabouret (affiché seulement quand il est assis)
+  const tabouret = new Group(); tabouret.visible = false; racine.add(tabouret); P.tabouret = tabouret;
+  const bois = toon(0x8a5530);
+  const assise = piece(new CylinderGeometry(0.42, 0.4, 0.09, 28), bois, 0.016); assise.position.set(0, 0.27, -0.08); tabouret.add(assise);
+  for (let k = 0; k < 3; k++) {
+    const a = k / 3 * Math.PI * 2 + 0.5;
+    const pied = piece(new CylinderGeometry(0.035, 0.04, 0.3, 8), bois, 0.012);
+    pied.position.set(Math.cos(a) * 0.28, 0.13, -0.08 + Math.sin(a) * 0.28); pied.rotation.set(Math.sin(a) * 0.18, 0, -Math.cos(a) * 0.18);
+    tabouret.add(pied);
+  }
+
   return { racine, P };
 }
 
 // ---------- montage dans la page ----------
-export function monter(el) {
+// options : { assis: true, miroir: true, rot: 1.2, haut: 3.4 }
+export function monter(el, opts = {}) {
   const canvas = document.createElement("canvas");
   canvas.className = "didou-3d";
   canvas.setAttribute("aria-hidden", "true");
@@ -212,10 +228,12 @@ export function monter(el) {
 
   const { racine, P } = construire();
   scene.add(racine);
+  if (opts.miroir) racine.scale.x = -1;
+  if (opts.assis) P.tabouret.visible = true;
 
   // cadrage : le personnage (≈3,6 unités) remplit la boîte, le sol au bas du canvas
   const camera = new PerspectiveCamera(20, 1, 0.1, 50);
-  const HAUT = 3.75, CIBLE_Y = HAUT / 2 - 0.08;
+  const HAUT = opts.haut || 3.75, CIBLE_Y = HAUT / 2 - 0.08;
   const dist = (HAUT / 2) / Math.tan(10 * Math.PI / 180);
   camera.position.set(0, CIBLE_Y + 1.6, dist); camera.lookAt(0, CIBLE_Y, 0);
 
@@ -235,7 +253,7 @@ export function monter(el) {
   io.observe(el);
 
   // état animé (amortis)
-  const s = { rot: 0.55, marche: 0, peint: 0, phase: 0, clign: 3, tClign: 0, saut: 0, oreille: 0, vOreille: 0, bobPrec: 0 };
+  const s = { recharge: 0, rot: opts.assis ? (opts.rot ?? 1.2) : 0.55, marche: 0, peint: 0, phase: 0, clign: 3, tClign: 0, saut: 0, oreille: 0, vOreille: 0, bobPrec: 0 };
   const amortir = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
   let t0 = performance.now(), temps = 0, premier = true, actif = true;
 
@@ -246,8 +264,8 @@ export function monter(el) {
     if (!visible || document.hidden) return;
 
     const force = el.dataset.etat;
-    const enMarche = force ? force === "marche" : el.classList.contains("marche");
-    const enPeinture = force ? force === "peint" : el.classList.contains("peint");
+    const enMarche = !opts.assis && (force ? force === "marche" : el.classList.contains("marche"));
+    const enPeinture = opts.assis || (force ? force === "peint" : el.classList.contains("peint"));
     const aGauche = el.classList.contains("gauche");
     const fini = el.closest(".fini") && !enMarche && !enPeinture;
 
@@ -256,6 +274,7 @@ export function monter(el) {
     if (enMarche) cibleRot = aGauche ? -1.15 : 1.15;
     else if (enPeinture) cibleRot = 1.25;
     else if (fini) cibleRot = 0.15;
+    if (opts.assis) cibleRot = opts.rot ?? 1.2;
     if (el.dataset.rot) cibleRot = +el.dataset.rot;
     s.rot = amortir(s.rot, cibleRot, 9, dt);
     s.marche = amortir(s.marche, enMarche ? 1 : 0, 10, dt);
@@ -268,7 +287,17 @@ export function monter(el) {
     const bob = Math.abs(Math.sin(ph)) * 0.09 * m;
     P.hancheD.rotation.x = Math.sin(ph) * 0.62 * m;
     P.hancheG.rotation.x = -Math.sin(ph) * 0.62 * m;
+    P.genouD.rotation.x = Math.max(0, -Math.sin(ph)) * 0.55 * m;
+    P.genouG.rotation.x = Math.max(0, Math.sin(ph)) * 0.55 * m;
     P.corps.position.y = bob;
+    if (opts.assis) {
+      // assis sur le tabouret : cuisses à l'horizontale, tibias vers le sol, petit tapotement du pied
+      P.hancheD.rotation.x = P.hancheG.rotation.x = -1.5;
+      P.genouD.rotation.x = 1.5 + Math.max(0, Math.sin(temps * 4)) * 0.08;
+      P.genouG.rotation.x = 1.42;
+      P.hancheD.rotation.z = 0.08; P.hancheG.rotation.z = -0.08;
+      P.corps.position.y = -0.4;
+    }
     P.corps.rotation.z = Math.sin(ph) * 0.05 * m;
     P.buste.rotation.y = Math.sin(ph) * 0.12 * m;
     P.buste.rotation.x = 0.08 * m + 0.06 * s.peint;
@@ -284,6 +313,13 @@ export function monter(el) {
     P.epauleD.rotation.z = -0.12 * (1 - p) + p * (-0.1 + coup2 * 0.14);
     P.epauleD.rotation.y = p * 0.2;
     P.poignetD.rotation.x = p * (-0.15 + coup * 0.3);
+    if (opts.assis) {
+      const cycle = temps % 7, r = cycle > 5.6 ? Math.sin((cycle - 5.6) / 1.4 * Math.PI) : 0;
+      s.recharge = r;
+      P.epauleD.rotation.x += r * (-0.75 - P.epauleD.rotation.x);
+      P.epauleD.rotation.z += r * (0.55 - P.epauleD.rotation.z);
+      P.poignetD.rotation.x += r * (0.4 - P.poignetD.rotation.x);
+    }
     // bras gauche : tient la palette devant lui
     P.epauleG.rotation.x = -0.55 + Math.sin(ph) * 0.2 * m - 0.1 * p;
     P.epauleG.rotation.z = 0.32 + 0.05 * Math.sin(temps * 1.7);
@@ -291,7 +327,8 @@ export function monter(el) {
     // tête : regarde la toile quand il peint, petit hochement en marchant
     P.tete.rotation.x = Math.sin(ph * 2) * 0.04 * m + p * 0.06 + Math.sin(temps * 1.3) * 0.02;
     P.tete.rotation.z = Math.sin(temps * 0.9) * 0.04 * (1 - m) + coup * 0.025 * p;
-    P.tete.rotation.y = p * 0.15;
+    P.tete.rotation.y = p * 0.15 - s.recharge * 0.5;
+    P.tete.rotation.x += s.recharge * 0.2;
 
     // oreilles : ressort qui suit le rebond
     const vitesseBob = (bob - s.bobPrec) / Math.max(dt, 1e-3); s.bobPrec = bob;

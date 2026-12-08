@@ -246,8 +246,16 @@
     .bulle-wrap { position: relative; padding-bottom: clamp(150px, 18vw, 210px); }
     .bulle-anims { position: relative; background: var(--surface-2); border: 4px solid var(--text); border-radius: clamp(28px, 4vw, 56px); padding: clamp(16px, 3vw, 36px); }
     .bulle-anims .queue { position: absolute; right: clamp(120px, 15vw, 180px); bottom: -58px; width: 72px; height: 62px; overflow: visible; }
-    .didou-crayon { position: absolute; right: clamp(4px, 3vw, 40px); bottom: 0; width: clamp(118px, 15vw, 180px); height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-action 3.2s ease-in-out infinite; }
-    @keyframes didou-action { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-4deg) translateY(-6px); } 82% { transform: rotate(2deg) translateY(0); } 88% { transform: rotate(-1deg); } }
+    /* Le Didou assis qui peint en continu, dans le coin de la bulle des animations */
+    .atelier-assis { position: absolute; right: clamp(0px, 2vw, 30px); bottom: 0; width: clamp(230px, 30vw, 370px); aspect-ratio: 1 / .82; pointer-events: none; }
+    .chevalet-vivant { position: absolute; left: 2%; bottom: 0; width: 44%; height: 100%; }
+    .chevalet-vivant .toile-vivante { position: absolute; left: 0; top: 6%; width: 100%; aspect-ratio: 300 / 370; height: auto; background: #efe8de; box-shadow: 5px 5px 0 #5a4030, 0 18px 30px rgba(0,0,0,.5); }
+    .chevalet-vivant .pied { position: absolute; bottom: 0; width: 7%; height: 62%; background: #8a5530; border-radius: 3px; }
+    .chevalet-vivant .p1 { left: 10%; transform: rotate(8deg); } .chevalet-vivant .p2 { left: 46%; height: 58%; } .chevalet-vivant .p3 { right: 10%; transform: rotate(-8deg); }
+    .didou-assis { position: absolute; left: auto; top: auto; right: 0; bottom: 0; width: 58%; height: 100%; }
+    .didou-assis img { position: absolute; bottom: 0; right: 4%; height: 92%; width: auto; transform: scaleX(-1); filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+    .didou-assis.d3 img { visibility: hidden; }
+    .didou-assis .sens { position: absolute; inset: 0; }
     /* Qui suis-je ? : tout le texte dans la grosse bulle, le Didou perplexe en bas à gauche */
     .bulle-gauche { --dw: clamp(68px, 9vw, 120px); display: flex; align-items: flex-end; gap: clamp(26px, 4vw, 60px); padding-bottom: 0; }
     .bulle-gauche .bulle-anims { flex: 1; min-width: 0; }
@@ -554,7 +562,13 @@
       </div>
       <svg class="queue" viewBox="0 0 72 62" aria-hidden="true"><path d="M0 0 L70 58 L52 0 Z" fill="#221714"/><path d="M1 0 L70 58 L52 0" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="2" y="-4" width="48" height="6" fill="#221714"/></svg>
       </div>
-      <img class="didou-crayon" src="images/logo/le-didou-clap.png" alt="Le Didou, en réalisateur, tient le clap : « Action ! », c'est lui qui a tout animé" width="366" height="520" loading="lazy">
+      <div class="atelier-assis" role="img" aria-label="Le Didou, assis sur son tabouret, peint une toile sans jamais s'arrêter">
+        <div class="chevalet-vivant" aria-hidden="true">
+          <span class="pied p1"></span><span class="pied p2"></span><span class="pied p3"></span>
+          <canvas class="toile-vivante" width="300" height="370" data-image="images/toile-didou.jpg"></canvas>
+        </div>
+        <div class="didou-anim didou-assis" aria-hidden="true"><div class="sens"><img src="images/logo/le-didou-peintre.png" alt="" width="360" height="531" loading="lazy"></div></div>
+      </div>
       </div>
     </section>
 
@@ -896,6 +910,51 @@
       addEventListener("resize", () => { if (!didou.getAnimations().length) poser(placeDevant(actuelle)); });
     })();
 
+
+    // Animations : le Didou assis peint une toile en continu (elle ne se termine jamais vraiment)
+    (() => {
+      const zone = document.querySelector(".atelier-assis"); if (!zone) return;
+      const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const didou = zone.querySelector(".didou-assis");
+      if (!calme) import("/js/didou3d.js").then(m => m.monter(didou, { assis: true, miroir: true, rot: -1.15, haut: 3.55 })).catch(() => {});
+      const toile = zone.querySelector(".toile-vivante"), ctx = toile.getContext("2d");
+      const W = toile.width, H = toile.height, CREME = "#efe8de";
+      ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H);
+      const img = new Image();
+      img.onload = () => {
+        const off = document.createElement("canvas"); off.width = W; off.height = H;
+        const sc = Math.max(W / img.width, H / img.height);
+        off.getContext("2d").drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) / 2, img.width * sc, img.height * sc);
+        if (calme) { ctx.drawImage(off, 0, 0); return; }
+        const motif = ctx.createPattern(off, "no-repeat");
+        const NX = 5, NY = 6; let cases = [], n = 0, phase = "peint", attente = 0, visible = false;
+        const melanger = () => { cases = []; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) cases.push([x, y]); cases.sort(() => Math.random() - .5); };
+        melanger();
+        // un coup de pinceau : une courbe épaisse qui "peint" l'image
+        const coup = () => {
+          const [cx, cy] = cases[n % cases.length], passe = Math.floor(n / cases.length);
+          const x = (cx + Math.random()) / NX * W, y = (cy + Math.random()) / NY * H;
+          const a = Math.random() * Math.PI, l = 18 + Math.random() * 34;
+          ctx.save();
+          ctx.globalAlpha = .55 + Math.random() * .4;
+          ctx.strokeStyle = motif; ctx.lineCap = "round"; ctx.lineWidth = Math.max(6, 16 + Math.random() * 18 - passe * 2.5);
+          ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l);
+          ctx.quadraticCurveTo(x + (Math.random() - .5) * 20, y + (Math.random() - .5) * 20, x + Math.cos(a) * l, y + Math.sin(a) * l);
+          ctx.stroke(); ctx.restore();
+          if (++n % cases.length === 0) melanger();
+        };
+        const tic = () => {
+          if (!visible || document.hidden) return;
+          if (phase === "peint") { coup(); if (n > cases.length * 7) { phase = "pause"; attente = 30; } }
+          else if (phase === "pause") { if (--attente <= 0) { phase = "efface"; attente = 40; } }
+          else { ctx.globalAlpha = .07; ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+                 if (--attente <= 0) { ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H); n = 0; melanger(); phase = "peint"; } }
+        };
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: "100px" }).observe(zone);
+        setInterval(tic, 85);
+      };
+      img.src = toile.dataset.image;
+    })();
 
     // Comment je travaille : la ligne avance avec le scroll et allume les étapes
     const tl = document.getElementById("timeline");
