@@ -250,6 +250,9 @@
     .atelier-assis { position: absolute; right: clamp(0px, 2vw, 30px); bottom: 0; width: clamp(230px, 30vw, 370px); aspect-ratio: 1 / .82; pointer-events: none; }
     .chevalet-vivant { position: absolute; left: -6%; bottom: 0; width: 60%; height: 100%; }
     .chevalet-vivant .toile-vivante { position: absolute; left: 0; top: 18%; width: 100%; aspect-ratio: 400 / 250; height: auto; background: #efe8de; box-shadow: 5px 5px 0 #5a4030, 0 18px 30px rgba(0,0,0,.5); }
+    .chevalet-vivant .toile-vivante { transition: opacity .6s ease; }
+    .chevalet-vivant .toile-vivante.portrait { left: 6%; top: 2%; width: 68%; aspect-ratio: 2 / 3; }
+    .chevalet-vivant .toile-vivante.change { opacity: 0; }
     .chevalet-vivant .pied { position: absolute; bottom: 0; width: 7%; height: 62%; background: #8a5530; border-radius: 3px; }
     .chevalet-vivant .p1 { left: 10%; transform: rotate(8deg); } .chevalet-vivant .p2 { left: 46%; height: 58%; } .chevalet-vivant .p3 { right: 10%; transform: rotate(-8deg); }
     .didou-assis { position: absolute; left: auto; top: auto; right: 0; bottom: 0; width: 58%; height: 100%; }
@@ -609,10 +612,10 @@
       </div>
       <svg class="queue" viewBox="0 0 72 62" aria-hidden="true"><path d="M0 0 L70 58 L52 0 Z" fill="#221714"/><path d="M1 0 L70 58 L52 0" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="2" y="-4" width="48" height="6" fill="#221714"/></svg>
       </div>
-      <div class="atelier-assis" role="img" aria-label="Le Didou, assis sur son tabouret, peint une toile sans jamais s'arrêter">
+      <div class="atelier-assis" role="img" aria-label="Le Didou, assis sur son tabouret, peint une toile après l'autre sans jamais s'arrêter">
         <div class="chevalet-vivant" aria-hidden="true">
           <span class="pied p1"></span><span class="pied p2"></span><span class="pied p3"></span>
-          <canvas class="toile-vivante" width="400" height="250" data-image="images/toile-didou.jpg"></canvas>
+          <canvas class="toile-vivante" width="400" height="250" data-images="images/toile-didou.jpg images/toiles/01.jpg images/toiles/02.jpg images/toiles/03.jpg images/toiles/04.jpg images/toiles/05.jpg images/toiles/06.jpg images/toiles/07.jpg images/toiles/08.jpg images/toiles/09.jpg"></canvas>
         </div>
         <div class="didou-anim didou-assis" aria-hidden="true"><div class="sens"><img src="images/logo/le-didou-peintre.png" alt="" width="360" height="531" loading="lazy"></div></div>
       </div>
@@ -965,55 +968,65 @@
     })();
 
 
-    // Animations : le Didou assis peint une toile en continu (elle ne se termine jamais vraiment)
+    // Animations : le Didou assis peint ses toiles l'une après l'autre : il finit, on admire, toile neuve, la suivante
     (() => {
       const zone = document.querySelector(".atelier-assis"); if (!zone) return;
       const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const didou = zone.querySelector(".didou-assis");
       if (!calme) import("/js/didou3d.js").then(m => m.monter(didou, { assis: true, miroir: true, rot: -1.15, haut: 3.55 })).catch(() => {});
-      const toile = zone.querySelector(".toile-vivante"), ctx = toile.getContext("2d");
-      const W = toile.width, H = toile.height, CREME = "#efe8de";
-      ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H);
-      const img = new Image();
-      img.onload = () => {
-        const off = document.createElement("canvas"); off.width = W; off.height = H;
+      const toile = zone.querySelector(".toile-vivante"), ctx = toile.getContext("2d"), CREME = "#efe8de";
+      const sources = toile.dataset.images.split(/\s+/);
+      const charge = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+      let k = 0, visible = false;
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: "100px" }).observe(zone);
+      const attendre = ms => new Promise(ok => setTimeout(ok, ms));
+      const pret = async () => { while (!visible || document.hidden) await attendre(400); };
+      const prepare = img => {
+        const portrait = img.height > img.width;
+        toile.classList.toggle("portrait", portrait);
+        toile.width = 400; toile.height = portrait ? 600 : 250;
+        const W = toile.width, H = toile.height, off = document.createElement("canvas"); off.width = W; off.height = H;
         const sc = Math.max(W / img.width, H / img.height);
         off.getContext("2d").drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) / 2, img.width * sc, img.height * sc);
-        if (calme) { ctx.drawImage(off, 0, 0); return; }
-        const motif = ctx.createPattern(off, "no-repeat");
-        const NX = 7, NY = 4; let cases = [], n = 0, visible = false;
-        const melanger = () => { cases = []; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) cases.push([x, y]); cases.sort(() => Math.random() - .5); };
-        melanger();
-        // les ~20 % que le Didou ne finit jamais : des zones restées blanches sur les bords, aux contours de pinceau
-        const trous = document.createElement("canvas"); trous.width = W; trous.height = H;
-        const tc = trous.getContext("2d"); tc.strokeStyle = tc.fillStyle = CREME; tc.lineCap = "round";
-        [[0, 1, .36, .5], [1, 0, .3, .46], [1, .8, .22, .4], [.33, 1, .16, .2], [0, .25, .12, .3]].forEach(([fx, fy, rx, ry]) => {
-          for (let k = 0; k < 70; k++) {
-            const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random());
-            const x = fx * W + Math.cos(a) * d * rx * W, y = fy * H + Math.sin(a) * d * ry * H;
-            tc.lineWidth = 10 + Math.random() * 16; tc.beginPath(); tc.moveTo(x - 12, y - 4 + Math.random() * 8); tc.lineTo(x + 12, y + Math.random() * 8 - 4); tc.stroke();
-          }
-        });
-        // un coup de pinceau : une courbe épaisse qui "peint" l'image
-        const coup = () => {
-          const [cx, cy] = cases[n % cases.length], passe = Math.min(4, Math.floor(n / cases.length));
-          const x = (cx + Math.random()) / NX * W, y = (cy + Math.random()) / NY * H;
-          const a = Math.random() * Math.PI, l = 18 + Math.random() * 34;
-          ctx.save();
-          ctx.globalAlpha = .55 + Math.random() * .4;
-          ctx.strokeStyle = motif; ctx.lineCap = "round"; ctx.lineWidth = Math.max(6, 16 + Math.random() * 18 - passe * 2.5);
-          ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l);
-          ctx.quadraticCurveTo(x + (Math.random() - .5) * 20, y + (Math.random() - .5) * 20, x + Math.cos(a) * l, y + Math.sin(a) * l);
-          ctx.stroke(); ctx.restore();
-          ctx.drawImage(trous, 0, 0);
-          if (++n % cases.length === 0) melanger();
-        };
-        // il peint sans arrêt, mais le tableau plafonne à ~80 % : jamais fini, jamais effacé
-        const tic = () => { if (visible && !document.hidden) coup(); };
-        new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: "100px" }).observe(zone);
-        setInterval(tic, 85);
+        ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H);
+        return off;
       };
-      img.src = toile.dataset.image;
+      const peindre = async off => {
+        const W = toile.width, H = toile.height, motif = ctx.createPattern(off, "no-repeat");
+        const NX = H > W ? 5 : 7, NY = Math.round(NX * H / W), PASSES = 6; let cases = [];
+        for (let passe = 0; passe < PASSES; passe++) {
+          cases = []; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) cases.push([x, y]); cases.sort(() => Math.random() - .5);
+          for (const [cx, cy] of cases) {
+            await pret();
+            const x = (cx + Math.random()) / NX * W, y = (cy + Math.random()) / NY * H;
+            const a = Math.random() * Math.PI, l = 22 + Math.random() * 40;
+            ctx.save(); ctx.globalAlpha = .6 + Math.random() * .4;
+            ctx.strokeStyle = motif; ctx.lineCap = "round"; ctx.lineWidth = Math.max(8, 30 + Math.random() * 22 - passe * 3.5);
+            ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l);
+            ctx.quadraticCurveTo(x + (Math.random() - .5) * 24, y + (Math.random() - .5) * 24, x + Math.cos(a) * l, y + Math.sin(a) * l);
+            ctx.stroke(); ctx.restore();
+            await attendre(85);
+          }
+        }
+        // les finitions : quelques glacis et l'image est complète
+        for (let g = 1; g <= 16; g++) { await pret(); ctx.save(); ctx.globalAlpha = g / 16; ctx.drawImage(off, 0, 0); ctx.restore(); await attendre(120); }
+      };
+      (async () => {
+        let img = await charge(sources[0]);
+        if (calme) { if (img) ctx.drawImage(prepare(img), 0, 0); return; }
+        for (;;) {
+          if (img) {
+            const off = prepare(img);
+            toile.classList.remove("change");
+            await peindre(off);
+            await attendre(4500); await pret();            // on admire la toile finie
+          }
+          k = (k + 1) % sources.length;
+          const suite = charge(sources[k]);
+          toile.classList.add("change"); await attendre(650); // il pose une toile neuve
+          img = await suite;
+        }
+      })();
     })();
 
     // Comment je travaille : la ligne avance avec le scroll et allume les étapes
