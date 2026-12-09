@@ -253,7 +253,7 @@ export function monter(el, opts = {}) {
   io.observe(el);
 
   // état animé (amortis)
-  const s = { recharge: 0, rot: opts.assis ? (opts.rot ?? 1.2) : 0.55, marche: 0, peint: 0, phase: 0, clign: 3, tClign: 0, saut: 0, oreille: 0, vOreille: 0, bobPrec: 0 };
+  const s = { recharge: 0, rot: opts.assis ? (opts.rot ?? 1.2) : 0.55, marche: 0, peint: 0, geste: 0, gx: -1.9, gz: 0.2, phase: 0, clign: 3, tClign: 0, saut: 0, oreille: 0, vOreille: 0, bobPrec: 0 };
   const amortir = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
   let t0 = performance.now(), temps = 0, premier = true, actif = true;
 
@@ -265,7 +265,10 @@ export function monter(el, opts = {}) {
 
     const force = el.dataset.etat;
     const enMarche = !opts.assis && (force ? force === "marche" : el.classList.contains("marche"));
-    const enPeinture = opts.assis || (force ? force === "peint" : el.classList.contains("peint"));
+    // gestes pour changer de toile (assis) : decroche / range / prend / pose
+    const GESTES = { decroche: [-1.15, -1.95, 0.1], range: [1.05, -1.1, 0.15], prend: [1.05, -0.75, 0.2], pose: [-1.15, -1.95, 0.1] };
+    const geste = GESTES[el.dataset.geste || ""];
+    const enPeinture = (opts.assis && !geste) || (!opts.assis && (force ? force === "peint" : el.classList.contains("peint")));
     const aGauche = el.classList.contains("gauche");
     const fini = el.closest(".fini") && !enMarche && !enPeinture;
 
@@ -275,7 +278,10 @@ export function monter(el, opts = {}) {
     else if (enPeinture) cibleRot = 1.25;
     else if (fini) cibleRot = 0.15;
     if (opts.assis) cibleRot = opts.rot ?? 1.2;
+    if (geste) cibleRot = geste[0];
     if (el.dataset.rot) cibleRot = +el.dataset.rot;
+    s.geste = amortir(s.geste, geste ? 1 : 0, 7, dt);
+    if (geste) { s.gx = amortir(s.gx, geste[1], 6, dt); s.gz = amortir(s.gz, geste[2], 6, dt); }
     s.rot = amortir(s.rot, cibleRot, 9, dt);
     s.marche = amortir(s.marche, enMarche ? 1 : 0, 10, dt);
     s.peint = amortir(s.peint, enPeinture ? 1 : 0, 8, dt);
@@ -313,7 +319,7 @@ export function monter(el, opts = {}) {
     P.epauleD.rotation.z = -0.12 * (1 - p) + p * (-0.1 + coup2 * 0.14);
     P.epauleD.rotation.y = p * 0.2;
     P.poignetD.rotation.x = p * (-0.15 + coup * 0.3);
-    if (opts.assis) {
+    if (opts.assis && !geste) {
       const cycle = temps % 7, r = cycle > 5.6 ? Math.sin((cycle - 5.6) / 1.4 * Math.PI) : 0;
       s.recharge = r;
       P.epauleD.rotation.x += r * (-0.75 - P.epauleD.rotation.x);
@@ -323,6 +329,17 @@ export function monter(el, opts = {}) {
     // bras gauche : tient la palette devant lui
     P.epauleG.rotation.x = -0.55 + Math.sin(ph) * 0.2 * m - 0.1 * p;
     P.epauleG.rotation.z = 0.32 + 0.05 * Math.sin(temps * 1.7);
+    // les deux bras tendus pour attraper / porter une toile
+    const gg = s.geste;
+    if (gg > 0.001) {
+      P.epauleD.rotation.x += gg * (s.gx - P.epauleD.rotation.x);
+      P.epauleD.rotation.z += gg * (-s.gz - P.epauleD.rotation.z);
+      P.epauleD.rotation.y *= 1 - gg;
+      P.poignetD.rotation.x += gg * (0.3 - P.poignetD.rotation.x);
+      P.epauleG.rotation.x += gg * (s.gx - P.epauleG.rotation.x);
+      P.epauleG.rotation.z += gg * (s.gz - P.epauleG.rotation.z);
+      P.buste.rotation.x += gg * 0.12;
+    }
 
     // tête : regarde la toile quand il peint, petit hochement en marchant
     P.tete.rotation.x = Math.sin(ph * 2) * 0.04 * m + p * 0.06 + Math.sin(temps * 1.3) * 0.02;
