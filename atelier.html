@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#110b09">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="preload" href="images/atelier/loft.webp" as="image">
-  <link rel="preload" href="images/atelier/lapin-peint.webp" as="image">
+  <link rel="preload" href="images/atelier/lapin-peint-a.webp" as="image">
   <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
@@ -37,17 +37,28 @@
     .plan > .decor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .vue[data-pan] .plan { transition: left 1.1s var(--ease); }
 
-    /* personnages */
+    /* personnages : on ne fait plus gigoter l'image, on enchaîne de vrais dessins */
     .perso { position: absolute; pointer-events: none; transform-origin: 50% 100%; }
-    .perso > img { display: block; height: 100%; width: auto; filter: drop-shadow(0 18px 16px rgba(0,0,0,.45)); transform-origin: 50% 100%; animation: respire 2.6s ease-in-out infinite; }
+    .perso > img { display: block; height: 100%; width: auto; filter: drop-shadow(0 18px 16px rgba(0,0,0,.45)); transform-origin: 50% 100%; animation: respire 3.6s ease-in-out infinite; }
     .perso.retourne > img { scale: -1 1; }
-    @keyframes respire { 50% { transform: scaleY(1.015) translateY(-.4%); } }
-    .perso.peint > img { animation: coup .5s ease-in-out infinite alternate; transform-origin: 30% 100%; }
-    @keyframes coup { from { transform: rotate(-1.5deg); } to { transform: rotate(2deg) translateY(-1%); } }
-    .perso.marche > img { animation: saut .34s ease-in-out infinite alternate; }
-    @keyframes saut { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-5%) rotate(2deg); } }
-    .perso.parle > img { animation: parle .45s ease-in-out infinite alternate; }
-    @keyframes parle { from { transform: rotate(-.6deg); } to { transform: rotate(.8deg) translateY(-.6%); } }
+    @keyframes respire { 50% { transform: scaleY(1.008); } }
+    .perso.parle > img { animation-duration: 2.8s; }
+    .anim-img > img { animation: none; }
+    .anim-img > img + img { position: absolute; left: 0; bottom: 0; }
+    .anim-img > img:not(.on) { visibility: hidden; }
+    .vol { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+    .vol.on { visibility: visible; }
+    .vol img { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; visibility: hidden; filter: drop-shadow(0 14px 12px rgba(0,0,0,.35)); will-change: transform; }
+    .vol img.on { visibility: visible; }
+    .poste { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+    .poste.on { visibility: visible; }
+    .poste img { position: absolute; display: block; }
+    .poste img:not(.on) { visibility: hidden; }
+    .sauteur { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; visibility: hidden; transform-origin: 0 0; }
+    .sauteur.on { visibility: visible; }
+    .sauteur img { position: absolute; left: 0; bottom: 0; display: block; width: auto; filter: drop-shadow(0 10px 8px rgba(0,0,0,.35)); transform-origin: 50% 100%; }
+    .sauteur img:not(.on) { visibility: hidden; }
+    .sauteur.retourne img { scale: -1 1; }
 
     /* quadrilatère placé en perspective sur le décor */
     .quad { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
@@ -100,14 +111,11 @@
     .goutte { position: absolute; border-radius: 50%; pointer-events: none; }
     .halo { position: absolute; pointer-events: none; border-radius: 6px; box-shadow: 0 0 0 0 rgba(240,163,94,.0); }
 
-    /* ---------- passage d'une toile à l'autre (le lapin nage) ---------- */
-    #riviere { position: fixed; inset: 0; z-index: 50; visibility: hidden; overflow: hidden; pointer-events: none;
-      background: radial-gradient(ellipse 80% 70% at 50% 50%, #241611, #0b0706 80%); }
-    #riviere.on { visibility: visible; }
-    #riviere .courant { position: absolute; left: 0; top: 0; width: 300%; height: 100%; }
-    #riviere .nageur { position: absolute; left: 50%; top: 50%; width: min(42vw, 420px); translate: -50% -50%; }
-    #riviere .nageur img { width: 100%; display: block; animation: nage .55s ease-in-out infinite alternate; filter: drop-shadow(0 20px 20px rgba(0,0,0,.5)); }
-    @keyframes nage { from { transform: translateY(-4%) rotate(-3deg); } to { transform: translateY(4%) rotate(2deg); } }
+    /* ---------- passage d'une étape à l'autre : un coup de pinceau ---------- */
+    #pinceau { position: fixed; inset: 0; z-index: 58; width: 100%; height: 100%; pointer-events: none; }
+    .titre-passage { position: fixed; left: 50%; top: 46%; z-index: 59; translate: -50% -50%; margin: 0; pointer-events: none; text-align: center;
+      font-family: var(--serif); font-weight: 600; font-style: italic; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.05; color: var(--creme); opacity: 0; text-shadow: 0 4px 30px rgba(0,0,0,.35); white-space: nowrap; }
+    .titre-passage small { display: block; font-family: var(--sans); font-style: normal; font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--abricot); margin-bottom: .7em; }
     .cadre { box-shadow: 0 0 0 clamp(6px, 1vw, 14px) #5a3b26, 0 0 0 clamp(8px, 1.3vw, 18px) #2a1a12, 0 40px 80px -20px rgba(0,0,0,.9) !important; border-radius: 2px; }
 
     /* ---------- scène 1 : l'exposé ---------- */
@@ -284,9 +292,11 @@
       <img class="decor" src="images/atelier/loft.webp" alt="" width="2400" height="1350">
       <div class="quad" id="toile" data-quad="55.3,19.4 73.9,17.0 71.0,60.0 52.5,61.2" role="button" tabindex="0" aria-label="Entrer dans la toile">
         <canvas></canvas>
-        <span class="remous"></span><span class="remous"></span>
       </div>
-      <div class="perso peint" id="lapin-atelier" style="left:24%;bottom:6%;height:62%"><img src="images/atelier/lapin-peint.webp" alt="" width="674" height="900"></div>
+      <div class="perso anim-img" id="lapin-atelier" style="left:16.2%;bottom:6%;height:62%">
+        <img class="on" data-f="a" src="images/atelier/lapin-peint-a.webp" alt="" width="815" height="900"><img data-f="b" src="images/atelier/lapin-peint-b.webp" alt="" width="815" height="900"><img data-f="c" src="images/atelier/lapin-peint-c.webp" alt="" width="815" height="900"><img data-f="k" src="images/atelier/lapin-peint-k.webp" alt="" width="815" height="900">
+      </div>
+      <div class="vol" id="vol"><img data-f="saut" src="images/atelier/lapin-saut.webp" alt="" width="627" height="809"><img data-f="plonge" src="images/atelier/lapin-plonge.webp" alt="" width="600" height="800"></div>
     </div>
     <div class="ui">
       <a class="marque" href="/">Nasr-<em>Designer</em></a>
@@ -333,9 +343,11 @@
     <div class="voile" style="background-image:url(images/atelier/salle-travail.webp)"></div>
     <div class="plan">
       <img class="decor" src="images/atelier/salle-travail.webp" alt="" width="3061" height="1312" loading="lazy">
-      <span class="poste-lumiere" style="left:0%"></span><span class="poste-lumiere" style="left:25%"></span><span class="poste-lumiere" style="left:51%"></span><span class="poste-lumiere" style="left:75%"></span>
-      <div class="feu" style="left:88%;top:14%;--c:#f0a35e"></div><div class="feu" style="left:93%;top:26%;--c:#e0806a"></div><div class="feu" style="left:84%;top:30%;--c:#f2e8de"></div>
-      <div class="perso" id="lapin-travail" style="left:23%;bottom:3%;height:60%"><img src="images/atelier/lapin-presente.webp" alt="" width="675" height="900" loading="lazy"></div>
+      <div class="poste" data-p="0"><img data-f="a" class="on" src="images/atelier/poste1-a.webp" alt="" loading="lazy" style="left:5.096%;top:38.567%;width:12.022%;height:41.235%"><img data-f="b" src="images/atelier/poste1-b.webp" alt="" loading="lazy" style="left:5.096%;top:38.567%;width:12.022%;height:41.235%"></div>
+      <div class="poste" data-p="1"><img data-f="a" class="on" src="images/atelier/poste2-a.webp" alt="" loading="lazy" style="left:26.985%;top:32.165%;width:13.852%;height:58.46%"><img data-f="b" src="images/atelier/poste2-b.webp" alt="" loading="lazy" style="left:26.985%;top:32.165%;width:13.852%;height:58.46%"></div>
+      <div class="poste" data-p="2"><img data-f="a" class="on" src="images/atelier/poste3-a.webp" alt="" loading="lazy" style="left:59.752%;top:40.091%;width:11.336%;height:40.168%"><img data-f="b" src="images/atelier/poste3-b.webp" alt="" loading="lazy" style="left:59.752%;top:40.091%;width:11.336%;height:40.168%"></div>
+      <div class="poste" data-p="3"><img data-f="a" class="on" src="images/atelier/poste4-a.webp" alt="" loading="lazy" style="left:74.485%;top:38.567%;width:18.001%;height:35.595%"><img data-f="b" src="images/atelier/poste4-b.webp" alt="" loading="lazy" style="left:73.799%;top:38.567%;width:18.687%;height:35.595%"></div>
+      <div class="sauteur" id="sauteur"><img data-f="k" src="images/atelier/lapin-accroupi.webp" alt="" width="536" height="757"><img data-f="saut" src="images/atelier/lapin-saut.webp" alt="" width="627" height="809"></div>
     </div>
   </section>
 
@@ -455,10 +467,8 @@
     </div>
   </div>
 
-  <div id="riviere" aria-hidden="true">
-    <svg class="courant" viewBox="0 0 3000 1000" preserveAspectRatio="none"></svg>
-    <div class="nageur"><img src="images/atelier/lapin-nage.webp" alt="" width="933" height="700"></div>
-  </div>
+  <canvas id="pinceau" aria-hidden="true" hidden></canvas>
+  <p class="titre-passage" id="titre-passage" aria-hidden="true"></p>
 
   <div class="fiche" id="fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-titre">
     <div class="page">
@@ -485,14 +495,14 @@
           { t: "Ce qui me passionne", x: "Les sports de combat, surtout le MMA. L'animation japonaise, le gaming, et Paris." },
           { t: "Aujourd'hui, je crée des sites web", x: "J'aime partir d'une idée et la creuser à fond, jusqu'à ce que le site te ressemble." },
           { t: "Ma devise", x: "« C'est en forgeant qu'on devient forgeron ! »" } ],
-        art: { fx: .36, perso: ["lapin-presente", 57, 9, 60] } },
+        art: { fx: .66, perso: ["lapin-presente", 57, 9, 60] } },
       { id: "travail", titre: "Comment je travaille", court: "Ma méthode",
         sous: [
-          { t: "1 · On en parle", x: "Tu me racontes ton projet, je te pose les bonnes questions et je te fais un devis gratuit.", fx: .14, px: 23, sens: 1 },
-          { t: "2 · La maquette", x: "Je te montre à quoi ressemblera ton site avant de le coder. On ajuste ensemble.", fx: .4, px: 44, sens: -1 },
-          { t: "3 · La création", x: "Je code ton site sur mesure et tu suis l'avancement.", fx: .66, px: 71, sens: -1 },
-          { t: "4 · En ligne", x: "Je publie ton site et je reste là pour les mises à jour, avec le suivi mensuel.", fx: .86, px: 80, sens: -1 } ],
-        art: { fx: .4, perso: ["lapin-presente", 33, 3, 60] } },
+          { t: "1 · On en parle", x: "Tu me racontes ton projet, je te pose les bonnes questions et je te fais un devis gratuit.", fx: .14, pied: [11.5, 80], seq: [["a", 420], ["b", 360], ["a", 300], ["b", 520]] },
+          { t: "2 · La maquette", x: "Je te montre à quoi ressemblera ton site avant de le coder. On ajuste ensemble.", fx: .36, pied: [31.5, 90.5], seq: [["a", 520], ["b", 640]] },
+          { t: "3 · La création", x: "Je code ton site sur mesure et tu suis l'avancement.", fx: .64, pied: [64.5, 80.5], seq: [["a", 150], ["b", 140], ["a", 160], ["b", 150], ["a", 700]] },
+          { t: "4 · En ligne", x: "Je publie ton site et je reste là pour les mises à jour, avec le suivi mensuel.", fx: .86, pied: [80.5, 74.5], seq: [["a", 380], ["b", 420]] } ],
+        art: { fx: .14, patch: ["poste1-a", [5.096, 38.567, 12.022, 41.235]] } },
       { id: "sites", titre: "Les sites que j'ai créés", court: "Mes sites",
         sous: [
           { t: "Oddyel", x: "Le site officiel d'Oddyel, rappeur du 13e basé à Saint-Denis (93) : ses sons, ses clips, son histoire et un formulaire de contact.", lien: "https://oddyel.com", url: "oddyel.com" },
@@ -581,6 +591,10 @@
       const ox = Math.min(0, Math.max(w - bw, w / 2 - a.fx * bw));
       if (a.flou) x.filter = "blur(4px) brightness(.6)";
       x.drawImage(bg, ox, 0, bw, h); x.filter = "none";
+      if (a.patch) {
+        const [nom, [px, py, pw, ph]] = a.patch, p = await charger(`images/atelier/${nom}.webp`);
+        x.drawImage(p, ox + px / 100 * bw, py / 100 * h, pw / 100 * bw, ph / 100 * h);
+      }
       if (a.perso) {
         const [nom, l, b, ht, centre] = a.perso;
         const p = await charger(`images/atelier/${nom}.webp`);
@@ -637,9 +651,24 @@
       return jeton === peinture;
     }
 
+    /* ---------- dessins enchaînés image par image ---------- */
+    const montrer = (el, f) => $$(":scope > img", el).forEach(m => m.classList.toggle("on", m.dataset.f === f));
+    const arreter = el => { if (el) clearTimeout(el._t); };
+    function jouer(el, seq) {
+      arreter(el); let n = 0;
+      const pas = () => { const [f, ms] = seq[n++ % seq.length]; montrer(el, f); if (!calme) el._t = setTimeout(pas, ms); };
+      pas();
+    }
+    const PEINT = [["a", 230], ["b", 190], ["a", 190], ["b", 210], ["a", 240], ["c", 640]];
+    const RETOUCHE = [["c", 2200], ["a", 420], ["b", 260], ["a", 520]];
+    function tween(ms, fn) {
+      return new Promise(fin => { const t0 = performance.now(), d = calme ? 1 : ms; const tic = t => { const k = Math.min(1, (t - t0) / d); fn(k); k < 1 ? requestAnimationFrame(tic) : fin(); }; requestAnimationFrame(tic); });
+    }
+    const doux = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+
     /* ---------- état ---------- */
     const etat = { i: 0, sous: 0, ou: "atelier", occupe: false };
-    const atelier = $("#vue-atelier"), lapinA = $("#lapin-atelier"), imgA = $("img", lapinA);
+    const atelier = $("#vue-atelier"), lapinA = $("#lapin-atelier");
     const scene = i => $(`#scene-${ETAPES[i].id}`);
     const uiScene = $("#ui-scene");
 
@@ -656,10 +685,10 @@
     async function peindreEtape(i) {
       majAtelier();
       $("#atelier-aide").textContent = "Il peint la toile…";
-      imgA.src = "images/atelier/lapin-peint.webp"; lapinA.className = "perso peint";
+      jouer(lapinA, PEINT);
       const ok = await peindre(i);
       if (!ok) return;
-      lapinA.className = "perso";
+      jouer(lapinA, RETOUCHE);
       $("#atelier-aide").textContent = "Clique sur la toile pour plonger dedans.";
     }
 
@@ -680,31 +709,87 @@
       return q._pts.map(([x, y]) => `${(plan._x + x).toFixed(1)}px ${(plan._y + y).toFixed(1)}px`).join(",");
     }
     const plein = "0px 0px,100% 0px,100% 100%,0px 100%";
+    const ondesActives = { k: null };
+    function ondes(u, v, ms) {
+      const W = ctx.canvas.width, H = ctx.canvas.height, base = new OffscreenCanvas(W, H);
+      base.getContext("2d").drawImage(ctx.canvas, 0, 0);
+      const cx = u * W, cy = v * H, R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)), bande = W * .028, lam = W * .085;
+      const jeton = ondesActives.k = {};
+      return tween(ms, k => {
+        if (jeton !== ondesActives.k) return;
+        ctx.globalAlpha = 1; ctx.drawImage(base, 0, 0);
+        const front = (k ** .8) * R * 1.25, amp = .075 * (1 - k) ** 1.4;
+        for (let r = Math.min(front, R + bande); r > bande; r -= bande) {
+          const d = front - r, s = 1 + amp * Math.sin(d / lam * Math.PI * 2) * Math.max(0, 1 - d / (R * .7));
+          if (Math.abs(s - 1) < .0015) continue;
+          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.arc(cx, cy, r - bande, 0, 7, true); ctx.clip();
+          ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-cx, -cy); ctx.drawImage(base, 0, 0); ctx.restore();
+        }
+        ctx.save(); ctx.lineWidth = W * .006;
+        for (let n = 0; n < 4; n++) { const r = front - n * lam; if (r <= 0) continue; ctx.strokeStyle = `rgba(255,244,225,${(.42 - n * .09) * (1 - k)})`; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); }
+        ctx.restore();
+        if (k === 1) ctx.drawImage(base, 0, 0);
+      });
+    }
+    function eclabousser(plan, x, y) {
+      const c = ["#b8432f", "#f0a35e", "#e0806a", "#f2e8de", "#6f9bd1", "#d9b26f"], W = plan._W;
+      for (let n = 0; n < 16; n++) {
+        const g = document.createElement("span"), t = W * (.004 + Math.random() * .009), a = Math.PI * (.55 + Math.random() * .9), v = W * (.03 + Math.random() * .07);
+        g.className = "goutte"; Object.assign(g.style, { left: x - t / 2 + "px", top: y - t / 2 + "px", width: t + "px", height: t * (1 + Math.random() * .6) + "px", background: c[n % c.length] });
+        plan.appendChild(g);
+        const dx = Math.cos(a) * v, dy = -Math.abs(Math.sin(a)) * v;
+        g.animate([{ transform: "translate(0,0) scale(.4)", opacity: 1 }, { transform: `translate(${dx * .7}px,${dy}px) scale(1)`, opacity: 1, offset: .45 }, { transform: `translate(${dx}px,${dy + W * .06}px) scale(.7)`, opacity: 0 }],
+          { duration: D(650 + Math.random() * 350), easing: "cubic-bezier(.2,.7,.4,1)" }).finished.then(() => g.remove());
+      }
+    }
     async function plonger() {
       if (etat.occupe || etat.ou !== "atelier") return;
-      occupe(true); peinture = null;
-      const plan = atelier.querySelector(".plan"), p = toile._pts;
+      occupe(true); peinture = null; arreter(lapinA);
+      const plan = atelier.querySelector(".plan"), p = toile._pts, W = plan._W, H = plan._H;
       const cx = (p[0][0] + p[1][0] + p[2][0] + p[3][0]) / 4, cy = (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4;
-      // le lapin saute dans la toile
-      imgA.src = "images/atelier/lapin-plonge.webp"; lapinA.className = "perso";
-      const r0 = lapinA.getBoundingClientRect(), pr = plan.getBoundingClientRect();
-      const dx = pr.left + cx - (r0.left + r0.width / 2), dy = pr.top + cy - (r0.top + r0.height * .55);
-      $$(".remous", toile).forEach((r, k) => anim(r, [{ scale: 0, opacity: 0 }, { scale: 0, opacity: 0, offset: .55 }, { scale: 6, opacity: .9, offset: .75 }, { scale: 11, opacity: 0 }], { duration: 1100, delay: k * 180 }));
-      await anim(lapinA, [
-        { transform: "translate(0,0) scale(1) rotate(0)" },
-        { transform: `translate(${dx * .45}px, ${dy - plan._H * .18}px) scale(.85) rotate(-8deg)`, offset: .45 },
-        { transform: `translate(${dx}px, ${dy}px) scale(.25) rotate(18deg)`, opacity: 1, offset: .92 },
-        { transform: `translate(${dx}px, ${dy}px) scale(.12) rotate(24deg)`, opacity: 0 }], { duration: 900, easing: "cubic-bezier(.45,0,.55,1)" });
-      // la caméra entre dans la toile
-      const vw = innerWidth, vh = innerHeight, bw = Math.max(...p.map(q => q[0])) - Math.min(...p.map(q => q[0])), bh = Math.max(...p.map(q => q[1])) - Math.min(...p.map(q => q[1]));
+      const minx = Math.min(...p.map(q => q[0])), maxx = Math.max(...p.map(q => q[0])), miny = Math.min(...p.map(q => q[1])), maxy = Math.max(...p.map(q => q[1]));
+      // 1. il s'accroupit (anticipation)
+      montrer(lapinA, "k");
+      await tween(260, k => lapinA.style.transform = `scale(${1 + .03 * Math.sin(k * Math.PI / 2)}, ${1 - .05 * Math.sin(k * Math.PI / 2)})`);
+      // 2. il saute en arc vers la toile ; ce qui passe dans la toile disparaît dedans
+      const vol = $("#vol"), saut = $('[data-f="saut"]', vol), plonge = $('[data-f="plonge"]', vol);
+      vol.style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0Z M${p.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L")}Z")`;
+      const r = lapinA.getBoundingClientRect(), pr = plan.getBoundingClientRect();
+      const hA = r.height, x0 = r.left - pr.left + r.width * .5, y0 = r.top - pr.top + hA * .55;
+      const x2 = cx + (maxx - minx) * .1, y2 = cy, x1 = x0 + (x2 - x0) * .35, y1 = Math.min(y0, y2) - H * .2;
+      const bez = (t, a, b, c) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c;
+      const tan = t => Math.atan2(2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1), 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1)) * 180 / Math.PI;
+      const hs = hA * 809 / 900, hp = hA * 800 / 900;
+      saut.style.height = hs + "px"; plonge.style.height = hp + "px";
+      lapinA.style.visibility = "hidden"; lapinA.style.transform = ""; vol.classList.add("on");
+      let eclabousse = false;
+      await tween(760, k => {
+        const t = k < .5 ? 1.1 * k : .55 + (k - .5) * .9, x = bez(t, x0, x1, x2), y = bez(t, y0, y1, y2), a = tan(t), sc = 1 - .32 * t;
+        const el = t < .46 ? saut : plonge, autre = el === saut ? plonge : saut;
+        el.classList.add("on"); autre.classList.remove("on");
+        const w = el.offsetWidth, h = el.offsetHeight, rot = el === saut ? Math.max(-25, Math.min(25, a + 50)) : Math.max(-10, Math.min(40, a));
+        el.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${rot}deg) scale(${sc})`;
+        if (!eclabousse && el === plonge && x + w * sc * .42 > minx + (maxx - minx) * .08) {
+          eclabousse = true;
+          const ex = Math.max(minx, x + w * sc * .35), ey = y;
+          eclabousser(plan, ex, ey);
+          ondes((ex - minx) / (maxx - minx), (ey - miny) / (maxy - miny), 1500);
+        }
+      });
+      vol.classList.remove("on"); $$("img", vol).forEach(m => m.classList.remove("on"));
+      await attendre(380);
+      // 3. la caméra entre dans la toile
+      const vw = innerWidth, vh = innerHeight, bw = maxx - minx, bh = maxy - miny;
       const s = Math.max(vw / bw, vh / bh) * 1.15;
       const sc = scene(etat.i); ouvrirScene(etat.i, 0);
       sc.style.zIndex = 20; sc.classList.add("active");
       await Promise.all([
         anim(plan, [{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${vw / 2 - plan._x - s * cx}px, ${vh / 2 - plan._y - s * cy}px) scale(${s})` }], { duration: 1100, easing: "cubic-bezier(.7,0,.2,1)" }),
-        anim(sc, [{ clipPath: `polygon(${polyQuad(toile)})`, opacity: .2 }, { clipPath: `polygon(${polyQuad(toile)})`, opacity: 1, offset: .3 }, { clipPath: `polygon(${plein})`, opacity: 1 }], { duration: 1100, easing: "cubic-bezier(.7,0,.2,1)" })
+        anim(sc, [{ clipPath: `polygon(${polyQuad(toile)})`, opacity: 0 }, { clipPath: `polygon(${polyQuad(toile)})`, opacity: 1, offset: .35 }, { clipPath: `polygon(${plein})`, opacity: 1 }], { duration: 1100, easing: "cubic-bezier(.7,0,.2,1)" })
       ]);
-      atelier.classList.remove("active"); plan.getAnimations().forEach(a => a.cancel()); lapinA.getAnimations().forEach(a => a.cancel());
+      ondesActives.k = null;
+      atelier.classList.remove("active"); plan.getAnimations().forEach(a => a.cancel());
+      lapinA.style.visibility = ""; montrer(lapinA, "c");
       sc.getAnimations().forEach(a => a.cancel()); sc.style.zIndex = "";
       etat.ou = "scene"; uiScene.hidden = false; entrerScene(etat.i);
       occupe(false); $("#sous-suiv").focus({ preventScroll: true });
@@ -716,44 +801,68 @@
       const sc = scene(etat.i), plan = atelier.querySelector(".plan");
       uiScene.hidden = true;
       atelier.classList.add("active"); cadrer(atelier); await peindreFini(etat.i); majAtelier();
-      imgA.src = "images/atelier/lapin-salue.webp"; lapinA.className = "perso";
+      jouer(lapinA, RETOUCHE);
       sc.style.zIndex = 20;
       await anim(sc, [{ clipPath: `polygon(${plein})` }, { clipPath: `polygon(${polyQuad(toile)})`, opacity: 1, offset: .85 }, { clipPath: `polygon(${polyQuad(toile)})`, opacity: 0 }], { duration: 900, easing: "cubic-bezier(.7,0,.2,1)" });
       sc.classList.remove("active"); sc.getAnimations().forEach(a => a.cancel()); sc.style.zIndex = "";
       etat.ou = "atelier"; $("#atelier-aide").textContent = "Clique sur la toile pour plonger dedans.";
       occupe(false); $("#entrer").focus({ preventScroll: true });
-      await attendre(1600); if (etat.ou === "atelier" && !etat.occupe) { imgA.src = "images/atelier/lapin-peint.webp"; }
     }
 
-    /* ---------- nager d'une toile à l'autre ---------- */
-    const riviere = $("#riviere"), courant = $(".courant", riviere), nageur = $(".nageur", riviere);
-    (function dessinerCourant() {
-      const c = ["#b8432f", "#f0a35e", "#e0806a", "#f2e8de", "#8a5a36", "#d9b26f"];
-      let s = "";
-      for (let k = 0; k < 26; k++) {
-        const y = 80 + Math.random() * 840, a = 40 + Math.random() * 120, l = 600 + Math.random() * 900, x = Math.random() * 3000, w = 6 + Math.random() * 26;
-        s += `<path d="M${x} ${y} c ${l / 3} ${-a} ${l * 2 / 3} ${a} ${l} 0" stroke="${c[k % c.length]}" stroke-width="${w}" stroke-linecap="round" fill="none" opacity="${.25 + Math.random() * .5}"/>`;
+    /* ---------- passer d'une étape à l'autre : un grand coup de pinceau couvre, puis découvre ---------- */
+    const cvP = $("#pinceau"), titreP = $("#titre-passage");
+    function traits(W, H) {
+      const n = innerWidth < 701 ? 5 : 6, larg = H / n * 1.9, liste = [];
+      for (let i = 0; i < n; i++) {
+        const yc = -H * .08 + (H * 1.16) * (i + .5) / n, pente = (Math.random() - .5) * H * .12;
+        liste.push({ y0: yc + pente, y1: yc - pente, larg, retard: i * .07 + Math.random() * .04,
+          poils: Array.from({ length: 26 }, (_, b) => ({ o: (b / 25 - .5) * larg * (.92 + Math.random() * .1), w: larg / 26 * (1.4 + Math.random()), l: (Math.random() - .5) * .06, e: 1 - Math.random() * .08, a: .82 + Math.random() * .18, ton: Math.random() })) });
       }
-      courant.innerHTML = s;
-    })();
+      return liste;
+    }
+    function balayer(g, W, H, liste, couleur, gomme, ms) {
+      const pt = (t, tr) => [-W * .08 + t * W * 1.16, tr.y0 + (tr.y1 - tr.y0) * t + Math.sin(t * Math.PI * 1.4 + tr.y0) * H * .018];
+      const fait = liste.map(() => 0);
+      return tween(ms, k => {
+        g.globalCompositeOperation = gomme ? "destination-out" : "source-over"; g.lineCap = "round";
+        liste.forEach((tr, i) => {
+          const q = Math.max(0, Math.min(1, (k - tr.retard) / (1 - .45)));
+          const t1 = 1 - (1 - q) ** 2.2, t0 = fait[i];
+          if (t1 <= t0) return;
+          for (const p of tr.poils) {
+            const a = Math.max(t0, p.l < 0 ? -p.l : 0), b = Math.min(t1, p.e);
+            if (b <= a) continue;
+            g.strokeStyle = gomme ? "#000" : couleur(p.ton, i); g.globalAlpha = gomme ? 1 : p.a; g.lineWidth = p.w;
+            g.beginPath();
+            for (let s = 0; s <= 6; s++) { const t = a + (b - a) * s / 6, [x, y] = pt(t, tr), nx = -(tr.y1 - tr.y0) / W * .4; s ? g.lineTo(x + nx * p.o, y + p.o) : g.moveTo(x + nx * p.o, y + p.o); }
+            g.stroke();
+          }
+          fait[i] = t1;
+        });
+        g.globalAlpha = 1;
+      });
+    }
     async function nager(j) {
       if (etat.occupe || j < 0 || j >= ETAPES.length) return;
       occupe(true); quitterScene(etat.i);
-      const a = scene(etat.i), b = scene(j), vw = innerWidth;
+      const a = scene(etat.i), b = scene(j), k = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
       uiScene.hidden = true;
-      riviere.classList.add("on");
-      a.style.zIndex = 55; b.style.zIndex = 55; a.classList.add("cadre");
-      const courantA = courant.animate([{ transform: "translateX(0)" }, { transform: "translateX(-55%)" }], { duration: D(2600), easing: "linear" });
-      nageur.style.opacity = 0;
-      await anim(a, [{ transform: "none" }, { transform: "scale(.46)", offset: .45 }, { transform: `translateX(${-vw * 1.1}px) scale(.46) rotate(-4deg)` }], { duration: 1100, easing: "cubic-bezier(.6,0,.3,1)" });
-      a.classList.remove("active", "cadre"); a.getAnimations().forEach(x => x.cancel()); a.style.zIndex = "";
-      nageur.style.opacity = 1;
-      anim(nageur, [{ translate: `${-vw * .7}px -50%` }, { translate: "-50% -50%" }, { translate: `${vw * .2}px -52%` }], { duration: 1500, easing: "cubic-bezier(.3,0,.6,1)" });
-      etat.i = j; etat.sous = 0; ouvrirScene(j, 0);
-      b.classList.add("active", "cadre");
-      await anim(b, [{ transform: `translateX(${vw * 1.1}px) scale(.46) rotate(4deg)` }, { transform: "scale(.46)", offset: .55 }, { transform: "none" }], { duration: 1300, delay: 500, easing: "cubic-bezier(.6,0,.3,1)" });
-      b.classList.remove("cadre"); b.getAnimations().forEach(x => x.cancel()); b.style.zIndex = "";
-      courantA.cancel(); nageur.getAnimations().forEach(x => x.cancel()); riviere.classList.remove("on");
+      cvP.width = W * k; cvP.height = H * k; cvP.hidden = false;
+      const g = cvP.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
+      const TEINTES = [[9, 60, 38], [16, 68, 46], [28, 82, 62], [12, 52, 30], [20, 70, 52], [8, 58, 42]];
+      const ton = (t, i = 2) => { const [h, s, l] = TEINTES[i % TEINTES.length]; return `hsl(${h + t * 6} ${s + t * 6}% ${l - 4 + t * 9}%)`; };
+      await balayer(g, W, H, traits(W, H), ton, false, 720);
+      g.globalCompositeOperation = "source-over"; g.fillStyle = ton(.4, 0); g.globalAlpha = 1;
+      // les bords des traits restent visibles, le centre est plein
+      g.globalCompositeOperation = "destination-over"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over";
+      a.classList.remove("active");
+      etat.i = j; etat.sous = 0; ouvrirScene(j, 0); b.classList.add("active");
+      titreP.innerHTML = `<small>Étape ${j + 1} / ${ETAPES.length}</small>${ETAPES[j].court}`;
+      await anim(titreP, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 380 });
+      await attendre(420);
+      anim(titreP, [{ opacity: 1 }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 300 });
+      await balayer(g, W, H, traits(W, H), ton, true, 760);
+      g.clearRect(0, 0, W, H); cvP.hidden = true; titreP.getAnimations().forEach(x => x.cancel());
       uiScene.hidden = false; entrerScene(j); occupe(false);
     }
 
@@ -782,23 +891,14 @@
       SCENES[e.id]?.(sc, k, s, sansAnim);
     }
     function entrerScene(i) { const e = ETAPES[i]; ENTREES[e.id]?.(scene(i)); }
-    function quitterScene(i) { $$("video", scene(i)).forEach(v => v.pause()); $$(".feu", scene(i)).forEach(f => f.classList.remove("go")); if (ETAPES[i].id === "animations") son.pause(); }
+    function quitterScene(i) { $$(".poste", scene(i)).forEach(arreter); jetonPoste = null; $$("video", scene(i)).forEach(v => v.pause()); $$(".feu", scene(i)).forEach(f => f.classList.remove("go")); if (ETAPES[i].id === "animations") son.pause(); }
 
     const SCENES = {
       qui(sc, k) {
         $$(".diapo", sc).forEach((d, n) => d.classList.toggle("on", n === k));
         const e = $(".eclair", sc); e.classList.remove("go"); void e.offsetWidth; e.classList.add("go");
       },
-      travail(sc, k, s) {
-        const l = $("#lapin-travail"), avant = parseFloat(l.style.left);
-        sc.dataset.fxNow = s.fx; cadrer(sc);
-        $$(".poste-lumiere", sc).forEach((p, n) => p.classList.toggle("on", n === k));
-        const sens = s.px < avant ? -1 : 1;
-        l.classList.toggle("retourne", sens < 0); l.classList.add("marche");
-        l.style.transition = `left ${D(1000)}ms cubic-bezier(.45,0,.3,1)`; l.style.left = s.px + "%";
-        clearTimeout(l._t); l._t = setTimeout(() => { l.classList.remove("marche"); l.classList.toggle("retourne", s.sens < 0); }, D(1000));
-        $$(".feu", sc).forEach((f, n) => { if (!f.children.length) f.innerHTML = Array.from({ length: 10 }, (_, m) => `<i style="--r:${m * 36}deg;--d:${n * .45}s"></i>`).join(""); f.classList.toggle("go", k === 3); });
-      },
+      travail(sc, k, s, sansAnim) { allerAuPoste(sc, k, s, sansAnim); },
       sites(sc, k, s) {
         $$(".pages img", sc).forEach((m, n) => m.classList.toggle("on", n === k));
         $("#url-ordi").textContent = s.url; $("#ecran-ordi").href = s.lien; $("#ecran-ordi").setAttribute("aria-label", `Ouvrir le site ${s.t}`);
@@ -808,8 +908,42 @@
     };
     const ENTREES = {
       animations(sc) { taillePlateaux(); clap(sc, "Action !"); changerPlateau(sc, etat.sous, true); },
-      travail(sc) { SCENES.travail(sc, etat.sous, ETAPES[1].sous[etat.sous]); },
+      travail(sc) { allerAuPoste(sc, etat.sous, ETAPES[1].sous[etat.sous], true); },
     };
+
+    let jetonPoste = null;
+    async function allerAuPoste(sc, k, s, direct) {
+      const postes = $$(".poste", sc), avant = sc._poste, plan = $(".plan", sc), saut = $("#sauteur");
+      const jeton = jetonPoste = {};
+      postes.forEach(p => arreter(p));
+      sc.dataset.fxNow = s.fx;
+      if (direct || avant === undefined || avant === k || calme) {
+        plan.style.transitionDuration = direct ? "0ms" : "";
+        cadrer(sc); postes.forEach((p, n) => p.classList.toggle("on", n === k)); saut.classList.remove("on");
+        sc._poste = k; jouer(postes[k], s.seq); return;
+      }
+      const de = ETAPES[1].sous[avant].pied, a = s.pied, W = plan._W, H = plan._H;
+      const dist = (a[0] - de[0]) / 100 * W, n = Math.max(2, Math.round(Math.abs(dist) / (W * .09))), dir = Math.sign(dist) || 1;
+      const duree = n * 400 + 260;
+      plan.style.transitionDuration = duree + "ms"; cadrer(sc);
+      postes.forEach(p => p.classList.remove("on"));
+      saut.classList.toggle("retourne", dir < 0); saut.classList.add("on");
+      const hk = H * .45 * 757 / 900, hs = H * .45 * 809 / 900, ik = $('[data-f="k"]', saut), is = $('[data-f="saut"]', saut);
+      ik.style.height = hk + "px"; is.style.height = hs + "px";
+      const place = (x, y, f, sx = 1, sy = 1) => { montrer(saut, f); const im = f === "k" ? ik : is, w = im.offsetWidth; saut.style.transform = `translate(${x - w / 2}px, ${y}px)`; im.style.transform = `scale(${sx},${sy})`; };
+      const P = t => [(de[0] + (a[0] - de[0]) * t) / 100 * W, (de[1] + (a[1] - de[1]) * t) / 100 * H];
+      for (let i = 0; i < n; i++) {
+        if (jeton !== jetonPoste) return;
+        const [x0, y0] = P(i / n), [x1, y1] = P((i + 1) / n);
+        await tween(110, q => place(x0, y0, "k", 1 + .04 * q, 1 - .07 * q));
+        await tween(290, q => { const x = x0 + (x1 - x0) * q, y = y0 + (y1 - y0) * q - Math.sin(q * Math.PI) * H * .09; place(x, y, "saut", .96, 1.04); });
+      }
+      if (jeton !== jetonPoste) return;
+      const [xf, yf] = P(1);
+      await tween(150, q => place(xf, yf, "k", 1.04 - .04 * q, .93 + .07 * q));
+      saut.classList.remove("on");
+      postes.forEach((p, m) => p.classList.toggle("on", m === k)); sc._poste = k; jouer(postes[k], s.seq);
+    }
 
     const sous = d => { if (!etat.occupe && etat.ou === "scene") montrerSous(etat.i, etat.sous + d); };
     $("#sous-prec").onclick = () => sous(-1);
@@ -929,14 +1063,14 @@
     mail.addEventListener("click", () => { mail.href = "mailto:" + r(mail.dataset.u) + "@" + r(mail.dataset.d); });
 
     /* ---------- démarrage ---------- */
-    await Promise.all(["images/atelier/loft.webp", "images/atelier/lapin-peint.webp", "images/atelier/salle-qui.webp", "images/atelier/lapin-presente.webp"].map(charger)).catch(() => {});
+    await Promise.all(["images/atelier/loft.webp", "images/atelier/lapin-peint-a.webp", "images/atelier/salle-qui.webp", "images/atelier/lapin-presente.webp"].map(charger)).catch(() => {});
     if (document.fonts) await document.fonts.ready;
     atelier.classList.add("active"); toutCadrer(); majAtelier(); preparerToile();
     $("#chargement").classList.add("fini");
     await attendre(500);
     peindreEtape(0);
     // précharge le reste en douceur
-    setTimeout(() => ["salle-travail", "salle-sites", "salle-anim", "salle-offres", "lapin-plonge", "lapin-nage", "lapin-salue", "lapin-assis", "lapin-telephone", "lapin-breakdance"].forEach(n => charger(`images/atelier/${n}.webp`).catch(() => {})), 1500);
+    setTimeout(() => ["salle-travail", "salle-sites", "salle-anim", "salle-offres", "lapin-plonge", "lapin-saut", "lapin-accroupi", "poste1-a", "poste1-b", "lapin-assis", "lapin-telephone", "lapin-breakdance"].forEach(n => charger(`images/atelier/${n}.webp`).catch(() => {})), 1500);
   </script>
 </body>
 </html>
