@@ -55,6 +55,16 @@
       ],
       "destination": "https://www.nasr-designer.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/atelier",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/classique",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
