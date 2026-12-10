@@ -118,6 +118,9 @@
     #toile.prete:hover { filter: brightness(1.06); }
     .remous { position: absolute; left: 50%; top: 50%; width: 10%; aspect-ratio: 1; border-radius: 50%; border: 3px solid rgba(240,163,94,.9); transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none; }
     .goutte { position: absolute; border-radius: 50%; pointer-events: none; }
+    /* gouttes qui sortent de la toile vers nous */
+    .gicle { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+    .gicle span { position: absolute; left: 0; top: 0; will-change: transform, opacity; border: 1.5px solid #1c1513; box-shadow: inset -2px -3px 0 rgba(0,0,0,.22), inset 2px 2px 0 rgba(255,255,255,.45); }
     .halo { position: absolute; pointer-events: none; border-radius: 6px; box-shadow: 0 0 0 0 rgba(240,163,94,.0); }
 
     /* ---------- passage d'une étape à l'autre : un coup de pinceau ---------- */
@@ -128,21 +131,29 @@
     .cadre { box-shadow: 0 0 0 clamp(6px, 1vw, 14px) #5a3b26, 0 0 0 clamp(8px, 1.3vw, 18px) #2a1a12, 0 40px 80px -20px rgba(0,0,0,.9) !important; border-radius: 2px; }
 
     /* ---------- scène 1 : l'exposé ---------- */
-    .diapos { position: absolute; inset: 0; color: var(--encre); font-size: calc(var(--u) * 2.2); }
-    .diapo { position: absolute; inset: 0; display: grid; padding: 7% 8%; opacity: 0; transform: translateX(3%); transition: opacity .5s, transform .6s var(--ease); }
+    .diapos { position: absolute; inset: 0; color: var(--encre); font-size: calc(var(--u) * 2.75); }
+    .diapo { position: absolute; inset: 0; display: grid; padding: 5.5% 6.5%; opacity: 0; transform: translateX(3%); transition: opacity .5s, transform .6s var(--ease); }
     .diapo.on { opacity: 1; transform: none; }
     .diapo h3 { font-family: var(--serif); font-weight: 600; font-size: 2.1em; line-height: 1.05; margin: 0 0 .5em; letter-spacing: -.01em; }
     .diapo h3 em { color: var(--rouille); font-weight: 500; }
-    .diapo p { margin: 0; font-size: 1.05em; line-height: 1.5; color: #3b2f2a; max-width: 30ch; }
+    .diapo p { margin: 0; font-size: 1.15em; line-height: 1.45; color: #3b2f2a; max-width: 32ch; }
+    .d3 { align-content: center; }
+    .d3 h3 { font-size: 2.5em; }
+    .d3 p { font-size: 1.4em; max-width: 26ch; }
     .d1 { grid-template-columns: .9fr 1.1fr; gap: 7%; align-items: center; }
     .d1 img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: .35em solid #fff; box-shadow: .2em .3em 0 rgba(0,0,0,.15); transform: rotate(-2.5deg); }
-    .passions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .9em 1.4em; }
-    .passions li { display: grid; grid-template-columns: 2.2em 1fr; gap: .6em; align-items: center; line-height: 1.25; }
-    .passions i { width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--rouille); display: grid; place-items: center; font-style: normal; color: #fff; }
-    .passions b { display: block; font-family: var(--serif); font-size: 1.05em; }
-    .passions span { color: #5a4a42; font-size: .9em; }
+    .d2 { align-content: center; }
+    .passions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1em 1.2em; font-size: 1.12em; }
+    .passions li { display: grid; grid-template-columns: 3.6em 1fr; gap: .6em; align-items: center; line-height: 1.25; }
+    .passions i { width: 3.6em; height: 3.6em; display: grid; place-items: center; }
+    .passions i img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(.08em .12em 0 rgba(0,0,0,.18)); }
+    .passions i.rond img { border-radius: 50%; object-fit: cover; border: .12em solid #fff; }
+    .passions i svg { width: 82%; height: 82%; }
+    .marteau { position: absolute; right: 3%; bottom: 4%; width: 23%; transform: rotate(-12deg); filter: drop-shadow(.15em .25em 0 rgba(0,0,0,.2)); }
+    .passions b { display: block; font-family: var(--serif); font-size: 1.15em; }
+    .passions span { color: #5a4a42; font-size: .92em; }
     .d4 { align-content: center; justify-items: center; text-align: center; }
-    .d4 blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 2.3em; line-height: 1.15; color: var(--rouille); }
+    .d4 blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 2.6em; line-height: 1.15; color: var(--rouille); }
     .eclair { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
     .eclair.go { animation: eclair .4s ease-out; }
     @keyframes eclair { from { opacity: .6; } to { opacity: 0; } }
@@ -187,19 +198,51 @@
     .duo figure { margin: 0; position: relative; }
     .duo video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .duo figcaption { position: absolute; left: 10px; bottom: 8px; font-size: .78rem; padding: .25em .7em; border-radius: 99px; background: rgba(12,9,8,.7); }
-    .scene-rap { --r: 1.7778; background: radial-gradient(ellipse 60% 55% at 50% 30%, #3a2140, #120c14 75%); }
-    .faisceau { position: absolute; top: -10%; width: 40%; height: 105%; background: linear-gradient(rgba(255,226,170,.38), transparent 85%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); mix-blend-mode: screen; transform-origin: 50% 0; animation: balaye 3.2s ease-in-out infinite alternate; }
-    .faisceau.g { left: 8%; } .faisceau.d { right: 8%; animation-delay: -1.6s; }
-    @keyframes balaye { from { rotate: -14deg; } to { rotate: 14deg; } }
-    .scene-rap::before { content: ""; position: absolute; left: 30%; right: 30%; top: 15%; bottom: 14%; background: radial-gradient(ellipse 50% 55% at 50% 55%, rgba(255,214,160,.5), transparent 70%); }
-    .estrade { position: absolute; left: 22%; right: 22%; bottom: 18%; height: 9%; background: linear-gradient(#3b2a22, #1d1411); border-top: 3px solid #6b4a30; border-radius: 3px; }
-    .rappeur { position: absolute; left: 50%; bottom: 25%; height: 62%; translate: -50% 0; filter: brightness(1.25) drop-shadow(0 0 18px rgba(255,214,160,.35)) drop-shadow(0 10px 14px rgba(0,0,0,.6)); }
-    .foule { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30%; }
-    .foule .t { fill: #0b080c; animation: sautille .5s ease-in-out infinite alternate; animation-delay: var(--d); animation-play-state: paused; }
-    .scene-rap.joue .foule .t { animation-play-state: running; }
-    @keyframes sautille { to { transform: translateY(calc(var(--h) * -1)); } }
-    .notes span { position: absolute; left: var(--x); top: 40%; color: var(--abricot); font-size: var(--s); animation: note 2.2s ease-out forwards; pointer-events: none; }
-    @keyframes note { from { opacity: 0; transform: translate(0,0) rotate(0); } 15% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), -140px) rotate(var(--r)); } }
+    .scene-rap { --r: 1.7778; background: radial-gradient(ellipse 60% 55% at 50% 30%, #2a1a2e, #0c080d 75%); }
+    /* la scène du site d'Oddyel : un rectangle avec portique, projecteurs dans les coins, faisceaux et public */
+    .scene-rap { container-type: size; overflow: clip; }
+    .platine .morceau { display: none; }
+    .salle-o { position: absolute; top: 2cqh; left: 0; right: 0; margin-inline: auto; height: calc(97cqh - 60px); width: min(96cqw, calc((97cqh - 60px) / 1.02)); background: #050506; border: 1px solid rgba(253,246,227,.14); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.6); transform: scale(.94); opacity: .75; transition: transform .5s var(--ease), opacity .5s; }
+    .scene-rap.joue .salle-o { transform: none; opacity: 1; }
+    .salle-o > * { position: absolute; }
+    .salle-o .portique { left: 4%; right: 4%; top: 3%; height: 3px; background: repeating-linear-gradient(90deg, #3a3b3f 0 6px, #1c1d20 6px 9px); border-radius: 2px; box-shadow: 0 1px 0 #000; }
+    .salle-o .spotg, .salle-o .spotd { top: 0; width: 17%; aspect-ratio: 1; }
+    .salle-o .spotg { left: 0; transform: rotate(-28deg); }
+    .salle-o .spotd { right: 0; transform: rotate(28deg); }
+    .salle-o svg { display: block; overflow: visible; }
+    .salle-o .spotg svg, .salle-o .spotd svg, .salle-o .mini-spot svg { width: 100%; height: 100%; }
+    .salle-o .mini-spot { top: 4%; width: 7%; aspect-ratio: 1; }
+    .salle-o .mini-spot.m1 { left: 29%; } .salle-o .mini-spot.m2 { left: 46.5%; } .salle-o .mini-spot.m3 { left: 64%; }
+    .salle-o .faisceaux { inset: 0; pointer-events: none; mix-blend-mode: screen; }
+    .salle-o .faisceaux i { position: absolute; top: 9%; height: 72%; background: linear-gradient(180deg, rgba(253,246,227,.55), rgba(253,246,227,.08) 75%, transparent); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(2px); opacity: .3; transition: opacity .4s; }
+    .salle-o .fx-g { left: 4%; width: 52%; transform-origin: 18% 0; transform: rotate(-24deg); }
+    .salle-o .fx-d { right: 4%; width: 52%; transform-origin: 82% 0; transform: rotate(24deg); }
+    .salle-o .fx-p { top: 10%; height: 58%; width: 22%; opacity: .15; }
+    .salle-o .fx-1 { left: 22%; } .salle-o .fx-2 { left: 39.5%; } .salle-o .fx-3 { left: 57%; }
+    .scene-rap.joue .faisceaux i { opacity: .75; }
+    .scene-rap.joue .fx-g { animation: balaye-g 3.2s ease-in-out infinite alternate; }
+    .scene-rap.joue .fx-d { animation: balaye-d 2.7s ease-in-out infinite alternate; }
+    .scene-rap.joue .fx-p { animation: clignote 1.4s ease-in-out infinite alternate; }
+    .scene-rap.joue .fx-2 { animation-delay: -.5s; } .scene-rap.joue .fx-3 { animation-delay: -1s; }
+    @keyframes balaye-g { from { transform: rotate(-32deg); } to { transform: rotate(-14deg); } }
+    @keyframes balaye-d { from { transform: rotate(32deg); } to { transform: rotate(14deg); } }
+    @keyframes clignote { from { opacity: .12; } to { opacity: .4; } }
+    .salle-o .stage-title { left: 22%; right: 22%; top: 72.6%; z-index: 2; font: 800 clamp(.6rem, 1.2vw, .85rem)/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ffd9a0; text-shadow: 0 0 6px rgba(255,170,60,.7); }
+    .salle-o .estrade { left: 17%; right: 17%; top: 69%; height: 11%; background: linear-gradient(180deg, #4a4b50 0 18%, #1d1e21 18% 100%); clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); box-shadow: 0 6px 12px rgba(0,0,0,.7); }
+    .salle-o .rapper { left: 27%; width: 46%; bottom: 29%; aspect-ratio: 240 / 317; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+    .salle-o .rapper img { width: 100%; height: 100%; display: block; }
+    .salle-o .notes-o { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+    .salle-o .notes-o span { position: absolute; left: var(--x); top: var(--y); font: 700 var(--s, 16px)/1 Arial, sans-serif; color: #fdf6e3; text-shadow: 0 0 8px rgba(0,0,0,.8); opacity: 0; animation: note-o 1.9s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes note-o { 0% { opacity: 0; transform: translate(0, 0) scale(.5) rotate(0); } 15% { opacity: 1; } 50% { transform: translate(calc(var(--dx) * .5), -30px) scale(1) rotate(calc(var(--r) * .5)); } 100% { opacity: 0; transform: translate(var(--dx), -64px) scale(1.15) rotate(var(--r)); } }
+    .salle-o .fond { inset: -8% -6% -2% -6%; background: linear-gradient(0deg, rgba(3,3,4,.97) 0 26%, rgba(3,3,4,0) 42%), radial-gradient(ellipse 60% 58% at 50% 56%, rgba(3,3,4,.94) 62%, rgba(3,3,4,0) 100%); }
+    .salle-o .foule-o { left: -2%; right: -2%; bottom: 0; width: 104%; height: 30%; }
+    .foule-o .p { fill: #0e0e10; stroke: rgba(233,231,227,.3); stroke-width: .7; transform-box: fill-box; transform-origin: 50% 100%; }
+    .foule-o .bras { stroke: #0e0e10; }
+    .foule-o .rang-fond .p { fill: #19191c; stroke: rgba(233,231,227,.18); }
+    .foule-o .rang-fond .bras { stroke: #19191c; }
+    .foule-o .tl { fill: #fdf6e3; stroke: none; opacity: .85; }
+    .scene-rap.joue .foule-o .p { animation: saute-o .48s ease-in-out infinite alternate; animation-delay: var(--d); }
+    @keyframes saute-o { from { transform: translateY(0); } to { transform: translateY(calc(var(--h) * -1)); } }
     .platine { position: absolute; left: 50%; bottom: 10px; z-index: 2; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; width: max-content; max-width: calc(100% - 20px); }
     .platine .btn { min-height: 38px; padding: .45rem .9rem; font-size: .85rem; background: rgba(12,9,8,.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
     .platine .morceau { font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--creme); padding: .3em .7em; border-radius: 99px; background: rgba(12,9,8,.55); }
@@ -233,8 +276,18 @@
     .feuille p { margin: 0; font-size: .95em; line-height: 1.4; color: #4a3b33; }
     .feuille .prix { margin-top: .3em; font-family: var(--serif); font-style: italic; color: var(--rouille); }
     .feuille:hover, .feuille.on, .feuille:focus-visible { z-index: 5; outline: none; }
-    .feuille:hover .papier, .feuille.on .papier, .feuille:focus-visible .papier { transform: perspective(900px) translateY(-28%) scale(1.4) rotateZ(0deg); box-shadow: 0 2px 0 #d8ccb8, 0 40px 60px -20px rgba(0,0,0,.75); }
+    .feuille:hover .papier, .feuille.on .papier, .feuille:focus-visible .papier { transform: perspective(900px) translateY(calc(var(--lift, 28) * -1%)) scale(var(--zoom, 1.4)) rotateZ(0deg); box-shadow: 0 2px 0 #d8ccb8, 0 40px 60px -20px rgba(0,0,0,.75); }
     .feuille:focus-visible .papier { outline: 3px solid var(--abricot); }
+    .feuille .agrandir { position: absolute; left: 9%; right: 9%; bottom: 6%; display: flex; align-items: center; gap: .4em; padding: .35em .5em; border-radius: .5em; background: #1c1513; color: #fbf6ee; font-size: .62em; font-weight: 600; line-height: 1.2; opacity: 0; transition: opacity .3s .15s; }
+    .feuille .agrandir svg { flex: 0 0 auto; width: 1.7em; height: 1.7em; }
+    .feuille:hover .agrandir, .feuille.on .agrandir, .feuille:focus-visible .agrandir { opacity: 1; }
+    .indice { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; display: flex; align-items: center; gap: .5em; font-size: max(14px, calc(var(--u) * 1.9)); white-space: nowrap; opacity: 0; transition: opacity .4s; }
+    .indice.on { opacity: 1; }
+    .indice .main { width: 2.6em; height: 2.6em; filter: drop-shadow(0 .2em .3em rgba(0,0,0,.5)); }
+    .indice .main svg { width: 100%; height: 100%; }
+    .indice span { padding: .45em .8em; border-radius: 99px; background: rgba(17,11,9,.82); color: #fbf6ee; font-weight: 600; box-shadow: 0 .3em 1em rgba(0,0,0,.35); }
+    .indice.on .main { animation: tape 1.3s var(--ease) infinite; }
+    @keyframes tape { 0%, 100% { transform: translate(0, 0) scale(1); } 40% { transform: translate(-.2em, -.5em) scale(1.06); } 55% { transform: translate(0, .1em) scale(.92); } }
 
     .fiche { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(8,5,4,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
     .fiche.on { visibility: visible; opacity: 1; transition: opacity .3s; }
@@ -361,6 +414,16 @@
     @media (min-width: 701px) {
       body[data-scene="offres"] #ui-scene .barre { top: calc(var(--entete) + 8px); bottom: auto; }
     }
+    /* méthode, étape 4 : le texte à gauche pour voir le lapin en entier */
+    @media (min-width: 1081px) {
+      body[data-scene="travail"].barre-gauche #ui-scene .barre { left: max(24px, 3vw); right: auto; margin: 0; width: min(560px, 44vw); }
+    }
+    /* contact sur grand écran : le texte à droite, le lapin et son téléphone bien dégagés à gauche */
+    @media (min-width: 1081px) {
+      body[data-scene="contact"] #ui-scene .barre { left: auto; right: max(24px, 4vw); margin: 0; width: min(480px, 38vw); top: calc(var(--entete) + 8px); bottom: 0; margin-block: auto; height: fit-content; }
+      body[data-scene="contact"] .coordonnees { grid-template-columns: 1fr; }
+      #lapin-tel { left: 31% !important; }
+    }
     @media (max-width: 700px) {
       .barre { padding: .85rem .9rem; gap: .6rem; border-radius: 16px; bottom: max(10px, env(safe-area-inset-bottom)); }
       .texte { font-size: .88rem; }
@@ -373,7 +436,10 @@
       .plateaux { top: calc(var(--entete) + 6px); }
       .duo { --r: .89; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
       .enseigne { font-size: .72rem; }
-      .platine { bottom: 6px; gap: .35rem; }
+      .platine { bottom: 6px; gap: .35rem; flex-wrap: nowrap; }
+      .platine .long { display: none; }
+      .platine .btn { white-space: nowrap; }
+      .scene-rap { --r: 1.1; }
       .platine .morceau { display: none; }
       .platine .btn { min-height: 36px; padding: .35rem .7rem; font-size: .78rem; }
       .platine .morceau { font-size: .82rem; }
@@ -458,13 +524,13 @@
           <div class="diapo d1"><img src="images/moi-paris-v2.jpg" alt="Nasr-Designer à Paris"><div><h3>Moi, c'est <em>Nasr-Designer.</em></h3><p>J'ai 23 ans et je viens de Seine-Saint-Denis.</p></div></div>
           <div class="diapo d2"><div><h3>Ce qui me <em>passionne</em></h3>
             <ul class="passions">
-              <li><i>🥊</i><div><b>Sports de combat</b><span>surtout le MMA</span></div></li>
-              <li><i>✦</i><div><b>Animation japonaise</b><span>One Piece, DBZ</span></div></li>
-              <li><i>🎮</i><div><b>Gaming</b><span>Smash Bros, Pokémon, Zelda</span></div></li>
-              <li><i>📷</i><div><b>Paris</b><span>son histoire, son architecture, les photos</span></div></li>
+              <li><i class="rond"><img src="images/atelier/combat.webp" alt="Logo ASP Fight Impact 93" loading="lazy"></i><div><b>Sports de combat</b><span>surtout le MMA</span></div></li>
+              <li><i data-a-remplacer="anime"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#f0a35e" stroke="#1c1513" stroke-width="2.5"/><path d="M14 20c2-6 8-9 14-7M30 30l4 4M16 30l-3 4" stroke="#1c1513" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="19" cy="24" r="2.4" fill="#1c1513"/><circle cx="29" cy="24" r="2.4" fill="#1c1513"/></svg></i><div><b>Animation japonaise</b><span>One Piece, DBZ</span></div></li>
+              <li><i data-a-remplacer="gaming"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17h28c4 0 6 3 6.5 7l1.3 9c.6 4-3.6 6.5-6.4 3.7L34 31H14l-5.4 5.7C5.8 39.5 1.6 37 2.2 33l1.3-9C4 20 6 17 10 17z" fill="#c8442c" stroke="#1c1513" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 22v8M9 26h8" stroke="#f6efe3" stroke-width="2.8" stroke-linecap="round"/><circle cx="33" cy="23.5" r="2.2" fill="#f6efe3"/><circle cx="37.5" cy="28" r="2.2" fill="#f6efe3"/></svg></i><div><b>Gaming</b><span>Smash Bros, Pokémon, Zelda</span></div></li>
+              <li><i><img src="images/atelier/paris.webp" alt="La tour Eiffel" loading="lazy"></i><div><b>Paris</b><span>son histoire, son architecture, les photos</span></div></li>
             </ul></div></div>
           <div class="diapo d3"><div><h3>Aujourd'hui, je crée <em>des sites web.</em></h3><p>J'aime partir d'une idée et la creuser à fond, jusqu'à ce que le site te ressemble. J'y glisse aussi un peu de ma patte.</p></div></div>
-          <div class="diapo d4"><div><h3>Ma devise</h3><blockquote>« C'est en forgeant qu'on devient forgeron ! »</blockquote></div></div>
+          <div class="diapo d4"><div><h3>Ma devise</h3><blockquote>« C'est en forgeant qu'on devient forgeron ! »</blockquote></div><img class="marteau" src="images/atelier/marteau.webp" alt="" loading="lazy"></div>
         </div>
         <div class="eclair"></div>
       </div>
@@ -480,7 +546,7 @@
       <div class="poste" data-p="0"><img data-f="a" class="on" src="images/atelier/poste1-a.webp" alt="" loading="lazy" style="left:5.096%;top:38.567%;width:12.022%;height:41.235%"><img data-f="b" src="images/atelier/poste1-b.webp" alt="" loading="lazy" style="left:5.096%;top:38.567%;width:12.022%;height:41.235%"></div>
       <div class="poste" data-p="1"><img data-f="a" class="on" src="images/atelier/poste2-a.webp" alt="" loading="lazy" style="left:26.985%;top:32.165%;width:13.852%;height:58.46%"><img data-f="b" src="images/atelier/poste2-b.webp" alt="" loading="lazy" style="left:26.985%;top:32.165%;width:13.852%;height:58.46%"></div>
       <div class="poste" data-p="2"><img data-f="a" class="on" src="images/atelier/poste3-a.webp" alt="" loading="lazy" style="left:59.752%;top:40.091%;width:11.336%;height:40.168%"><img data-f="b" src="images/atelier/poste3-b.webp" alt="" loading="lazy" style="left:59.752%;top:40.091%;width:11.336%;height:40.168%"></div>
-      <div class="poste" data-p="3"><img data-f="a" class="on" src="images/atelier/poste4-a.webp" alt="" loading="lazy" style="left:74.485%;top:38.567%;width:18.001%;height:35.595%"><img data-f="b" src="images/atelier/poste4-b.webp" alt="" loading="lazy" style="left:73.799%;top:38.567%;width:18.687%;height:35.595%"></div>
+      <div class="poste" data-p="3"><img data-f="a" class="on" src="images/atelier/poste4-pied.webp" alt="" loading="lazy" style="left:73.93%;top:36.738%;width:23.946%;height:63.262%"></div>
       <div class="sauteur" id="sauteur"><img data-f="k" src="images/atelier/lapin-accroupi.webp" alt="" width="536" height="757"><img data-f="saut" src="images/atelier/lapin-saut.webp" alt="" width="627" height="809"></div>
     </div>
   </section>
@@ -492,7 +558,7 @@
       <img class="decor" src="images/atelier/salle-sites.webp" alt="" width="2400" height="1350" loading="lazy">
       <a class="quad ecran-ordi" id="ecran-ordi" data-quad="47.25,33.25 70.8,31.05 70.8,57.1 47.25,56.05" href="https://oddyel.com" target="_blank" rel="noopener" aria-label="Ouvrir le site">
         <div class="navigateur"><div class="onglet"><i></i><i></i><i></i><span id="url-ordi">oddyel.com</span></div>
-          <div class="pages"><img src="images/oddyel.jpg" alt="Aperçu du site Oddyel" loading="lazy"><img src="images/aspfight.jpg" alt="Aperçu du site ASP Fight Impact 93" loading="lazy"><img src="images/gearless.jpg" alt="Aperçu du site Gearless Moe" loading="lazy"></div></div>
+          <div class="pages"><img src="images/oddyel.jpg" alt="Aperçu du site Oddyel" loading="lazy"><img src="images/aspfight.jpg" alt="Aperçu du site ASP Fight Impact 93" loading="lazy" style="object-position:center 72%"><img src="images/gearless.jpg" alt="Aperçu du site Gearless Moe" loading="lazy"></div></div>
         <span class="reflet"></span>
       </a>
       <div class="perso parle" style="left:77%;bottom:2%;height:58%"><img src="images/atelier/lapin-presente.webp" alt="" width="675" height="900" loading="lazy"></div>
@@ -521,14 +587,23 @@
       <div class="plateau p-musique" data-p="1">
         <p class="enseigne"><b>Plateau 2</b> Musique</p>
         <div class="ecran scene-rap">
-          <span class="faisceau g"></span><span class="faisceau d"></span>
-          <span class="estrade"></span>
-          <img class="rappeur" data-src="anim/oddyel-rappe.webp" alt="Le personnage d'Oddyel qui rappe sur scène" width="240" height="317">
-          <div class="notes" aria-hidden="true"></div>
-          <svg class="foule" viewBox="0 0 400 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="salle-o" id="salle-o">
+    <div class="fond" aria-hidden="true"></div>
+    <div class="faisceaux" aria-hidden="true"><i class="fx-g"></i><i class="fx-d"></i><i class="fx-p fx-1"></i><i class="fx-p fx-2"></i><i class="fx-p fx-3"></i></div>
+    <div class="portique" aria-hidden="true"></div>
+    <strong class="stage-title" id="stage-title">Mal au cœur</strong>
+    <span class="spotg" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="17" y="0" width="6" height="9" fill="#2a2b2e"/><path d="M8 12 h24 l-3 20 h-18 z" fill="#1b1c1f" stroke="#000" stroke-width="2"/><ellipse cx="20" cy="32" rx="10" ry="4" fill="#fdf6e3"/></svg></span>
+    <span class="spotd"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="17" y="0" width="6" height="9" fill="#2a2b2e"/><path d="M8 12 h24 l-3 20 h-18 z" fill="#1b1c1f" stroke="#000" stroke-width="2"/><ellipse cx="20" cy="32" rx="10" ry="4" fill="#fdf6e3"/></svg></span>
+    <span class="mini-spot m1" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span><span class="mini-spot m2" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span><span class="mini-spot m3" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span>
+    <div class="estrade" aria-hidden="true"></div>
+    <div class="rapper" id="rapper">
+      <img id="rapper-img" data-src="anim/oddyel-repos.png" alt="Le personnage d'Oddyel sur scène" width="240" height="317" decoding="async">
+      <div class="notes-o" id="notes-o" aria-hidden="true"></div>
+    </div>
+    <svg class="foule-o" viewBox="0 0 240 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="rang-fond"><g class="p" style="--d:-0.70s;--h:2.8px"><path d="M-7.0 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="3.8" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.47s;--h:3.6px"><path d="M10.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="21.2" cy="23.8" r="5.0"/><path class="bras" d="M15.3 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.00s;--h:2.2px"><path d="M28.9 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="39.7" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.37s;--h:3.4px"><path d="M44.1 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="54.9" cy="23.8" r="5.0"/><path class="bras" d="M60.8 37.1 L64.4 21.3" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect class="tl" x="63.0" y="16.2" width="2.9" height="4.3" rx=".8"/></g><g class="p" style="--d:-0.64s;--h:2.8px"><path d="M61.2 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="72.0" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.46s;--h:2.1px"><path d="M78.5 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="89.3" cy="23.8" r="5.0"/><path class="bras" d="M83.4 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.36s;--h:4.1px"><path d="M93.9 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="104.7" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.06s;--h:2.0px"><path d="M112.2 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="123.0" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.19s;--h:4.3px"><path d="M129.7 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="140.5" cy="23.8" r="5.0"/><path class="bras" d="M134.6 37.1 L131.0 21.3" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect class="tl" x="129.5" y="16.2" width="2.9" height="4.3" rx=".8"/></g><g class="p" style="--d:-0.42s;--h:4.5px"><path d="M147.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="158.2" cy="23.8" r="5.0"/><path class="bras" d="M152.2 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.38s;--h:3.4px"><path d="M161.6 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="172.4" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.70s;--h:2.7px"><path d="M179.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="190.2" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.28s;--h:2.0px"><path d="M195.6 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="206.4" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.68s;--h:2.3px"><path d="M215.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="226.2" cy="23.8" r="5.0"/><path class="bras" d="M232.2 37.1 q1.4 -10.1 5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.64s;--h:2.0px"><path d="M232.0 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="242.8" cy="23.8" r="5.0"/></g></g><rect x="-10" y="47" width="260" height="20" fill="#121214"/><g class="rang-devant"><g class="p" style="--d:-0.72s;--h:2.4px"><path d="M-7.7 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="7.3" cy="35.5" r="7.0"/><path class="bras" d="M15.5 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.40s;--h:2.5px"><path d="M20.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="35.9" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.38s;--h:3.0px"><path d="M43.8 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="58.8" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.38s;--h:2.5px"><path d="M64.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="79.9" cy="35.5" r="7.0"/><path class="bras" d="M88.2 54.0 L93.2 32.0" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect class="tl" x="91.2" y="25.0" width="4.0" height="6.0" rx=".8"/></g><g class="p" style="--d:-0.78s;--h:4.4px"><path d="M87.7 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="102.7" cy="35.5" r="7.0"/><path class="bras" d="M110.9 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.90s;--h:2.0px"><path d="M107.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="122.9" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.35s;--h:4.1px"><path d="M130.1 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="145.1" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.04s;--h:2.4px"><path d="M156.2 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="171.2" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.23s;--h:3.9px"><path d="M176.4 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="191.4" cy="35.5" r="7.0"/><path class="bras" d="M199.6 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.75s;--h:3.0px"><path d="M200.1 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="215.1" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.08s;--h:3.5px"><path d="M223.5 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="238.5" cy="35.5" r="7.0"/><path class="bras" d="M230.2 54.0 L225.2 32.0" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect class="tl" x="223.2" y="25.0" width="4.0" height="6.0" rx=".8"/></g></g><rect x="0" y="56" width="240" height="10" fill="#0a0a0c"/></svg>
           <div class="platine">
             <button class="btn" type="button" id="musique-pause"><span class="ico">▶</span> <span class="lbl">Lancer la musique</span></button>
-            <button class="btn" type="button" id="musique-suiv">Changer de musique <span class="fl">›</span></button>
+            <button class="btn" type="button" id="musique-suiv">Changer<span class="long"> de musique</span> <span class="fl">›</span></button>
             <span class="morceau" id="morceau">♪ Mal au cœur</span>
           </div>
         </div>
@@ -558,9 +633,10 @@
     <div class="plan">
       <img class="decor" src="images/atelier/salle-offres.webp" alt="" width="2400" height="1350" loading="lazy">
       <div class="perso parle" style="left:50%;translate:-50% 0;bottom:20.5%;height:42%"><img src="images/atelier/lapin-assis.webp" alt="" width="1067" height="800" loading="lazy"></div>
-      <button class="feuille" type="button" data-offre="0" style="left:15%;bottom:12%;--rz:-7deg"><span class="papier"><span class="badge vide">·</span><h3>Landing page</h3><p>Un site sur une seule page pour présenter un artiste, un projet ou une sortie.</p><span class="prix">Prix sur devis</span></span></button>
-      <button class="feuille" type="button" data-offre="1" style="left:31%;bottom:8%;--rz:4deg"><span class="papier"><span class="badge">Le plus demandé</span><h3>Site vitrine multipage</h3><p>Un site complet pour un club, un coach, une marque, un commerce ou un collectif.</p><span class="prix">Prix sur devis</span></span></button>
-      <button class="feuille" type="button" data-offre="2" style="left:63%;bottom:10%;--rz:-3deg"><span class="papier"><span class="badge">Abonnement mensuel</span><h3>Maintenance &amp; évolutions</h3><p>Tu m'envoies ce que tu veux changer, je m'en occupe.</p><span class="prix">Prix sur devis</span></span></button>
+      <button class="feuille" type="button" data-offre="0" style="left:15%;bottom:12%;--rz:-7deg"><span class="papier"><span class="badge vide">·</span><h3>Landing page</h3><p>Un site sur une seule page pour présenter un artiste, un projet ou une sortie.</p><span class="prix">Prix sur devis</span><span class="agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><em class="agr-txt">Clique pour l'ouvrir en grand</em></span></span></button>
+      <button class="feuille" type="button" data-offre="1" style="left:31%;bottom:8%;--rz:4deg"><span class="papier"><span class="badge">Le plus demandé</span><h3>Site vitrine multipage</h3><p>Un site complet pour un club, un coach, une marque, un commerce ou un collectif.</p><span class="prix">Prix sur devis</span><span class="agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><em class="agr-txt">Clique pour l'ouvrir en grand</em></span></span></button>
+      <button class="feuille" type="button" data-offre="2" style="left:63%;bottom:10%;--rz:-3deg"><span class="papier"><span class="badge">Abonnement mensuel</span><h3>Maintenance &amp; évolutions</h3><p>Tu m'envoies ce que tu veux changer, je m'en occupe.</p><span class="prix">Prix sur devis</span><span class="agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><em class="agr-txt">Clique pour l'ouvrir en grand</em></span></span></button>
+      <div class="indice" id="indice-feuilles" aria-hidden="true"><span class="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span id="indice-txt">Clique sur une feuille</span></div>
     </div>
   </section>
 
@@ -638,7 +714,7 @@
           { t: "1. On en parle", x: "Tu me racontes ton projet, je te pose les bonnes questions et je te fais un devis gratuit.", fx: .14, pied: [11.5, 80], seq: [["a", 420], ["b", 360], ["a", 300], ["b", 520]] },
           { t: "2. La maquette", x: "Je te montre à quoi ressemblera ton site avant de le coder. On ajuste ensemble.", fx: .36, pied: [31.5, 90.5], seq: [["a", 520], ["b", 640]] },
           { t: "3. La création", x: "Je code ton site sur mesure et tu suis l'avancement.", fx: .64, pied: [64.5, 80.5], seq: [["a", 150], ["b", 140], ["a", 160], ["b", 150], ["a", 700]] },
-          { t: "4. En ligne", x: "Je publie ton site et je reste là pour les mises à jour, avec le suivi mensuel.", fx: .86, pied: [80.5, 74.5], seq: [["a", 380], ["b", 420]] } ],
+          { t: "4. En ligne", x: "Je publie ton site et je reste là pour les mises à jour, avec le suivi mensuel.", fx: .86, pied: [82.5, 93], seq: [["a", 800]] } ],
         art: { fx: .14, patch: ["poste1-a", [5.096, 38.567, 12.022, 41.235]] } },
       { id: "sites", titre: "Les sites que j'ai créés", court: "Mes sites",
         sous: [
@@ -879,6 +955,49 @@
           { duration: D(650 + Math.random() * 350), easing: "cubic-bezier(.2,.7,.4,1)" }).finished.then(() => g.remove());
       }
     }
+    /* la peinture gicle hors de la toile, vers l'écran ; ses couleurs viennent de la toile elle-même */
+    function couleursToile(u, v) {
+      const W = ctx.canvas.width, H = ctx.canvas.height, out = [];
+      try {
+        const x = Math.max(0, Math.min(W - 1, u * W)), y = Math.max(0, Math.min(H - 1, v * H)), r = W * .22;
+        const x0 = Math.max(0, x - r) | 0, y0 = Math.max(0, y - r) | 0, w = Math.min(W - x0, r * 2) | 0, h = Math.min(H - y0, r * 2) | 0;
+        const d = ctx.getImageData(x0, y0, w, h).data;
+        for (let n = 0; n < 40 && out.length < 8; n++) {
+          const i = ((Math.random() * w * h) | 0) * 4, R = d[i], G = d[i + 1], B = d[i + 2];
+          if (Math.max(R, G, B) - Math.min(R, G, B) < 28 || R + G + B < 90) continue;   // on garde les vraies couleurs, pas les gris
+          // teinte de la toile, mais en peinture bien saturée
+          const mx = Math.max(R, G, B), mn = Math.min(R, G, B); let h = 0;
+          if (mx === R) h = ((G - B) / (mx - mn) + 6) % 6; else if (mx === G) h = (B - R) / (mx - mn) + 2; else h = (R - G) / (mx - mn) + 4;
+          out.push(`hsl(${Math.round(h * 60)} ${70 + Math.random() * 20 | 0}% ${48 + Math.random() * 14 | 0}%)`);
+        }
+      } catch (e) {}
+      return out.slice(0, 6).concat(["#c8442c", "#f0a35e", "#3d7cc9", "#f6efe3"]);
+    }
+    const couche = document.createElement("div"); couche.className = "gicle"; document.body.appendChild(couche);
+    function giclee(sx, sy, couleurs, n = 30) {
+      if (calme) return;
+      const m = Math.min(innerWidth, innerHeight), rnd = (a, b) => a + Math.random() * (b - a);
+      for (let k = 0; k < n; k++) {
+        const g = document.createElement("span"), t = m * (k % 3 ? rnd(.006, .014) : rnd(.016, .026)), a = rnd(0, Math.PI * 2), dist = m * rnd(.1, .5);
+        const tache = k % 5 === 0;   // une goutte sur cinq s'écrase sur l'écran
+        g.style.cssText = `width:${t}px;height:${t}px;background:${couleurs[k % couleurs.length]};border-radius:${rnd(40, 60)}% ${rnd(40, 60)}% ${rnd(40, 60)}% ${rnd(40, 60)}% / ${rnd(40, 60)}% ${rnd(40, 60)}% ${rnd(40, 60)}% ${rnd(40, 60)}%`;
+        couche.appendChild(g);
+        const dx = Math.cos(a) * dist, dy = Math.sin(a) * dist * .8, rot = a * 180 / Math.PI, fin = tache ? rnd(2.4, 3.6) : rnd(1.1, 2), ms = rnd(480, 760);
+        const pos = (f, gy) => `translate(${sx - t / 2 + dx * f}px, ${sy - t / 2 + dy * f + gy}px)`;
+        const vol = g.animate([
+          { transform: `${pos(0, 0)} rotate(${rot}deg) scale(.25, .2)`, opacity: 0 },
+          { transform: `${pos(.35, -m * .01)} rotate(${rot}deg) scale(${fin * .9}, ${fin * .45})`, opacity: 1, offset: .3 },
+          { transform: `${pos(1, m * .04)} rotate(${rot}deg) scale(${fin}, ${fin * (tache ? 1 : .7)})`, opacity: tache ? 1 : 0 }
+        ], { duration: ms, easing: "cubic-bezier(.15,.6,.35,1)", fill: "forwards" });
+        vol.finished.then(() => {
+          if (!tache) return g.remove();
+          // la tache reste un instant sur l'écran puis coule et s'efface
+          const coule = m * rnd(.02, .07);
+          g.animate([{ transform: `${pos(1, m * .04)} rotate(${rot}deg) scale(${fin})`, opacity: 1 }, { transform: `${pos(1, m * .04 + coule)} rotate(${rot}deg) scale(${fin * 1.05}, ${fin * 1.2})`, opacity: 0 }],
+            { duration: rnd(900, 1400), easing: "cubic-bezier(.5,0,.8,.6)", fill: "forwards" }).finished.then(() => g.remove());
+        });
+      }
+    }
     async function plonger() {
       if (etat.occupe || etat.ou !== "atelier") return;
       occupe(true); peinture = null; arreter(lapinA);
@@ -901,7 +1020,7 @@
       lapinA.style.visibility = "hidden"; lapinA.style.transform = ""; vol.classList.add("on");
       let eclabousse = false;
       await tween(760, k => {
-        const t = k < .5 ? 1.1 * k : .55 + (k - .5) * .9, x = bez(t, x0, x1, x2), y = bez(t, y0, y1, y2), a = tan(t), sc = 1 - .32 * t;
+        const t = k < .5 ? 1.1 * k : .55 + (k - .5) * .9, x = bez(t, x0, x1, x2), y = bez(t, y0, y1, y2), a = tan(t), sc = t < .62 ? 1 - .32 * t : (1 - .32 * .62) * Math.max(.12, 1 - (t - .62) / .38 * .9);
         const el = t < .46 ? saut : plonge, autre = el === saut ? plonge : saut;
         el.classList.add("on"); autre.classList.remove("on");
         const w = el.offsetWidth, h = el.offsetHeight, rot = el === saut ? Math.max(-25, Math.min(25, a + 50)) : Math.max(-10, Math.min(40, a));
@@ -909,12 +1028,14 @@
         if (!eclabousse && el === plonge && x + w * sc * .42 > minx + (maxx - minx) * .08) {
           eclabousse = true;
           const ex = Math.max(minx, x + w * sc * .35), ey = y;
+          const u = (ex - minx) / (maxx - minx), v = (ey - miny) / (maxy - miny);
           eclabousser(plan, ex, ey);
-          ondes((ex - minx) / (maxx - minx), (ey - miny) / (maxy - miny), 1500);
+          giclee(plan._x + ex, plan._y + ey, couleursToile(u, v));
+          ondes(u, v, 1500);
         }
       });
       vol.classList.remove("on"); $$("img", vol).forEach(m => m.classList.remove("on"));
-      await attendre(380);
+      await attendre(260);
       // 3. la caméra entre dans la toile
       const vw = innerWidth, vh = innerHeight, bw = maxx - minx, bh = maxy - miny;
       const s = Math.max(vw / bw, vh / bh) * 1.15;
@@ -938,12 +1059,44 @@
       const sc = scene(etat.i), plan = atelier.querySelector(".plan");
       uiScene.hidden = true;
       atelier.classList.add("active"); cadrer(atelier); await peindreFini(etat.i); majAtelier();
-      jouer(lapinA, RETOUCHE);
+      lapinA.style.visibility = "hidden";
       sc.style.zIndex = 20;
-      await anim(sc, [{ clipPath: `polygon(${plein})` }, { clipPath: `polygon(${polyQuad(toile)})`, opacity: 1, offset: .85 }, { clipPath: `polygon(${polyQuad(toile)})`, opacity: 0 }], { duration: 900, easing: "cubic-bezier(.7,0,.2,1)" });
+      await anim(sc, [{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "ease-in-out" });
       sc.classList.remove("active"); sc.getAnimations().forEach(a => a.cancel()); sc.style.zIndex = "";
+      await ressortir(plan);
       etat.ou = "atelier"; $("#atelier-aide").textContent = "Clique sur la toile pour plonger dedans.";
       occupe(false); $("#entrer").focus({ preventScroll: true });
+    }
+    // le lapin ressort de la toile où il était et retourne à sa place
+    async function ressortir(plan) {
+      const p = toile._pts, W = plan._W, H = plan._H;
+      const cx = (p[0][0] + p[1][0] + p[2][0] + p[3][0]) / 4, cy = (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4;
+      const minx = Math.min(...p.map(q => q[0])), maxx = Math.max(...p.map(q => q[0])), miny = Math.min(...p.map(q => q[1])), maxy = Math.max(...p.map(q => q[1]));
+      const vol = $("#vol"), saut = $('[data-f="saut"]', vol);
+      vol.style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0Z M${p.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L")}Z")`;
+      lapinA.style.visibility = "hidden"; montrer(lapinA, "a");
+      const r = lapinA.getBoundingClientRect(), pr = plan.getBoundingClientRect(), hA = r.height;
+      const x0 = cx, y0 = cy + (maxy - miny) * .08, x2 = r.left - pr.left + r.width * .5, y2 = r.top - pr.top + hA * .55;
+      const x1 = x0 + (x2 - x0) * .55, y1 = Math.min(y0, y2) - H * .16;
+      const bez = (t, a, b, c) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c;
+      saut.style.height = hA * 809 / 900 + "px"; vol.classList.add("on"); saut.classList.add("on");
+      // la toile se gonfle, la peinture gicle, et il sort
+      const u = (x0 - minx) / (maxx - minx), v = (y0 - miny) / (maxy - miny);
+      ondes(u, v, 1400);
+      await attendre(140);
+      giclee(plan._x + x0, plan._y + y0, couleursToile(u, v), 18);
+      eclabousser(plan, x0, y0);
+      await tween(720, k => {
+        const t = 1 - (1 - k) ** 2, x = bez(t, x0, x1, x2), y = bez(t, y0, y1, y2), sc = .6 + .4 * t;
+        const w = saut.offsetWidth, h = saut.offsetHeight;
+        saut.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${-18 + 18 * t}deg) scale(${-sc}, ${sc})`;
+      });
+      vol.classList.remove("on"); saut.classList.remove("on"); saut.style.transform = "";
+      // atterrissage : il s'accroupit puis se redresse
+      lapinA.style.visibility = ""; montrer(lapinA, "k");
+      await tween(220, k => lapinA.style.transform = `scale(${1 + .04 * Math.sin(k * Math.PI)}, ${1 - .06 * Math.sin(k * Math.PI)})`);
+      lapinA.style.transform = ""; montrer(lapinA, "a");
+      jouer(lapinA, RETOUCHE);
     }
 
     /* ---------- passer d'une étape à l'autre : un grand coup de pinceau couvre, puis découvre ---------- */
@@ -1035,17 +1188,18 @@
         $$(".diapo", sc).forEach((d, n) => d.classList.toggle("on", n === k));
         const e = $(".eclair", sc); e.classList.remove("go"); void e.offsetWidth; e.classList.add("go");
       },
-      travail(sc, k, s, sansAnim) { allerAuPoste(sc, k, s, sansAnim); },
+      travail(sc, k, s, sansAnim) { document.body.classList.toggle("barre-gauche", k === 3); allerAuPoste(sc, k, s, sansAnim); },
       sites(sc, k, s) {
         $$(".pages img", sc).forEach((m, n) => m.classList.toggle("on", n === k));
         $("#url-ordi").textContent = s.url; $("#ecran-ordi").href = s.lien; $("#ecran-ordi").setAttribute("aria-label", `Ouvrir le site ${s.t}`);
       },
       animations(sc, k, s, sansAnim) { changerPlateau(sc, k, sansAnim); },
-      offres(sc, k, s) { $$(".feuille", sc).forEach(f => f.classList.toggle("on", s.f !== undefined && +f.dataset.offre === s.f)); },
+      offres(sc, k, s) { $$(".feuille", sc).forEach(f => f.classList.toggle("on", s.f !== undefined && +f.dataset.offre === s.f)); requestAnimationFrame(placerFeuilles); },
     };
     const ENTREES = {
       animations(sc) { taillePlateaux(); clap(sc, "Action !"); changerPlateau(sc, etat.sous, true); },
       travail(sc) { allerAuPoste(sc, etat.sous, ETAPES[1].sous[etat.sous], true); },
+      offres() { requestAnimationFrame(placerFeuilles); },
     };
 
     let jetonPoste = null;
@@ -1133,6 +1287,33 @@
       ouvrirFiche(n);
     });
     $("#fiche-devis").onclick = () => { fermerFiche(fiche); nager(5); };
+    /* la feuille soulevée ne doit jamais passer sous la barre de texte */
+    const tactile = matchMedia("(hover: none)").matches;
+    if (tactile) { $("#indice-txt").textContent = "Touche une feuille"; $$(".agr-txt").forEach(e => e.textContent = "Touche pour l'ouvrir en grand"); }
+    const indice = $("#indice-feuilles");
+    let feuilleVue = false;
+    function placerFeuilles() {
+      const sc = $("#scene-offres"); if (!sc.classList.contains("active")) return;
+      const barre = $("#ui-scene .barre").getBoundingClientRect(), tete = $(".entete").getBoundingClientRect();
+      const fs = $$(".feuille", sc);
+      fs.forEach(f => {
+        const r = f.getBoundingClientRect();
+        const haut = barre.top < r.top ? Math.max(barre.bottom, tete.bottom) : tete.bottom;
+        // la feuille grandit depuis son bord bas : haut soulevé = top + h - z*h - L*h, avec de la marge sous la barre
+        const libre = (r.top + r.height - haut - 14) / r.height;
+        let z = 1.4, L = Math.min(.28, libre - z);
+        if (L < 0) { z = Math.max(1.1, Math.min(1.4, libre)); L = Math.min(0, libre - z); }
+        f.style.setProperty("--lift", (L * 100).toFixed(1)); f.style.setProperty("--zoom", z.toFixed(2));
+      });
+      // la petite main pointe la feuille du milieu tant que rien n'est ouvert
+      const on = fs.some(f => f.classList.contains("on"));
+      const cible = fs[1].getBoundingClientRect(), plan = sc.querySelector(".plan").getBoundingClientRect();
+      indice.style.left = (cible.left - plan.left + cible.width * .55) + "px";
+      indice.style.top = (cible.top - plan.top + cible.height * .35) + "px";
+      indice.classList.toggle("on", !on && !feuilleVue);
+    }
+    $$(".feuille").forEach(f => f.addEventListener("pointerenter", () => { feuilleVue = true; indice.classList.remove("on"); }));
+    addEventListener("resize", placerFeuilles);
 
     /* ---------- les plateaux de tournage ---------- */
     const plateauxEl = $("#plateaux"), scAnim = $("#scene-animations");
@@ -1168,26 +1349,22 @@
     const SONS = [ { t: "Mal au cœur", src: "anim/oddyel-mal-au-coeur.mp3" }, { t: "On side", src: "anim/oddyel-on-side.mp3" }, { t: "Ça paye", src: "anim/oddyel-oddyel.mp3" }, { t: "Vaurien", src: "anim/oddyel-vaurien.mp3" } ];
     const son = new Audio(); son.preload = "none"; let nSon = 0;
     const rap = $(".scene-rap"), bPause = $("#musique-pause");
-    (function foule() {
-      let g = "";
-      for (let k = 0; k < 22; k++) { const x = k * 19 - 6 + Math.random() * 6, y = 52 + Math.random() * 6, r = 7 + Math.random() * 2;
-        g += `<g class="t" style="--d:${(-Math.random() * .5).toFixed(2)}s;--h:${(3 + Math.random() * 5).toFixed(1)}px"><circle cx="${x}" cy="${y - 14}" r="${r}"/><path d="M${x - 13} 72 q0 -${16 + Math.random() * 4} 13 -${18} q13 2 13 18 z"/>${Math.random() < .35 ? `<path d="M${x + 8} ${y - 4} l7 -22" stroke="#0b080c" stroke-width="5" stroke-linecap="round"/>` : ""}</g>`; }
-      $(".foule").innerHTML = g;
-    })();
-    const majSon = () => { const on = !son.paused; rap.classList.toggle("joue", on); $(".ico", bPause).textContent = on ? "❚❚" : "▶"; $(".lbl", bPause).textContent = on ? "Mettre en pause" : (son.src ? "Reprendre" : "Lancer la musique"); $("#morceau").textContent = "♪ " + SONS[nSon].t; };
+    const rappeur = $("#rapper-img"), notesO = $("#notes-o");
+    const majSon = () => { const on = !son.paused; rap.classList.toggle("joue", on); if (rappeur.src || !rappeur.dataset.src) rappeur.src = on && !calme ? "anim/oddyel-rappe.webp" : "anim/oddyel-repos.png"; $("#stage-title").textContent = SONS[nSon].t; $(".ico", bPause).textContent = on ? "❚❚" : "▶"; $(".lbl", bPause).textContent = on ? "Mettre en pause" : (son.src ? "Reprendre" : "Lancer la musique"); $("#morceau").textContent = "♪ " + SONS[nSon].t; };
     const chargerSon = k => { nSon = (k + SONS.length) % SONS.length; son.src = SONS[nSon].src; majSon(); };
     function lireSon() { if (!son.src) chargerSon(nSon); $("#video-intro").pause(); son.play().catch(majSon); }
     son.addEventListener("play", majSon); son.addEventListener("pause", majSon);
     son.addEventListener("ended", () => { chargerSon(nSon + 1); lireSon(); });
     bPause.onclick = () => son.paused ? lireSon() : son.pause();
     $("#musique-suiv").onclick = () => { chargerSon(nSon + 1); lireSon(); };
+    // une note sort de la bouche ou du micro, comme sur le site d'Oddyel
     setInterval(() => {
       if (son.paused || calme || document.hidden) return;
-      const n = document.createElement("span");
-      n.textContent = ["♪", "♫", "♬"][Math.random() * 3 | 0];
-      n.style.cssText = `--x:${40 + Math.random() * 20}%;--dx:${Math.round(-50 + Math.random() * 100)}px;--r:${Math.round(-30 + Math.random() * 60)}deg;--s:${Math.round(16 + Math.random() * 12)}px`;
-      $(".notes", rap).appendChild(n); n.addEventListener("animationend", () => n.remove());
-    }, 420);
+      const n = document.createElement("span"), micro = Math.random() < .5;
+      n.textContent = ["♪", "♫", "♪", "♬"][Math.random() * 4 | 0];
+      n.style.cssText = `--x:${micro ? 37 : 45}%;--y:${micro ? 23 : 27}%;--dx:${Math.round(-30 + Math.random() * 46)}px;--r:${Math.round(-30 + Math.random() * 60)}deg;--s:${Math.round(14 + Math.random() * 10)}px`;
+      notesO.appendChild(n); n.addEventListener("animationend", () => n.remove());
+    }, 480);
 
     // plateau vidéo
     const intro = $("#video-intro"), lancer = $("#lancer-intro");
