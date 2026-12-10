@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nasr-Designer · Le site en version classique</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Le site de Nasr-Designer sur une seule page : qui je suis, ma méthode, mes sites, mes animations, mes offres et mon contact.">
+  <link rel="canonical" href="https://www.nasr-designer.com/classique">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.nasr-designer.com/classique">
+  <meta property="og:title" content="Nasr-Designer · Création de sites web">
+  <meta property="og:description" content="Sites web sur mesure pour les artistes, les clubs et les indépendants. Saint-Denis / Paris.">
+  <meta property="og:image" content="https://www.nasr-designer.com/images/moi-paris-v2.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    /* ================= Couleurs ================= */
+    :root {
+      --bg: #110b09;
+      --surface: #1a1210;
+      --surface-2: #221714;
+      --text: #f2e8de;
+      --muted: #a8968a;
+      --line: #33241f;
+      --accent: #b8432f;
+      --accent-2: #9a5b34;
+      --accent-text: #e0806a;
+      --on-accent: #fff6ef;
+      --glow: 214, 98, 64;
+      color-scheme: dark;
+    }
+
+    /* ================= Base ================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+      transition: background .3s, color .3s;
+    }
+    h1, h2, h3, .serif { font-family: Fraunces, Georgia, serif; font-weight: 400; line-height: 1.1; letter-spacing: -.01em; }
+    em { font-style: italic; color: var(--accent-text); }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 480px) { .wrap { padding: 0 16px; } }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 26px; border-radius: 4px; font-weight: 600; font-size: .92rem; letter-spacing: .02em;
+      text-decoration: none; border: 1px solid var(--line); color: var(--text); background: transparent;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .btn.primary:hover { background: color-mix(in srgb, var(--accent) 85%, #000); }
+    .btn .arrow { transition: transform .2s; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    /* ================= Navigation ================= */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .logo { font-family: Fraunces, serif; font-size: 1.35rem; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+    .logo em { color: var(--accent-text); }
+    .logo { display: inline-flex; align-items: center; gap: 9px; }
+    .logo-perso { height: 56px; width: auto; flex: none; margin: -10px 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+    footer .logo-perso { height: 46px; margin: 0; }
+    .links { display: flex; gap: 30px; list-style: none; align-items: center; }
+    .links a { text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
+    .links a:hover { color: var(--text); }
+    .nav-cta { padding: 10px 18px; font-size: .8rem; }
+    @media (max-width: 900px) { .links li.hide-md { display: none; } }
+    .nav-cta .short { display: none; }
+    @media (max-width: 560px) { .links li.hide-sm { display: none; } .links { gap: 10px; } .nav-cta { padding: 9px 12px; letter-spacing: .08em; } .nav-cta .long { display: none; } .nav-cta .short { display: inline; } .logo { font-size: 1.2rem; } }
+
+    /* ================= Hero ================= */
+    .hero { padding: 88px 0 72px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+    .hero h1 { font-size: clamp(3.2rem, 8.5vw, 6.4rem); margin: 0 0 26px; }
+    .hero .lead { font-size: 1.12rem; color: var(--muted); max-width: 32em; margin-bottom: 36px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stats { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 40px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .stats b { display: block; font-family: Fraunces, serif; font-weight: 400; font-size: 2rem; line-height: 1; }
+    .stats span { font-size: .78rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding: 32px 0 56px; }
+      .stats { gap: 24px; }
+    }
+    @media (max-width: 420px) { .stats b { font-size: 1.6rem; } .stats span { font-size: .7rem; } }
+
+    /* Photo + 4 projecteurs */
+    .stage { position: relative; isolation: isolate; width: 100%; max-width: 308px; justify-self: center; }
+    .stage .photo { position: relative; z-index: 2; border-radius: 4px; overflow: hidden; box-shadow: 0 50px 70px -40px rgba(0,0,0,.85), 0 30px 90px -40px rgba(var(--glow), .5); animation: flotte 9s ease-in-out infinite; }
+    .stage .photo img { display: block; width: 100%; height: auto; filter: brightness(1.14) contrast(1.04) saturate(1.06); }
+    /* Faisceaux de lumière qui partent du centre, derrière la photo */
+    .hero > div:first-child { position: relative; z-index: 2; }
+    .stage { z-index: 1; }
+    .rays {
+      position: absolute; left: 50%; top: 50%; width: 460%; aspect-ratio: 1; z-index: 0; pointer-events: none;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(circle closest-side, rgba(255,226,205,.55) 0%, rgba(var(--glow), .35) 9%, rgba(var(--glow), .08) 22%, transparent 40%),
+        repeating-conic-gradient(from 3deg, transparent 0deg 5deg, rgba(255,205,175,.20) 6.5deg, transparent 8deg 13deg, rgba(var(--glow), .26) 14.5deg, transparent 16.5deg 23deg),
+        repeating-conic-gradient(from 11deg, transparent 0deg 9deg, rgba(255,230,210,.12) 10deg 11deg, transparent 12deg 19deg);
+      -webkit-mask-image: radial-gradient(ellipse 50% 22% at center, #000 14%, rgba(0,0,0,.6) 50%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 22% at center, #000 14%, rgba(0,0,0,.6) 50%, transparent 100%);
+      filter: blur(1.5px);
+      animation: rays 14s ease-in-out infinite;
+    }
+    @keyframes rays {
+      0%, 100% { opacity: .85; transform: translate(-50%, -50%) rotate(0deg); }
+      50%      { opacity: 1;   transform: translate(-50%, -50%) rotate(4deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .rays { animation: none; } }
+    @media (max-width: 860px) {
+      .rays { width: 560%; opacity: 1;
+        -webkit-mask-image: radial-gradient(ellipse 50% 36% at center, #000 18%, rgba(0,0,0,.7) 55%, transparent 100%);
+                mask-image: radial-gradient(ellipse 50% 36% at center, #000 18%, rgba(0,0,0,.7) 55%, transparent 100%); }
+    }
+    /* Mobile : titre, puis photo au centre avec ses rayons, puis le texte */
+    @media (max-width: 860px) {
+      .hero { gap: 0; }
+      .hero > div:first-child { display: contents; }
+      .hero h1 { order: 1; margin-bottom: 14px; text-align: center; }
+      .hero .lead { order: 2; text-align: center; margin: 0 auto 8px; }
+      .stage { order: 3; max-width: 190px; justify-self: center; margin: 40px auto 56px; }
+      .hero .btns { order: 4; }
+      .hero .stats { order: 5; }
+    }
+
+    /* ================= Sections ================= */
+    section.block { padding: 104px 0 0; }
+    .head { margin-bottom: 48px; }
+    .recit { max-width: 62ch; margin-top: 16px; color: var(--muted); font-size: 1.02rem; }
+    .head h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); max-width: 16em; }
+    @media (max-width: 760px) { .head { margin-bottom: 36px; } section.block { padding-top: 80px; } }
+
+    /* À propos */
+    .about { max-width: 46em; }
+    .about p { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; }
+    .about p strong { color: var(--text); font-weight: 600; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .skills span { border: 1px solid var(--line); padding: 7px 14px; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-radius: 2px; }
+    @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 36px; } }
+
+    /* Histoire */
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+    .step { padding: 28px 24px 0 0; position: relative; }
+    .step::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); }
+    .step .year { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text); font-weight: 600; }
+    .step h3 { font-size: 1.35rem; margin: 10px 0 10px; }
+    .step p { color: var(--muted); font-size: .95rem; }
+    /* Ligne qui se dessine au scroll et allume chaque étape */
+    .timeline { --p: 0; position: relative; }
+    .timeline::after { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--accent); transform-origin: left; transform: scaleX(var(--p)); }
+    .step::before { background: var(--line); transition: background .4s, transform .4s cubic-bezier(.2,.7,.2,1); z-index: 1; }
+    .step.on::before { background: var(--accent); transform: rotate(45deg) scale(1.5); }
+    .step h3, .step p, .step .year { opacity: .35; transition: opacity .5s ease; }
+    .step.on h3, .step.on p, .step.on .year { opacity: 1; }
+    @media (max-width: 900px) {
+      .timeline { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--line); margin-left: 4px; }
+      .step { padding: 0 0 36px 28px; }
+      .step::before { top: 6px; left: -4px; }
+      .timeline::after { top: 0; left: -1px; width: 1px; height: 100%; transform-origin: top; transform: scaleY(var(--p)); }
+    }
+
+    /* ===== Galerie : photos qui flottent, sans cadre ===== */
+    @keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .floating { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); padding-bottom: 80px; }
+    .floating figure { margin: 0; position: relative; }
+    .floating figure:nth-child(3n+2) { transform: translateY(80px); }
+    .floating figure:nth-child(3n+3) { transform: translateY(32px); }
+    .floating .ph { position: relative; }
+    .floating img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .floating figcaption { margin-top: 14px; font-size: .72rem; letter-spacing: .06em; color: var(--muted); }
+    /* Chaque photo est montée sur une toile différente (les photos ne sont pas retouchées) */
+    .toile-chevalet { padding-bottom: 34%; }
+    .toile-chevalet::before { content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; top: -8%; bottom: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260' preserveAspectRatio='none'%3E%3Cg stroke='%23140c09' stroke-width='3' fill='%238a5a36'%3E%3Cpath d='M92 0h16l64 260h-14z'/%3E%3Cpath d='M92 0h16L42 260H28z'/%3E%3Cpath d='M95 40h10v220H95z'/%3E%3Crect x='20' y='150' width='160' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+    .toile-surface { position: relative; background: #f4efe6; box-shadow: 5px 5px 0 #6b5a48, 0 30px 40px -24px rgba(0,0,0,.95); }
+    .toile-surface::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 3px); }
+    .atelier .toile-surface img { position: relative; clip-path: inset(0 100% 0 0); }
+    .atelier.fini .toile-surface img, .atelier .peinte img { clip-path: none; }
+    /* L'atelier : le Didou va de toile en toile et les peint */
+    .floating.atelier { position: relative; }
+    #photos { overflow-x: clip; }
+    .didou-anim { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; will-change: transform; }
+    .didou-anim .sens { transition: transform .25s; transform-origin: 50% 100%; }
+    .didou-anim.gauche .sens { transform: scaleX(-1); }
+    .didou-anim img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; }
+    .didou-anim.marche img { animation: didou-marche .32s ease-in-out infinite alternate; }
+    .didou-anim.peint img { animation: didou-coup .22s ease-in-out infinite alternate; }
+    /* Didou 3D (chargé à part) : remplace l'image dès qu'il est prêt */
+    .didou-anim .didou-3d { position: absolute; left: -30%; top: -12%; width: 160%; height: 112%; display: block;
+      filter: drop-shadow(2px 0 0 #ebe2d3) drop-shadow(-2px 0 0 #ebe2d3) drop-shadow(0 2px 0 #ebe2d3) drop-shadow(0 -2px 0 #ebe2d3) drop-shadow(0 14px 16px rgba(0,0,0,.55)); }
+    .didou-anim.d3 img { visibility: hidden; animation: none; }
+    .didou-anim.d3 .sens, .didou-anim.d3.gauche .sens { transform: none; transition: none; }
+    .didou-anim .sens { position: relative; }
+    @keyframes didou-marche { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
+    @keyframes didou-coup { from { transform: rotate(-2deg); } to { transform: rotate(4deg) translateY(-3px); } }
+    .goutte { position: absolute; z-index: 2; pointer-events: none; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+    .goutte.vue { transform: scale(1); }
+    .vol { position: absolute; z-index: 4; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; pointer-events: none; margin: -4px 0 0 -4px; box-shadow: inset -2px -2px 0 rgba(0,0,0,.18); }
+    /* Le Didou peint devant la toile sur chevalet */
+    @keyframes didou-balance { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @media (max-width: 760px) {
+      .floating { grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 48px; }
+      .floating figure:nth-child(3n+2), .floating figure:nth-child(3n+3) { transform: none; }
+      .floating figure:nth-child(even) { transform: translateY(48px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .stage .photo, .didou-anim img, .didou-crayon, .didou-question, .didou-ordi .lueur { animation: none; } }
+
+    /* Portfolio */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { display: flex; flex-direction: column; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; transition: border-color .25s, transform .25s; }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .thumb { aspect-ratio: 16/10; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .card-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card h3 { font-size: 1.45rem; }
+    .card p { color: var(--muted); font-size: .93rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 3px 9px; border-radius: 2px; }
+    .visit { font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text); margin-top: 6px; }
+    .visit::after { content: " →"; color: var(--accent-text); }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+
+    /* ================= Animations réalisées ================= */
+    /* Grosse bulle de BD qui contient les animations, et le Didou qui l'a dessinée */
+    .bulle-wrap { position: relative; padding-bottom: clamp(150px, 18vw, 210px); }
+    .bulle-anims { position: relative; background: var(--surface-2); border: 4px solid var(--text); border-radius: clamp(28px, 4vw, 56px); padding: clamp(16px, 3vw, 36px); }
+    .bulle-anims .queue { position: absolute; right: clamp(120px, 15vw, 180px); bottom: -58px; width: 72px; height: 62px; overflow: visible; }
+    /* Le Didou assis qui peint en continu, dans le coin de la bulle des animations */
+    .atelier-assis { position: absolute; right: clamp(0px, 2vw, 30px); bottom: 0; width: clamp(230px, 30vw, 370px); aspect-ratio: 1 / .82; pointer-events: none; }
+    .chevalet-vivant { position: absolute; left: -6%; bottom: 0; width: 60%; height: 100%; }
+    .chevalet-vivant .toile-vivante { position: absolute; left: 0; top: 18%; width: 100%; aspect-ratio: 400 / 250; height: auto; background: #efe8de; box-shadow: 5px 5px 0 #5a4030, 0 18px 30px rgba(0,0,0,.5); }
+    .chevalet-vivant .toile-vivante { z-index: 1; transform-origin: 50% 100%; }
+    .chevalet-vivant .toile-vivante.portrait { left: 6%; top: 2%; width: 68%; aspect-ratio: 2 / 3; }
+    .chevalet-vivant .toile-vivante.bouge { transition: transform .9s cubic-bezier(.45,.05,.3,1), opacity .25s; }
+    .chevalet-vivant .toile-vivante.cachee { opacity: 0; }
+    /* rebord du chevalet sous la toile, et les pieds qui suivent la forme de la toile */
+    .chevalet-vivant .rebord { position: absolute; z-index: 2; left: -2%; width: 104%; top: 63%; height: 3.5%; background: #6e4226; border-radius: 2px; box-shadow: 0 3px 0 #4a2c18; transition: all .6s ease; }
+    .chevalet-vivant .pied { transition: left .6s ease, right .6s ease, height .6s ease; }
+    .chevalet-vivant.portrait .rebord { left: 2%; width: 76%; top: 76.5%; }
+    .chevalet-vivant.portrait .p1 { left: 12%; } .chevalet-vivant.portrait .p2 { left: 36.5%; height: 52%; } .chevalet-vivant.portrait .p3 { right: auto; left: 61%; }
+    /* la pile de toiles vierges, posée contre le tabouret, à côté du Didou */
+    .pile-toiles { position: absolute; right: 1%; bottom: 0; width: 26%; height: 52%; pointer-events: none; }
+    .pile-toiles i { position: absolute; bottom: 0; width: 72%; height: 100%; background: #e9e0d3; border: 2px solid #b89a7a; border-radius: 2px; box-shadow: 2px 3px 0 #6e4226, 0 8px 14px rgba(0,0,0,.45); transform-origin: 50% 100%; }
+    .pile-toiles i:nth-child(1) { right: 0; transform: rotate(9deg); background: #ddd2c3; }
+    .pile-toiles i:nth-child(2) { right: 8%; transform: rotate(6deg); }
+    .pile-toiles i:nth-child(3) { right: 16%; transform: rotate(3deg); background: #efe8de; }
+    .chevalet-vivant .pied { position: absolute; bottom: 0; width: 7%; height: 62%; background: #8a5530; border-radius: 3px; }
+    .chevalet-vivant .p1 { left: 10%; transform: rotate(8deg); } .chevalet-vivant .p2 { left: 46%; height: 58%; } .chevalet-vivant .p3 { right: 10%; transform: rotate(-8deg); }
+    .didou-assis { position: absolute; left: auto; top: auto; right: 0; bottom: 0; width: 58%; height: 100%; }
+    .didou-assis img { position: absolute; bottom: 0; right: 4%; height: 92%; width: auto; transform: scaleX(-1); filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+    .didou-assis.d3 img { visibility: hidden; }
+    .didou-assis .sens { position: absolute; inset: 0; }
+    /* Qui suis-je ? : tout le texte dans la grosse bulle, le Didou perplexe en bas à gauche */
+    .bulle-gauche { --dw: clamp(68px, 9vw, 120px); display: flex; align-items: flex-end; gap: clamp(26px, 4vw, 60px); padding-bottom: 0; }
+    .bulle-gauche .bulle-anims { flex: 1; min-width: 0; }
+    .bulle-gauche .queue-g { position: absolute; left: -58px; bottom: calc(var(--dw) * 1.55); width: 62px; height: 72px; overflow: visible; }
+    .bulle-qui .head { margin-bottom: 28px; }
+    .bulle-qui .about p:last-of-type { margin-bottom: 22px; }
+    .didou-question { order: -1; flex: none; width: var(--dw); height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; animation: didou-balance 5s ease-in-out infinite; }
+    .qui-nav, .queue-m { display: none; }
+    @media (max-width: 560px) {
+      .bulle-gauche { --dw: 96px; flex-direction: column; align-items: flex-start; gap: 46px; }
+      .bulle-gauche .bulle-anims { width: 100%; padding: 22px 20px 18px; }
+      .didou-question { order: 1; margin-left: 22px; }
+      .bulle-gauche .queue-g { display: none; }
+      .queue-m { display: block; position: absolute; bottom: -50px; left: 40px; width: 62px; height: 50px; overflow: visible; transform: scaleY(-1); }
+      .bulle-qui .head { margin-bottom: 16px; }
+      .bulle-qui .head h2 { font-size: 1.9rem; }
+      .bulle-qui .about p { font-size: .98rem; margin-bottom: 14px; }
+      .qui-pages { display: grid; }
+      .qui-page { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(18px); transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
+      .qui-page.actif { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease .05s, transform .35s ease .05s; }
+      .qui-page > :last-child, .bulle-qui .about .qui-page p:last-of-type { margin-bottom: 0; }
+      .qui-nav { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .qui-nav button { font: inherit; cursor: pointer; border-radius: 999px; }
+      .qui-prec { width: 40px; height: 40px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 1.1rem; }
+      .qui-dots { display: flex; gap: 6px; }
+      .qui-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .3s, width .3s; }
+      .qui-dots i.on { width: 20px; border-radius: 4px; background: var(--accent-text); }
+      .qui-suite { margin-left: auto; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: .92rem; padding: 11px 18px; }
+    }
+    @media (max-width: 560px) and (prefers-reduced-motion: reduce) { .qui-page, .qui-page.actif { transition: none; transform: none; } }
+    /* Les sites que j'ai créés : le Didou concentré derrière son ordi */
+    .head-ordi { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .didou-ordi { position: relative; flex: none; width: clamp(96px, 13vw, 170px); margin-bottom: -18px; }
+    .didou-ordi img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+    .didou-ordi .lueur { position: absolute; top: 56%; width: 15%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(190,235,255,.85) 0 18%, rgba(120,200,255,.35) 45%, transparent 70%); mix-blend-mode: screen; opacity: 0; animation: lueur 3.4s ease-in-out infinite; }
+    .didou-ordi .lueur + .lueur { animation-delay: .12s; }
+    @keyframes lueur { 0%, 55%, 100% { opacity: 0; transform: scale(.6); } 65% { opacity: 1; transform: scale(1.1); } 78% { opacity: .2; transform: scale(.9); } 86% { opacity: .8; transform: scale(1); } }
+    .anims { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; align-items: stretch; }
+    .anim { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+    .anim .card-body { padding: 22px 22px 24px; }
+    .scene-od { position: relative; aspect-ratio: 1 / .92; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse 70% 55% at 50% 62%, #1f1712 0%, #070606 75%); cursor: pointer; isolation: isolate; }
+    .scene-od > * { position: absolute; }
+    .od-fond { inset: 0; background: linear-gradient(0deg, rgba(3,3,4,.95) 0 22%, rgba(3,3,4,0) 40%); }
+    .od-portique { left: 4%; right: 4%; top: 4%; height: 4px; background: repeating-linear-gradient(90deg, #3a3b3f 0 6px, #1c1d20 6px 9px); border-radius: 2px; box-shadow: 0 1px 0 #000; }
+    .od-spot { top: 1%; width: 15%; aspect-ratio: 1; }
+    .od-spot.g { left: 1%; transform: rotate(-28deg); } .od-spot.d { right: 1%; transform: rotate(28deg); }
+    .od-mini { top: 5%; width: 6.5%; aspect-ratio: 1; }
+    .od-mini.m1 { left: 29%; } .od-mini.m2 { left: 46.75%; } .od-mini.m3 { left: 64.5%; }
+    .od-spot svg, .od-mini svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .od-faisceaux { inset: 0; pointer-events: none; mix-blend-mode: screen; }
+    .od-faisceaux i { position: absolute; top: 10%; height: 72%; background: linear-gradient(180deg, rgba(253,246,227,.55), rgba(253,246,227,.08) 75%, transparent); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(2px); opacity: .75; }
+    .od-faisceaux .fx-g { left: 3%; width: 52%; transform-origin: 18% 0; animation: od-balaye-g 3.2s ease-in-out infinite alternate; }
+    .od-faisceaux .fx-d { right: 3%; width: 52%; transform-origin: 82% 0; animation: od-balaye-d 2.7s ease-in-out infinite alternate; }
+    .od-faisceaux .fx-p { top: 11%; height: 58%; width: 22%; animation: od-clignote 1.4s ease-in-out infinite alternate; }
+    .od-faisceaux .fx-1 { left: 21%; } .od-faisceaux .fx-2 { left: 38.75%; animation-delay: -.5s; } .od-faisceaux .fx-3 { left: 56.5%; animation-delay: -1s; }
+    @keyframes od-balaye-g { from { transform: rotate(-32deg); } to { transform: rotate(-14deg); } }
+    @keyframes od-balaye-d { from { transform: rotate(32deg); } to { transform: rotate(14deg); } }
+    @keyframes od-clignote { from { opacity: .12; } to { opacity: .4; } }
+    .scene-od .estrade { left: 19%; right: 19%; top: 66%; height: 10%; background: linear-gradient(180deg, #4a4b50 0 18%, #1d1e21 18%); clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); box-shadow: 0 6px 12px rgba(0,0,0,.7); }
+    .scene-od img { left: 50%; bottom: 32%; height: 58%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+    .od-foule { left: -2%; bottom: 0; width: 104%; height: 30%; overflow: visible; }
+    .od-foule .p { fill: #0e0e10; stroke: rgba(233,231,227,.3); stroke-width: .7; transform-box: fill-box; transform-origin: 50% 100%; animation: od-saute .48s ease-in-out infinite alternate; animation-delay: var(--d); }
+    .od-foule .bras { stroke: #0e0e10; }
+    .od-foule .rang-fond .p { fill: #19191c; stroke: rgba(233,231,227,.18); }
+    .od-foule .rang-fond .bras { stroke: #19191c; }
+    .od-foule .tel { fill: #fdf6e3; stroke: none; opacity: .85; }
+    @keyframes od-saute { from { transform: translateY(0); } to { transform: translateY(calc(var(--h) * -1)); } }
+    .scene-od .lancer-od { right: 14px; top: 14%; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); font-size: 1rem; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.55); transition: opacity .3s, transform .2s; z-index: 2; }
+    .scene-od .lancer-od:hover { transform: scale(1.06); }
+    .scene-od.joue .lancer-od { opacity: 0; pointer-events: none; }
+    .scene-od.pause-anim *, .scene-od.pause-anim .p { animation-play-state: paused !important; }
+    .notes-od { inset: 0; pointer-events: none; z-index: 1; }
+    .notes-od span { position: absolute; left: var(--x); top: var(--y); font: 700 var(--s) Arial, sans-serif; color: var(--text); text-shadow: 0 0 8px rgba(0,0,0,.8); opacity: 0; animation: od-note 1.9s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes od-note { 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -70px) scale(1.15) rotate(var(--r)); } }
+    .lecteur-od { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .lecteur-od button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: .9rem; display: grid; place-items: center; transition: border-color .2s; }
+    .lecteur-od button:hover { border-color: var(--accent); }
+    .lecteur-od .titre-son { font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .videos-asp { display: grid; grid-template-columns: .42fr 1fr; gap: 14px; padding: 18px 18px 0; align-items: end; }
+    .videos-asp figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .videos-asp video { width: 100%; display: block; border-radius: 3px; background: #000; border: 1px solid var(--line); }
+    .videos-asp .v-mobile video { aspect-ratio: 9/16; object-fit: cover; }
+    .videos-asp .v-pc video { aspect-ratio: 16/9; }
+    .videos-asp figcaption { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+    .anim--large { grid-column: 1 / -1; }
+    @media (min-width: 901px) {
+      .anim--large { flex-direction: row; align-items: center; }
+      .anim--large .anim-boucle { width: 260px; flex: none; }
+    }
+    .anim-detoure { background: transparent !important; aspect-ratio: 520 / 384 !important; object-fit: contain !important; padding: 10px; }
+    .anim-boucle { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+    @media (max-width: 900px) { .anims { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .videos-asp { grid-template-columns: 1fr; } .videos-asp .v-mobile { width: 64%; justify-self: center; } }
+    @media (prefers-reduced-motion: reduce) { .od-faisceaux i, .od-foule .p { animation: none; } .notes-od { display: none; } }
+
+    /* Offres */
+    .offers { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .offer { padding: 36px 30px; display: flex; flex-direction: column; gap: 16px; position: relative; background: var(--surface); }
+    .offer + .offer { border-left: 1px solid var(--line); }
+    .offer.star { background: var(--surface-2); box-shadow: inset 0 3px 0 var(--accent); }
+    .offer .badge { align-self: flex-start; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); font-weight: 600; }
+    .offer h3 { font-size: 1.6rem; }
+    .offer .sous { color: var(--muted); font-size: .93rem; line-height: 1.55; }
+    .offer .price { font-family: Fraunces, serif; font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--accent-text); }
+    .head-intro { color: var(--muted); max-width: 40em; margin-top: 14px; font-size: 1.05rem; }
+    .offer .price small { font-family: Inter, sans-serif; font-size: .78rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; }
+    .offer ul { list-style: none; color: var(--muted); font-size: .93rem; border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
+    /* Détail des offres : replié au départ, s'ouvre en douceur */
+    .offer .detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.4,0,.2,1); }
+    .offer .detail.ouvert { grid-template-rows: 1fr; }
+    .offer .detail-in { overflow: hidden; min-height: 0; opacity: 0; transition: opacity .35s ease; }
+    .offer .detail.ouvert .detail-in { opacity: 1; transition: opacity .45s ease .15s; }
+    .offer .voir { align-self: flex-start; margin-top: auto; background: none; border: 0; padding: 4px 0; color: var(--accent-text); font: 600 .78rem/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+    .offer .voir:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+    .offer .voir .chev { transition: transform .4s ease; }
+    .offer .voir[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .offer .voir + .btn { margin-top: 4px; }
+    @media (prefers-reduced-motion: reduce) { .offer .detail, .offer .detail-in, .offer .voir .chev { transition: none; } }
+    .offer li { padding-left: 20px; position: relative; }
+    .offer li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--accent); }
+    .offer .btn { margin-top: 8px; }
+    .offer .placeholder { visibility: hidden; }
+    .offers-note { color: var(--muted); font-size: .88rem; margin-top: 18px; }
+    @media (max-width: 900px) { .offers { grid-template-columns: 1fr; } .offer + .offer { border-left: 0; border-top: 1px solid var(--line); } .offer .placeholder { display: none; } }
+
+    .btn.mail { display: inline-flex; align-items: center; gap: 12px; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+    .btn.mail .gmail { width: 26px; height: auto; flex: none; }
+    .btn.mail .adresse { overflow-wrap: anywhere; }
+    .socials a .pseudo { display: inline-flex; align-items: center; gap: 8px; color: inherit; font-size: .9rem; letter-spacing: 0; text-transform: none; }
+    .socials .insta { width: 18px; height: 18px; flex: none; }
+    /* Contact */
+    .contact {
+      margin-top: 120px; padding: 80px 56px; border-radius: 4px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #3a120c 0%, #5a1c12 45%, #6b3a1f 100%); color: #f7ebe1;
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end;
+    }
+    .contact::after { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(255,190,150,.18), transparent 70%); }
+    .contact .eyebrow { color: rgba(247,235,225,.7); }
+    .contact .eyebrow::before { background: #f7ebe1; }
+    .contact h2 { font-size: clamp(2.3rem, 5vw, 3.8rem); margin: 18px 0 16px; }
+    .contact h2 em { color: #f2b49c; }
+    .contact p { color: rgba(247,235,225,.78); font-size: 1.05rem; max-width: 30em; }
+    .contact .side { display: grid; gap: 22px; position: relative; z-index: 1; }
+    .contact .btn { background: #f7ebe1; color: #3a120c; border-color: #f7ebe1; }
+    .contact .btn:hover { background: #fff; }
+    .socials { list-style: none; display: grid; border-top: 1px solid rgba(247,235,225,.2); }
+    .socials a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(247,235,225,.2); text-decoration: none; font-size: .9rem; color: #f7ebe1; }
+    .socials a span { color: rgba(247,235,225,.6); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+    .socials a:hover { color: #f2b49c; }
+    @media (max-width: 860px) { .contact { grid-template-columns: 1fr; padding: 56px 24px; margin-top: 88px; } }
+    @media (max-width: 420px) { .socials a { flex-direction: column; gap: 2px; } }
+
+    footer { margin-top: 64px; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 36px; color: var(--muted); font-size: .82rem; }
+    footer .logo { font-size: 1.1rem; color: var(--text); }
+    footer .legal { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 10px; padding: 0 16px 14px; font-size: .78rem; color: var(--muted); }
+    footer .legal a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+    footer .legal a:hover { color: var(--text); border-color: var(--accent-text); }
+    footer .made { text-align: center; color: var(--muted); font-size: .78rem; letter-spacing: .06em; padding: 0 16px 28px; display: flex; align-items: center; justify-content: center; gap: 6px; opacity: .8; }
+    footer .made .smile { width: 15px; height: 15px; opacity: .75; }
+
+    /* Apparition au scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  </style>
+  <link rel="stylesheet" href="/css/motion.css">
+</head>
+<body>
+
+  <header>
+    <nav class="wrap">
+      <a href="#" class="logo"><img src="/images/logo/le-didou-logo.png" alt="" width="91" height="150" class="logo-perso"><span>Nasr-<em>Designer</em></span></a>
+      <ul class="links">
+        <li class="hide-md"><a href="#apropos">À propos</a></li>
+        <li class="hide-md"><a href="#methode">Méthode</a></li>
+        <li class="hide-sm"><a href="#sites">Réalisations</a></li>
+        <li class="hide-md"><a href="#animations">Animations</a></li>
+        <li class="hide-md"><a href="#offres">Offres</a></li>
+        <li class="hide-sm"><a href="/">L'atelier</a></li>
+        <li><a href="#contact" class="btn primary nav-cta"><span class="long">Me contacter</span><span class="short">Contact</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===================== ACCUEIL ===================== -->
+    <section class="hero">
+      <div>
+        <h1>Nasr-<em>Designer</em></h1>
+        <p class="lead">Je conçois des sites web sur mesure pour les artistes, les clubs et les indépendants.
+           Je pars de ton univers et je code tout de A à Z.</p>
+        <div class="btns">
+          <a href="#sites" class="btn primary">Voir mes réalisations <span class="arrow">→</span></a>
+          <a href="#offres" class="btn">Mes offres</a>
+          <a href="/" class="btn">Entrer dans l'atelier <span class="arrow">→</span></a>
+        </div>
+        <div class="stats">
+          <div><b>3</b><span>Sites en ligne</span></div>
+          <div><b>0</b><span>Modèle tout fait</span></div>
+        </div>
+      </div>
+      <div class="stage">
+        <span class="rays"></span>
+        <div class="photo"><img src="images/moi-paris-v2.jpg" alt="Nasr-Designer à Paris"></div>
+      </div>
+    </section>
+
+    <!-- ===================== À PROPOS ===================== -->
+    <section id="apropos" class="block reveal">
+      <div class="bulle-wrap bulle-gauche">
+      <div class="bulle-anims bulle-qui">
+      <div class="head">
+        <h2>Qui <em>suis-je</em>&nbsp;?</h2>
+      </div>
+      <div class="about">
+        <div class="qui-pages">
+          <div class="qui-page actif">
+          <p>Moi, c'est <strong>Nasr-Designer</strong>, j'ai 23 ans et je viens de Seine-Saint-Denis.</p>
+          <p>Je suis passionné de sports de combat (MMA), d'animation japonaise (One Piece, DBZ),
+             de gaming (Smash Bros, Pokémon, Zelda) et de Paris, que ce soit pour son histoire, son architecture ou juste pour y aller prendre quelques photos.</p>
+          </div>
+          <div class="qui-page">
+          <p>Aujourd'hui, je crée des sites web. J'aime partir d'une idée et la creuser à fond,
+             jusqu'à ce que le site te ressemble. J'y glisse aussi un peu de ma patte.</p>
+          <div class="skills">
+            <span>Sites vitrines</span><span>Sites d'artistes</span><span>Clubs &amp; coachs</span>
+            <span>Design sur mesure</span><span>Adapté mobile</span>
+          </div>
+          </div>
+        </div>
+        <div class="qui-nav">
+          <button type="button" class="qui-prec" aria-label="Partie précédente">←</button>
+          <span class="qui-dots" aria-hidden="true"><i></i><i></i></span>
+          <button type="button" class="qui-suite">Lire la suite →</button>
+        </div>
+      </div>
+      <svg class="queue-m" viewBox="0 0 62 50" aria-hidden="true"><path d="M26 50 L6 2 L56 50 Z" fill="#221714"/><path d="M26 50 L6 2 L56 50" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="27" y="45" width="27" height="9" fill="#221714"/></svg>
+      <svg class="queue-g" viewBox="0 0 62 72" aria-hidden="true"><path d="M62 8 L2 64 L62 44 Z" fill="#221714"/><path d="M62 8 L2 64 L62 44" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="53" y="11" width="6" height="31" fill="#221714"/></svg>
+      </div>
+      <img class="didou-question" src="images/logo/le-didou-question.png" alt="Le Didou se gratte la tête en se demandant qui je suis" width="263" height="600" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ===================== MÉTHODE ===================== -->
+    <section id="methode" class="block reveal">
+      <div class="head">
+        <h2>Comment je <em>travaille</em></h2>
+        <p class="recit">Le combat m'a appris la discipline, les mangas et les jeux vidéo le souci du détail. Aujourd'hui, je mets les deux dans chacun de tes projets. Ma devise&nbsp;: «&nbsp;C'est en forgeant qu'on devient forgeron&nbsp;!&nbsp;»</p>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="step">
+          <div class="year">Étape 1</div>
+          <h3>On en parle</h3>
+          <p>Tu me racontes ton projet, je te pose les bonnes questions et je te fais un devis gratuit.</p>
+        </div>
+        <div class="step">
+          <div class="year">Étape 2</div>
+          <h3>La maquette</h3>
+          <p>Je te montre à quoi ressemblera ton site avant de le coder. On ajuste ensemble.</p>
+        </div>
+        <div class="step">
+          <div class="year">Étape 3</div>
+          <h3>La création</h3>
+          <p>Je code ton site sur mesure et tu suis l'avancement.</p>
+        </div>
+        <div class="step">
+          <div class="year">Étape 4</div>
+          <h3>En ligne</h3>
+          <p>Je publie ton site et je reste là pour les mises à jour (avec le suivi mensuel).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RÉALISATIONS ===================== -->
+    <section id="sites" class="block reveal">
+      <div class="head head-ordi">
+        <h2>Les sites que j'ai <em>créés</em></h2>
+        <div class="didou-ordi">
+          <img src="images/logo/le-didou-ordi.png" alt="Le Didou, avec ses lunettes, concentré derrière son ordinateur" width="320" height="380" loading="lazy">
+          <span class="lueur" style="left:38.9%"></span><span class="lueur" style="left:60.8%"></span>
+        </div>
+      </div>
+      <div class="grid" id="projets"></div>
+    </section>
+
+    <!-- ===================== ANIMATIONS ===================== -->
+    <section id="animations" class="block reveal">
+      <div class="head">
+        <h2>Les animations que j'ai <em>réalisées</em></h2>
+      </div>
+      <div class="bulle-wrap">
+      <div class="bulle-anims">
+      <div class="anims">
+        <article class="anim">
+          <div class="scene-od" id="sceneOd">
+            <div class="od-fond" aria-hidden="true"></div>
+            <div class="od-faisceaux" aria-hidden="true"><i class="fx-g"></i><i class="fx-d"></i><i class="fx-p fx-1"></i><i class="fx-p fx-2"></i><i class="fx-p fx-3"></i></div>
+            <div class="od-portique" aria-hidden="true"></div>
+            <span class="od-spot g" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="17" y="0" width="6" height="9" fill="#2a2b2e"/><path d="M8 12 h24 l-3 20 h-18 z" fill="#1b1c1f" stroke="#000" stroke-width="2"/><ellipse cx="20" cy="32" rx="10" ry="4" fill="#fdf6e3"/></svg></span><span class="od-spot d" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="17" y="0" width="6" height="9" fill="#2a2b2e"/><path d="M8 12 h24 l-3 20 h-18 z" fill="#1b1c1f" stroke="#000" stroke-width="2"/><ellipse cx="20" cy="32" rx="10" ry="4" fill="#fdf6e3"/></svg></span>
+            <span class="od-mini m1" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span><span class="od-mini m2" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span><span class="od-mini m3" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="8" y="0" width="4" height="5" fill="#2a2b2e"/><path d="M4 6 h12 l-2 9 h-8 z" fill="#1b1c1f" stroke="#000" stroke-width="1.5"/><ellipse cx="10" cy="15" rx="4.5" ry="2" fill="#fdf6e3"/></svg></span>
+            <div class="estrade" aria-hidden="true"></div>
+            <img id="rappeurOd" src="anim/oddyel-rappe.webp" alt="Le personnage d'Oddyel qui rappe sur scène devant la foule" width="240" height="317">
+            <div class="notes-od" id="notesOd" aria-hidden="true"></div>
+            <svg class="od-foule" viewBox="0 0 240 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="rang-fond"><g class="p" style="--d:-0.70s;--h:2.8px"><path d="M-7.0 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="3.8" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.47s;--h:3.6px"><path d="M10.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="21.2" cy="23.8" r="5.0"/><path class="bras" d="M15.3 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.00s;--h:2.2px"><path d="M28.9 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="39.7" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.37s;--h:3.4px"><path d="M44.1 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="54.9" cy="23.8" r="5.0"/><path class="bras" d="M60.8 37.1 L64.4 21.3" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect class="tel" x="63.0" y="16.2" width="2.9" height="4.3" rx=".8"/></g><g class="p" style="--d:-0.64s;--h:2.8px"><path d="M61.2 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="72.0" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.46s;--h:2.1px"><path d="M78.5 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="89.3" cy="23.8" r="5.0"/><path class="bras" d="M83.4 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.36s;--h:4.1px"><path d="M93.9 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="104.7" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.06s;--h:2.0px"><path d="M112.2 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="123.0" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.19s;--h:4.3px"><path d="M129.7 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="140.5" cy="23.8" r="5.0"/><path class="bras" d="M134.6 37.1 L131.0 21.3" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect class="tel" x="129.5" y="16.2" width="2.9" height="4.3" rx=".8"/></g><g class="p" style="--d:-0.42s;--h:4.5px"><path d="M147.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="158.2" cy="23.8" r="5.0"/><path class="bras" d="M152.2 37.1 q-1.4 -10.1 -5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.38s;--h:3.4px"><path d="M161.6 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="172.4" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.70s;--h:2.7px"><path d="M179.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="190.2" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.28s;--h:2.0px"><path d="M195.6 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="206.4" cy="23.8" r="5.0"/></g><g class="p" style="--d:-0.68s;--h:2.3px"><path d="M215.4 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="226.2" cy="23.8" r="5.0"/><path class="bras" d="M232.2 37.1 q1.4 -10.1 5.0 -18.7" stroke-width="3.2" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.64s;--h:2.0px"><path d="M232.0 46.0 q0 -7.2 4.3 -7.2 h13.0 q4.3 0 4.3 7.2 z"/><circle cx="242.8" cy="23.8" r="5.0"/></g></g><rect x="-10" y="47" width="260" height="20" fill="#121214"/><g class="rang-devant"><g class="p" style="--d:-0.72s;--h:2.4px"><path d="M-7.7 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="7.3" cy="35.5" r="7.0"/><path class="bras" d="M15.5 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.40s;--h:2.5px"><path d="M20.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="35.9" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.38s;--h:3.0px"><path d="M43.8 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="58.8" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.38s;--h:2.5px"><path d="M64.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="79.9" cy="35.5" r="7.0"/><path class="bras" d="M88.2 54.0 L93.2 32.0" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect class="tel" x="91.2" y="25.0" width="4.0" height="6.0" rx=".8"/></g><g class="p" style="--d:-0.78s;--h:4.4px"><path d="M87.7 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="102.7" cy="35.5" r="7.0"/><path class="bras" d="M110.9 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.90s;--h:2.0px"><path d="M107.9 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="122.9" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.35s;--h:4.1px"><path d="M130.1 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="145.1" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.04s;--h:2.4px"><path d="M156.2 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="171.2" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.23s;--h:3.9px"><path d="M176.4 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="191.4" cy="35.5" r="7.0"/><path class="bras" d="M199.6 54.0 q2.0 -14.0 7.0 -26.0" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g class="p" style="--d:-0.75s;--h:3.0px"><path d="M200.1 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="215.1" cy="35.5" r="7.0"/></g><g class="p" style="--d:-0.08s;--h:3.5px"><path d="M223.5 64.0 q0 -10.0 6.0 -10.0 h18.0 q6.0 0 6.0 10.0 z"/><circle cx="238.5" cy="35.5" r="7.0"/><path class="bras" d="M230.2 54.0 L225.2 32.0" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect class="tel" x="223.2" y="25.0" width="4.0" height="6.0" rx=".8"/></g></g><rect x="0" y="56" width="240" height="10" fill="#0a0a0c"/></svg>
+            <button class="lancer-od" id="lancerOd" type="button" aria-label="Écouter un son d'Oddyel">▶</button>
+          </div>
+          <div class="card-body">
+            <h3>Oddyel, sur scène</h3>
+            <p>Le personnage d'Oddyel rappe sur sa mini-scène, sous les projecteurs, devant une foule qui saute. Lance un son pour l'écouter.</p>
+            <div class="lecteur-od">
+              <button type="button" id="playOd" aria-label="Lecture">▶</button>
+              <button type="button" id="suivantOd" aria-label="Son suivant">›</button>
+              <span class="titre-son" id="titreOd">Mal au cœur</span>
+            </div>
+            <div class="tags"><span>Animation</span><span>Musique</span><span>Client</span></div>
+          </div>
+        </article>
+        <article class="anim">
+          <div class="videos-asp">
+            <figure class="v-mobile">
+              <video src="anim/asp-intro-mobile.mp4" poster="anim/asp-intro-mobile.jpg" controls playsinline preload="none"></video>
+              <figcaption>Version mobile</figcaption>
+            </figure>
+            <figure class="v-pc">
+              <video src="anim/asp-intro-pc.mp4" poster="anim/asp-intro-pc.jpg" controls playsinline preload="none"></video>
+              <figcaption>Version PC</figcaption>
+            </figure>
+          </div>
+          <div class="card-body">
+            <h3>ASP Fight Impact 93, l'intro</h3>
+            <p>La vidéo d'entrée du site du club : le gorille enchaîne les coups, explose le sac, puis le titre et le logo apparaissent. Une version pour téléphone, une pour ordinateur, avec les bruitages.</p>
+            <div class="tags"><span>Animation</span><span>Vidéo</span><span>Club</span></div>
+          </div>
+        </article>
+        <article class="anim anim--large">
+          <video class="anim-boucle" src="anim/gearless-pattes-ours.mp4" poster="anim/gearless-pattes-ours.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="L'aigle de Gearless Moe frappe dans les pattes d'ours tenues par le gorille de l'ASP Fight Impact 93"></video>
+          <div class="card-body">
+            <h3>Gearless Moe, l'aigle aux pattes d'ours</h3>
+            <p>Le personnage du coach Gearless Moe, un aigle en feu, enchaîne jab, direct et coups de genou dans les pattes d'ours tenues par le gorille de l'ASP Fight Impact 93. Elle tourne en boucle sur son site, à côté du choix des formules.</p>
+            <div class="tags"><span>Animation</span><span>Personnage</span><span>Coach</span></div>
+          </div>
+        </article>
+        <article class="anim anim--large">
+          <video class="anim-boucle" src="anim/aigle-pompes.mp4" poster="anim/aigle-pompes.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="L'aigle de Gearless Moe enchaîne les pompes sur le ring, les épaules en feu"></video>
+          <div class="card-body">
+            <h3>Gearless Moe, les pompes</h3>
+            <p>L'aigle en feu du coach Gearless Moe enchaîne les pompes sur le ring, corps gainé et épaules en flammes. L'animation tourne en boucle.</p>
+            <div class="tags"><span>Animation</span><span>Personnage</span><span>Coach</span></div>
+          </div>
+        </article>
+      </div>
+      <svg class="queue" viewBox="0 0 72 62" aria-hidden="true"><path d="M0 0 L70 58 L52 0 Z" fill="#221714"/><path d="M1 0 L70 58 L52 0" fill="none" stroke="#f2e8de" stroke-width="4" stroke-linejoin="round"/><rect x="2" y="-4" width="48" height="6" fill="#221714"/></svg>
+      </div>
+      <div class="atelier-assis" role="img" aria-label="Le Didou, assis sur son tabouret, peint une toile après l'autre sans jamais s'arrêter">
+        <div class="chevalet-vivant" aria-hidden="true">
+          <span class="pied p1"></span><span class="pied p2"></span><span class="pied p3"></span><span class="rebord"></span>
+          <canvas class="toile-vivante" width="400" height="250" data-images="images/toile-didou.jpg images/toiles/01.jpg images/toiles/02.jpg images/toiles/03.jpg images/toiles/04.jpg images/toiles/05.jpg images/toiles/06.jpg images/toiles/07.jpg images/toiles/08.jpg images/toiles/09.jpg"></canvas>
+        </div>
+        <div class="pile-toiles" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="didou-anim didou-assis" aria-hidden="true"><div class="sens"><img src="images/logo/le-didou-peintre.png" alt="" width="360" height="531" loading="lazy"></div></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ===================== OFFRES ===================== -->
+    <section id="offres" class="block reveal">
+      <div class="head">
+        <h2>Mes <em>offres</em></h2>
+        <p class="head-intro">Chaque projet est différent, alors je ne mets pas de prix tout fait. Dis-moi ce que tu veux construire et je te fais un devis gratuit, sur mesure.</p>
+      </div>
+      <div class="offers">
+        <div class="offer">
+          <span class="badge placeholder">—</span>
+          <h3>Landing page</h3>
+          <p class="sous">Un site sur une seule page (one-page) pour présenter un artiste, un projet ou une sortie, avec des boutons pour écouter, réserver ou te contacter.</p>
+          <div class="price">Prix sur devis</div>
+          <div class="detail" id="detail-1"><div class="detail-in">
+          <ul>
+            <li>Design sur mesure à ton image (UI/UX)</li>
+            <li>Sections bio, projets, sons, clips, dates</li>
+            <li>Intégration des lecteurs Spotify, Apple Music, Deezer et YouTube</li>
+            <li>Boutons d'action (écouter, réserver, me contacter)</li>
+            <li>Animations et effets au défilement</li>
+            <li>Responsive : téléphone, tablette et ordinateur</li>
+            <li>Référencement de base (SEO) et aperçu soigné quand le lien est partagé</li>
+            <li>Mise en ligne, nom de domaine et HTTPS</li>
+          </ul>
+          </div></div>
+          <button type="button" class="voir" aria-expanded="false" aria-controls="detail-1"><span class="t">Voir le détail</span><span class="chev" aria-hidden="true">↓</span></button>
+          <a href="#contact" class="btn">Demander un devis</a>
+        </div>
+        <div class="offer star">
+          <span class="badge">Le plus demandé</span>
+          <h3>Site vitrine multipage</h3>
+          <p class="sous">Un site complet avec plusieurs pages, pour un club, un coach, une marque, un commerce ou un collectif.</p>
+          <div class="price">Prix sur devis</div>
+          <div class="detail" id="detail-2"><div class="detail-in">
+          <ul>
+            <li>Arborescence sur mesure : accueil, services, planning, tarifs, équipe, galerie, contact…</li>
+            <li>Design sur mesure (UI/UX) et identité visuelle respectée</li>
+            <li>Intro animée ou vidéo, animations et transitions</li>
+            <li>Galerie photos et vidéos</li>
+            <li>Formulaire de contact et boutons d'appel, WhatsApp, itinéraire</li>
+            <li>Référencement local (SEO) pour ressortir sur Google dans ta ville</li>
+            <li>Site rapide, accessible et responsive</li>
+            <li>Mentions légales et page de confidentialité (RGPD)</li>
+            <li>Mise en ligne, nom de domaine et HTTPS</li>
+          </ul>
+          </div></div>
+          <button type="button" class="voir" aria-expanded="false" aria-controls="detail-2"><span class="t">Voir le détail</span><span class="chev" aria-hidden="true">↓</span></button>
+          <a href="#contact" class="btn primary">Demander un devis <span class="arrow">→</span></a>
+        </div>
+        <div class="offer">
+          <span class="badge">Abonnement mensuel</span>
+          <h3>Maintenance &amp; évolutions</h3>
+          <p class="sous">Ton site évolue avec toi : tu m'envoies ce que tu veux changer, je m'en occupe.</p>
+          <div class="price">Prix sur devis</div>
+          <div class="detail" id="detail-3"><div class="detail-in">
+          <ul>
+            <li>Mises à jour de contenu : textes, photos, vidéos, dates, tarifs, planning</li>
+            <li>Ajout de tes nouveaux sons, clips et projets</li>
+            <li>Nouvelles sections ou nouvelles pages</li>
+            <li>Retouches de design et nouvelles animations</li>
+            <li>Corrections et vérifications sur tous les écrans</li>
+            <li>Suivi du référencement et de la vitesse du site</li>
+            <li>Je reste joignable et j'interviens rapidement</li>
+          </ul>
+          </div></div>
+          <button type="button" class="voir" aria-expanded="false" aria-controls="detail-3"><span class="t">Voir le détail</span><span class="chev" aria-hidden="true">↓</span></button>
+          <a href="#contact" class="btn">En parler ensemble</a>
+        </div>
+      </div>
+      <p class="offers-note">Aussi à la carte : animation ou intro vidéo pour ton site, mascotte et visuels, refonte d'un site existant. Le devis est gratuit et sans engagement.</p>
+    </section>
+
+    <!-- ===================== EN IMAGES ===================== -->
+    <section id="photos" class="block reveal">
+      <div class="head">
+        <h2>Un peu de <em>moi</em></h2>
+      </div>
+      <div class="floating" id="vitrines"></div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="reveal">
+      <div class="contact">
+        <div>
+          <h2>Tu as un projet ? <em style="white-space:nowrap">Écris-moi.</em></h2>
+          <p>Raconte-moi ton idée, je te réponds sous 24 h avec une proposition et un devis gratuit.</p>
+        </div>
+        <div class="side">
+          <a class="btn mail" id="mailBtn" href="#contact" data-u="10rengisedrsan" data-d="moc.liamg" aria-label="Envoyer un e-mail sur Gmail">
+            <svg class="gmail" viewBox="0 0 48 36" aria-hidden="true"><path d="M4 36h7V18L0 10v22a4 4 0 0 0 4 4z" fill="#4285F4"/><path d="M37 36h7a4 4 0 0 0 4-4V10l-11 8z" fill="#34A853"/><path d="M37 4v14l11-8V6c0-4.4-5-6.9-8.6-4.3z" fill="#FBBC04"/><path d="M11 18V4l13 9.7L37 4v14l-13 9.7z" fill="#EA4335"/><path d="M0 6v4l11 8V4L8.6 1.7C5 -.9 0 1.6 0 6z" fill="#C5221F"/></svg>
+            <span class="adresse">Mon adresse e-mail</span>
+          </a>
+          <ul class="socials">
+            <li><a href="https://www.instagram.com/nasr_designer_" target="_blank" rel="noopener"><span>Insta</span><span class="pseudo"><svg class="insta" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>@nasr_designer_</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="#" class="logo"><img src="/images/logo/le-didou-logo.png" alt="" width="91" height="150" class="logo-perso"><span>Nasr-<em>Designer</em></span></a>
+      <span>© <span id="annee"></span> Nasr-Designer · Tous droits réservés · Création de sites web · Saint-Denis / Paris</span>
+    </div>
+    <nav class="legal" aria-label="Informations légales">
+      <a href="/mentions-legales">Mentions légales</a><span aria-hidden="true">·</span><a href="/confidentialite">Politique de confidentialité</a>
+    </nav>
+    <p class="made">Site créé par moi-même
+      <svg class="smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M8.2 14.2c1 1.4 2.3 2.1 3.8 2.1s2.8-.7 3.8-2.1"/><path d="M9 9.6v.6M15 9.6v.6" stroke-width="1.8"/></svg>
+    </p>
+  </footer>
+
+  <script>
+    /* =========================================================
+       TES SITES : ajoute un bloc { ... } pour chaque nouveau site.
+       image : une capture dans images/ (ex: "images/site1.jpg")
+       ========================================================= */
+    const projets = [
+      {
+        nom: "Oddyel",
+        description: "Le site officiel d'Oddyel, rappeur du 13e basé à Saint-Denis (93) : ses sons, ses clips, son histoire et un formulaire de contact.",
+        lien: "https://oddyel.com",
+        image: "images/oddyel.jpg",
+        tags: ["Artiste", "Musique", "Client"]
+      },
+      {
+        nom: "ASP Fight Impact 93",
+        description: "Le site du club de sports de combat de Pierrefitte-sur-Seine : MMA, K1 / Muay Thaï, boxe anglaise, lutte, avec les coachs, le planning et les tarifs.",
+        lien: "https://aspfightimpact93.com",
+        image: "images/aspfight.jpg",
+        tags: ["Club", "Sport", "Client"]
+      },
+      {
+        nom: "Gearless Moe",
+        description: "Mon site pro de coach sportif (MMA & cross training) : mon parcours, mes formules de coaching, mes vidéos et la réservation de séances.",
+        lien: "https://gearlessmoe.com",
+        image: "images/gearless.jpg",
+        tags: ["Site pro", "Sport", "Coaching"]
+      }
+    ];
+
+    document.getElementById("projets").innerHTML = projets.map(p => `
+      <a class="card" href="${p.lien}" target="_blank" rel="noopener">
+        <div class="thumb"><img src="${p.image}" alt="Aperçu du site ${p.nom}" loading="lazy"></div>
+        <div class="card-body">
+          <h3>${p.nom}</h3>
+          <p>${p.description}</p>
+          <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+          <span class="visit">Voir le site</span>
+        </div>
+      </a>`).join("");
+
+    /* =========================================================
+       ANIMATION ODDYEL : on clique, un son se lance et il rappe
+       ========================================================= */
+    (() => {
+      const sons = [
+        { t: "Mal au cœur", src: "anim/oddyel-mal-au-coeur.mp3" },
+        { t: "On side", src: "anim/oddyel-on-side.mp3" },
+        { t: "Ça paye", src: "anim/oddyel-oddyel.mp3" },
+        { t: "Vaurien", src: "anim/oddyel-vaurien.mp3" }
+      ];
+      const scene = document.getElementById("sceneOd"), img = document.getElementById("rappeurOd"),
+            notes = document.getElementById("notesOd"), play = document.getElementById("playOd"),
+            titre = document.getElementById("titreOd"), audio = new Audio();
+      const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let i = 0;
+      audio.preload = "none";
+      const note = () => {
+        const n = document.createElement("span"), micro = Math.random() < .5;
+        n.textContent = ["♪", "♫", "♪", "♬"][Math.floor(Math.random() * 4)];
+        n.style.cssText = `--x:${micro ? 45 : 50}%;--y:${micro ? 34 : 30}%;--dx:${Math.round(-40 + Math.random() * 70)}px;--r:${Math.round(-30 + Math.random() * 60)}deg;--s:${Math.round(15 + Math.random() * 10)}px`;
+        notes.appendChild(n); n.addEventListener("animationend", () => n.remove());
+      };
+      // la scène tourne en continu ; la musique ne change que les boutons
+      if (calme) img.src = "anim/oddyel-repos.png";
+      else {
+        let vu = false;
+        new IntersectionObserver(e => { vu = e[0].isIntersecting; scene.classList.toggle("pause-anim", !vu); }).observe(scene);
+        setInterval(() => { if (vu && !document.hidden) note(); }, 480);
+      }
+      const etat = on => {
+        scene.classList.toggle("joue", on);
+        play.textContent = on ? "❚❚" : "▶"; play.setAttribute("aria-label", on ? "Pause" : "Lecture");
+      };
+      const charger = k => { i = (k + sons.length) % sons.length; audio.src = sons[i].src; titre.textContent = sons[i].t; };
+      const lire = () => { if (!audio.src) charger(i); audio.play().catch(() => etat(false)); };
+      audio.addEventListener("play", () => etat(true));
+      audio.addEventListener("pause", () => etat(false));
+      audio.addEventListener("ended", () => { charger(i + 1); lire(); });
+      scene.addEventListener("click", () => audio.paused ? lire() : audio.pause());
+      play.addEventListener("click", () => audio.paused ? lire() : audio.pause());
+      document.getElementById("suivantOd").addEventListener("click", () => { charger(i + 1); lire(); });
+      // une seule vidéo ou un seul son à la fois
+      document.querySelectorAll(".videos-asp video").forEach(v => v.addEventListener("play", () => {
+        audio.pause(); document.querySelectorAll(".videos-asp video").forEach(o => o !== v && o.pause());
+      }));
+      audio.addEventListener("play", () => document.querySelectorAll(".videos-asp video").forEach(v => v.pause()));
+    })();
+
+    /* =========================================================
+       TES PHOTOS (galerie) : ajoute une ligne pour chaque photo.
+       pos = cadrage (ex: "50% 20%" pour voir plus le haut)
+       ========================================================= */
+    const photos = [
+      { src: "images/moi-portrait.jpg",  alt: "Nasr-Designer dans une rue de Paris", pos: "50% 20%" },
+      { src: "images/moi-printemps.jpg", alt: "Nasr-Designer devant le Printemps",   pos: "50% 40%", credit: "Photo : @ynx_visual" },
+      { src: "images/moi-veste.jpg",     alt: "Nasr-Designer en veste en cuir",      pos: "50% 20%" },
+      { src: "images/moi-seine.jpg",     alt: "Nasr-Designer au bord de la Seine",   pos: "50% 45%" },
+      { src: "images/moi-balcon.jpg",    alt: "Nasr-Designer accoudé à une rambarde", pos: "35% 25%" },
+      { src: "images/moi-ombre.jpg",     alt: "Portrait de Nasr-Designer dans l'ombre", pos: "55% 50%" }
+    ];
+    // Toutes les photos sur une toile posée sur un chevalet
+    const vitrines = document.getElementById("vitrines");
+    vitrines.innerHTML = photos.map(p => `
+        <figure>
+          <div class="ph toile-chevalet">
+            <div class="toile-surface"><img src="${p.src}" alt="${p.alt}" style="object-position:${p.pos || "50% 50%"}" loading="lazy"></div>
+          </div>
+          ${p.credit ? `<figcaption>${p.credit}</figcaption>` : ""}
+        </figure>`).join("");
+
+    // L'atelier : le Didou marche jusqu'à chaque toile, la peint, et la peinture gicle autour
+    (() => {
+      const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const toiles = [...vitrines.querySelectorAll(".toile-chevalet")];
+      const didou = document.createElement("div");
+      didou.className = "didou-anim";
+      didou.innerHTML = '<div class="sens"><img src="images/logo/le-didou-peintre.png" alt="Le Didou en train de peindre" width="360" height="531"></div>';
+      vitrines.classList.add("atelier");
+      vitrines.appendChild(didou);
+      // version 3D (Three.js), chargée seulement si les animations sont permises
+      if (!calme) import("/js/didou3d.js").then(m => m.monter(didou)).catch(() => {});
+      const couleurs = ["#b8432f", "#e0806a", "#f2e8de", "#e0b13a", "#2a1a14", "#9a5b34"];
+      let graine = 7; const hasard = () => (graine = (graine * 9301 + 49297) % 233280) / 233280;
+      const tache = (taille, coul) => {
+        const n = 11, pts = [];
+        for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, r = 0.32 + hasard() * 0.16; pts.push([50 + Math.cos(a) * r * 100, 50 + Math.sin(a) * r * 100]); }
+        let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        pts.forEach((p, k) => { const q = pts[(k + 1) % n]; d += ` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`; });
+        let gouttes = "";
+        for (let k = 0; k < 4 + Math.floor(hasard() * 4); k++) { const a = hasard() * Math.PI * 2, r = 46 + hasard() * 38; gouttes += `<circle cx="${(50 + Math.cos(a) * r).toFixed(1)}" cy="${(50 + Math.sin(a) * r).toFixed(1)}" r="${(2 + hasard() * 5).toFixed(1)}"/>`; }
+        const coulure = hasard() < .5 ? `<rect x="${(44 + hasard() * 10).toFixed(1)}" y="55" width="7" height="${(30 + hasard() * 40).toFixed(1)}" rx="3.5"/><circle cx="0" cy="0" r="0"/>` : "";
+        const g = document.createElement("div");
+        g.className = "goutte";
+        g.style.width = g.style.height = taille + "px";
+        g.innerHTML = `<svg viewBox="-40 -40 180 180" width="100%" height="100%" aria-hidden="true"><g fill="${coul}"><path d="${d} Z"/>${gouttes}${coulure}</g></svg>`;
+        return g;
+      };
+      // positions relatives à l'atelier
+      const boite = el => { const a = el.getBoundingClientRect(), b = vitrines.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+      const placeDevant = i => {
+        const t = boite(toiles[i]), W = t.w * 0.5, mobile = innerWidth <= 760;
+        didou.style.width = W + "px";
+        const H = W * 531 / 360;
+        return { x: t.x - t.w * (mobile ? 0.04 : 0.12), y: t.y + t.h - H };
+      };
+      let pos = placeDevant(0), actuelle = 0;
+      const poser = p => { pos = p; didou.style.transform = `translate(${p.x}px, ${p.y}px)`; };
+      poser(pos);
+      // une goutte qui vole en arc de cercle (x0,y0) -> (x1,y1)
+      const voler = (x0, y0, x1, y1, coul, taille, duree) => {
+        const v = document.createElement("div");
+        v.className = "vol";
+        v.style.cssText = `left:${x0}px;top:${y0}px;width:${taille}px;height:${taille}px;background:${coul}`;
+        vitrines.appendChild(v);
+        const dx = x1 - x0, dy = y1 - y0, haut = -Math.max(30, Math.abs(dx) * 0.45);
+        const anim = v.animate([
+          { transform: "translate(0,0) scale(.6)", opacity: 1 },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 + haut}px) scale(1.15)`, opacity: 1, offset: .5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(.8)`, opacity: .95 }
+        ], { duration: duree, easing: "cubic-bezier(.3,.6,.5,1)" });
+        anim.finished.then(() => v.remove());
+        return anim.finished;
+      };
+      const eclabousser = (i, sansVol) => {
+        const t = boite(toiles[i]), img = boite(toiles[i].querySelector("img"));
+        const cx = img.x + img.w / 2, cy = img.y + img.h / 2;
+        const nb = 8 + Math.floor(hasard() * 4);
+        for (let k = 0; k < nb; k++) {
+          // autour de la toile : bords, sol du chevalet, un peu sur le cadre
+          const cote = k % 4, taille = t.w * (0.16 + hasard() * 0.2);
+          let x, y;
+          if (cote === 0) { x = t.x - taille * 0.5 + hasard() * t.w * 0.2; y = t.y + hasard() * t.h * 0.6; }
+          else if (cote === 1) { x = t.x + t.w - taille * 0.5 - hasard() * t.w * 0.15; y = t.y + hasard() * t.h * 0.7; }
+          else if (cote === 2) { x = t.x + hasard() * (t.w - taille); y = t.y + t.h - taille * (0.4 + hasard() * 0.5); }
+          else { x = t.x + hasard() * (t.w - taille); y = t.y - taille * 0.45; }
+          const coul = couleurs[Math.floor(hasard() * couleurs.length)];
+          const g = tache(taille, coul);
+          g.style.left = x + "px"; g.style.top = y + "px";
+          vitrines.appendChild(g);
+          if (sansVol) { g.classList.add("vue"); continue; }
+          // la goutte part du centre de la toile, vole, et s'écrase en tache
+          setTimeout(() => voler(cx, cy, x + taille / 2, y + taille / 2, coul, Math.max(8, taille * 0.18), 420 + hasard() * 220)
+            .then(() => g.classList.add("vue")), k * 45);
+        }
+      };
+      if (calme) { vitrines.classList.add("fini"); toiles.forEach((_, i) => eclabousser(i, true)); return; }
+      const attendre = ms => new Promise(r => setTimeout(r, ms));
+      const marcher = async i => {
+        const cible = placeDevant(i), dist = Math.hypot(cible.x - pos.x, cible.y - pos.y);
+        if (dist < 2) return;
+        didou.classList.toggle("gauche", cible.x < pos.x - 4);
+        didou.classList.add("marche");
+        const duree = Math.max(350, dist / 0.95);
+        await didou.animate([{ transform: `translate(${pos.x}px, ${pos.y}px)` }, { transform: `translate(${cible.x}px, ${cible.y}px)` }], { duration: duree, easing: "ease-in-out", fill: "forwards" }).finished;
+        poser(cible); didou.getAnimations().forEach(a => a.cancel());
+        didou.classList.remove("marche", "gauche");
+        await attendre(80);
+      };
+      // la photo apparaît depuis le milieu de la toile, en tache de peinture qui s'étale
+      const peindre = i => new Promise(fin => {
+        const img = toiles[i].querySelector("img"), duree = 1050, t0 = performance.now(), graineT = hasard() * 6.28;
+        const zone = boite(img); let dernier = 0;
+        didou.classList.add("peint");
+        const pas = now => {
+          const p = Math.min(1, (now - t0) / duree), e = 1 - Math.pow(1 - p, 2.2), pts = [];
+          for (let k = 0; k < 40; k++) {
+            const a = k / 40 * Math.PI * 2;
+            const bruit = 1 + 0.2 * Math.sin(3 * a + graineT + p * 4) + 0.12 * Math.sin(7 * a - graineT * 2 + p * 6) + 0.06 * Math.sin(13 * a + p * 9);
+            const r = e * 92 * bruit;
+            pts.push(`${(50 + Math.cos(a) * r).toFixed(1)}% ${(50 + Math.sin(a) * r * 0.85).toFixed(1)}%`);
+          }
+          img.style.clipPath = p >= 1 ? "none" : `polygon(${pts.join(",")})`;
+          // pendant qu'il peint, des petites gouttes s'envolent du bord de la tache
+          if (now - dernier > 70 && p < 0.95) {
+            dernier = now;
+            const a = hasard() * Math.PI * 2, r = e * 0.42;
+            const x0 = zone.x + zone.w * (0.5 + Math.cos(a) * r), y0 = zone.y + zone.h * (0.5 + Math.sin(a) * r * 0.85);
+            const d = 40 + hasard() * 70;
+            voler(x0, y0, x0 + Math.cos(a) * d, y0 + Math.sin(a) * d + 30, couleurs[Math.floor(hasard() * couleurs.length)], 4 + hasard() * 6, 380 + hasard() * 200);
+          }
+          if (p < 1) requestAnimationFrame(pas); else { toiles[i].classList.add("peinte"); didou.classList.remove("peint"); eclabousser(i); fin(); }
+        };
+        requestAnimationFrame(pas);
+      });
+      let lance = false;
+      const atelier = async () => {
+        for (let i = 0; i < toiles.length; i++) { await marcher(i); actuelle = i; await peindre(i); await attendre(200); }
+        vitrines.classList.add("fini");
+      };
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !lance) { lance = true; o.disconnect(); atelier(); } }, { threshold: .25 }).observe(vitrines);
+      addEventListener("resize", () => { if (!didou.getAnimations().length) poser(placeDevant(actuelle)); });
+    })();
+
+
+    // Animations : le Didou assis peint ses toiles l'une après l'autre : il finit, on admire, toile neuve, la suivante
+    (() => {
+      const zone = document.querySelector(".atelier-assis"); if (!zone) return;
+      const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const didou = zone.querySelector(".didou-assis");
+      if (!calme) import("/js/didou3d.js").then(m => m.monter(didou, { assis: true, miroir: true, rot: -1.15, haut: 3.55 })).catch(() => {});
+      const toile = zone.querySelector(".toile-vivante"), ctx = toile.getContext("2d"), CREME = "#efe8de";
+      const sources = toile.dataset.images.split(/\s+/);
+      const charge = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+      let k = 0, visible = false;
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: "100px" }).observe(zone);
+      const attendre = ms => new Promise(ok => setTimeout(ok, ms));
+      const pret = async () => { while (!visible || document.hidden) await attendre(400); };
+      const chevalet = zone.querySelector(".chevalet-vivant"), pile = zone.querySelector(".pile-toiles i:last-child");
+      const prepare = img => {
+        const portrait = img.height > img.width;
+        toile.classList.toggle("portrait", portrait); chevalet.classList.toggle("portrait", portrait);
+        toile.width = 400; toile.height = portrait ? 600 : 250;
+        const W = toile.width, H = toile.height, off = document.createElement("canvas"); off.width = W; off.height = H;
+        const sc = Math.max(W / img.width, H / img.height);
+        off.getContext("2d").drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) / 2, img.width * sc, img.height * sc);
+        ctx.fillStyle = CREME; ctx.fillRect(0, 0, W, H);
+        return off;
+      };
+      // transform qui amène la toile (posée sur le chevalet) sur la pile, à côté du Didou
+      const versPile = () => {
+        const t = toile.getBoundingClientRect(), p = pile.getBoundingClientRect();
+        const sc = Math.min(p.width / t.width, p.height / t.height);
+        return `translate(${p.left + p.width / 2 - (t.left + t.width / 2)}px, ${p.bottom - t.bottom}px) scale(${sc}) rotate(4deg)`;
+      };
+      const geste = g => { if (g) didou.dataset.geste = g; else delete didou.dataset.geste; };
+      const glisse = async (depuis, vers) => {
+        toile.classList.remove("bouge"); toile.style.transform = depuis; toile.offsetWidth;
+        toile.classList.add("bouge"); toile.style.transform = vers; await attendre(950);
+        toile.classList.remove("bouge");
+      };
+      const peindre = async off => {
+        const W = toile.width, H = toile.height, motif = ctx.createPattern(off, "no-repeat");
+        const NX = H > W ? 5 : 7, NY = Math.round(NX * H / W), PASSES = 6; let cases = [];
+        for (let passe = 0; passe < PASSES; passe++) {
+          cases = []; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) cases.push([x, y]); cases.sort(() => Math.random() - .5);
+          for (const [cx, cy] of cases) {
+            await pret();
+            const x = (cx + Math.random()) / NX * W, y = (cy + Math.random()) / NY * H;
+            const a = Math.random() * Math.PI, l = 22 + Math.random() * 40;
+            ctx.save(); ctx.globalAlpha = .6 + Math.random() * .4;
+            ctx.strokeStyle = motif; ctx.lineCap = "round"; ctx.lineWidth = Math.max(8, 30 + Math.random() * 22 - passe * 3.5);
+            ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * l, y - Math.sin(a) * l);
+            ctx.quadraticCurveTo(x + (Math.random() - .5) * 24, y + (Math.random() - .5) * 24, x + Math.cos(a) * l, y + Math.sin(a) * l);
+            ctx.stroke(); ctx.restore();
+            await attendre(85);
+          }
+        }
+        // les finitions : quelques glacis et l'image est complète
+        for (let g = 1; g <= 16; g++) { await pret(); ctx.save(); ctx.globalAlpha = g / 16; ctx.drawImage(off, 0, 0); ctx.restore(); await attendre(120); }
+      };
+      (async () => {
+        let img = await charge(sources[0]);
+        if (calme) { if (img) ctx.drawImage(prepare(img), 0, 0); return; }
+        let off = img && prepare(img);
+        for (;;) {
+          if (off) { await peindre(off); await attendre(4500); }   // on admire la toile finie
+          k = (k + 1) % sources.length;
+          const suite = charge(sources[k]);
+          await pret();
+          // il décroche la toile finie et la range sur la pile, à côté de lui
+          geste("decroche"); await attendre(700);
+          geste("range"); await glisse("none", versPile());
+          toile.classList.add("cachee"); await attendre(250);
+          // il attrape une toile vierge sur la pile et la pose sur le chevalet
+          img = await suite; off = img && prepare(img);
+          geste("prend"); await attendre(650);
+          geste("pose"); toile.style.transform = "none"; const depart = versPile();
+          toile.style.transform = depart; toile.offsetWidth; toile.classList.remove("cachee"); await glisse(depart, "none");
+          toile.style.transform = ""; await attendre(350);
+          geste(null); await attendre(500);
+        }
+      })();
+    })();
+
+    // Comment je travaille : la ligne avance avec le scroll et allume les étapes
+    const tl = document.getElementById("timeline");
+    if (tl) {
+      const etapes = [...tl.querySelectorAll(".step")];
+      const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const maj = () => {
+        const r = tl.getBoundingClientRect(), vh = innerHeight;
+        const p = calme ? 1 : Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.25)));
+        tl.style.setProperty("--p", p.toFixed(3));
+        etapes.forEach((e, i) => e.classList.toggle("on", p >= i / etapes.length + 0.02 || p === 1));
+      };
+      addEventListener("scroll", () => requestAnimationFrame(maj), { passive: true });
+      addEventListener("resize", maj);
+      maj();
+    }
+
+    // Offres : voir / masquer le détail, sans saut de page à la fermeture
+    document.querySelectorAll(".offer .voir").forEach(b => b.addEventListener("click", () => {
+      const d = document.getElementById(b.getAttribute("aria-controls")), ouvre = !d.classList.contains("ouvert");
+      const carte = b.closest(".offer"), haut = carte.getBoundingClientRect().top;
+      d.classList.toggle("ouvert", ouvre);
+      b.setAttribute("aria-expanded", ouvre);
+      b.querySelector(".t").textContent = ouvre ? "Masquer" : "Voir le détail";
+      if (!ouvre && haut < 0) carte.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }));
+
+    // Email caché aux robots : l'adresse n'est reconstruite qu'au clic d'un humain
+    const mailBtn = document.getElementById("mailBtn");
+    // L'adresse est reconstituée par le navigateur : lisible par les visiteurs, pas par les robots qui lisent le code
+    if (mailBtn) { const r = x => x.split("").reverse().join(""); mailBtn.querySelector(".adresse").textContent = r(mailBtn.dataset.u) + "@" + r(mailBtn.dataset.d); }
+    if (mailBtn) mailBtn.addEventListener("click", () => {
+      const r = x => x.split("").reverse().join("");
+      mailBtn.href = "mailto:" + r(mailBtn.dataset.u) + "@" + r(mailBtn.dataset.d);
+    });
+
+    // Au rechargement, toujours revenir tout en haut du site (et retirer l'ancre #... de l'adresse)
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+    window.addEventListener("load", () => window.scrollTo(0, 0));
+
+    document.getElementById("annee").textContent = new Date().getFullYear();
+
+    // Apparition au scroll
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("show"); obs.unobserve(e.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+  </script>
+<script>
+(() => {
+  const b = document.querySelector('.bulle-qui'); if (!b) return;
+  const pages = [...b.querySelectorAll('.qui-page')], dots = [...b.querySelectorAll('.qui-dots i')];
+  const prec = b.querySelector('.qui-prec'), suite = b.querySelector('.qui-suite'); let i = 0;
+  const go = n => {
+    i = n;
+    pages.forEach((p, k) => p.classList.toggle('actif', k === i));
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    prec.style.visibility = i === 0 ? 'hidden' : 'visible';
+    suite.textContent = i === pages.length - 1 ? 'Revenir au début ↺' : 'Lire la suite →';
+  };
+  suite.addEventListener('click', () => go((i + 1) % pages.length));
+  prec.addEventListener('click', () => go(i - 1));
+  go(0);
+})();
+</script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>

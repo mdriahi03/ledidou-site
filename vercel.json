@@ -60,11 +60,6 @@
       "source": "/atelier",
       "destination": "/",
       "permanent": true
-    },
-    {
-      "source": "/classique",
-      "destination": "/",
-      "permanent": true
     }
   ]
 }

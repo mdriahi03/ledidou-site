@@ -82,7 +82,7 @@
       border: 1px solid rgba(242,232,222,.28); background: rgba(17,11,9,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: .9rem; }
     .retour:hover { border-color: var(--abricot); }
 
-    .barre { position: absolute; left: 50%; bottom: max(16px, 3vh); transform: translateX(-50%); width: min(720px, calc(100% - 32px));
+    .barre { position: absolute; left: 0; right: 0; margin-inline: auto; bottom: max(16px, 3vh); width: min(720px, calc(100% - 32px));
       display: grid; gap: .8rem; padding: 1rem 1.1rem; border-radius: 18px; background: rgba(17,11,9,.72); border: 1px solid rgba(242,232,222,.14);
       backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); box-shadow: 0 20px 50px -20px rgba(0,0,0,.8); }
     .barre .haut { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
@@ -122,7 +122,7 @@
 
     /* ---------- passage d'une étape à l'autre : un coup de pinceau ---------- */
     #pinceau { position: fixed; inset: 0; z-index: 58; width: 100%; height: 100%; pointer-events: none; }
-    .titre-passage { position: fixed; left: 50%; top: 46%; z-index: 59; translate: -50% -50%; margin: 0; pointer-events: none; text-align: center;
+    .titre-passage { position: fixed; left: 0; right: 0; top: 40%; z-index: 59; margin: 0; pointer-events: none; text-align: center;
       font-family: var(--serif); font-weight: 600; font-style: italic; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.05; color: var(--creme); opacity: 0; text-shadow: 0 4px 30px rgba(0,0,0,.35); white-space: nowrap; }
     .titre-passage small { display: block; font-family: var(--sans); font-style: normal; font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--abricot); margin-bottom: .7em; }
     .cadre { box-shadow: 0 0 0 clamp(6px, 1vw, 14px) #5a3b26, 0 0 0 clamp(8px, 1.3vw, 18px) #2a1a12, 0 40px 80px -20px rgba(0,0,0,.9) !important; border-radius: 2px; }
@@ -327,6 +327,9 @@
     .accueil .pied { position: absolute; left: 0; right: 0; bottom: max(10px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 1rem; font-size: .72rem; color: rgba(201,184,168,.7); }
     .accueil .pied a { text-decoration: none; }
     .accueil .pied a:hover { color: var(--creme); }
+    .accueil .choix { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+    .accueil .normal { padding: 1.05rem 1.6rem; border-radius: 999px; border: 1px solid rgba(242,232,222,.3); text-decoration: none; font-size: clamp(.95rem, 1.3vw, 1.05rem); font-weight: 500; }
+    .accueil .normal:hover { border-color: var(--abricot); color: var(--abricot); }
     body.sur-accueil .entete { display: none; }
     @media (max-width: 760px) {
       .accueil { padding: 16px 20px 36px; }
@@ -336,7 +339,9 @@
       .accueil h1 { order: 1; margin: 0; font-size: clamp(2.3rem, 11vw, 3.2rem); }
       .accueil .photo { order: 2; width: auto; height: min(34vh, 300px); rotate: 0deg; }
       .accueil .bio { order: 3; margin: 0 auto; font-size: .95rem; }
-      .accueil .entrer { order: 4; justify-self: center; width: 100%; max-width: 340px; justify-content: center; }
+      .accueil .choix { order: 4; flex-direction: column; gap: 10px; }
+      .accueil .entrer, .accueil .normal { width: 100%; max-width: 340px; justify-content: center; text-align: center; padding-block: 1rem; }
+      .accueil .photo { height: min(30vh, 280px); }
     }
 
     /* ---------- contact : les coordonnées en grand ---------- */
@@ -387,7 +392,10 @@
         <p class="logo-accueil"><img src="/images/logo/le-didou-logo.png" alt="" width="91" height="150"></p>
         <h1>Nasr-<em>Designer</em></h1>
         <p class="bio">Je conçois des sites web sur mesure pour les artistes, les clubs et les indépendants. Je pars de ton univers et je code tout de A à Z.</p>
-        <button class="entrer" type="button" id="entrer-atelier">Entrer dans l'atelier <span>→</span></button>
+        <div class="choix">
+          <button class="entrer" type="button" id="entrer-atelier">Entrer dans l'atelier <span>→</span></button>
+          <a class="normal" href="/classique">Voir le site normal</a>
+        </div>
       </div>
       <figure class="photo" style="margin:0"><img src="images/moi-paris-v2.jpg" alt="Nasr-Designer à Paris" width="1000" height="1614"></figure>
     </div>
@@ -482,7 +490,7 @@
     <div class="voile" style="background-image:url(images/atelier/salle-sites.webp)"></div>
     <div class="plan">
       <img class="decor" src="images/atelier/salle-sites.webp" alt="" width="2400" height="1350" loading="lazy">
-      <a class="quad ecran-ordi" id="ecran-ordi" data-quad="47.1,31.0 71.7,30.3 71.7,58.3 47.1,58.6" href="https://oddyel.com" target="_blank" rel="noopener" aria-label="Ouvrir le site">
+      <a class="quad ecran-ordi" id="ecran-ordi" data-quad="47.25,33.25 70.8,31.05 70.8,57.1 47.25,56.05" href="https://oddyel.com" target="_blank" rel="noopener" aria-label="Ouvrir le site">
         <div class="navigateur"><div class="onglet"><i></i><i></i><i></i><span id="url-ordi">oddyel.com</span></div>
           <div class="pages"><img src="images/oddyel.jpg" alt="Aperçu du site Oddyel" loading="lazy"><img src="images/aspfight.jpg" alt="Aperçu du site ASP Fight Impact 93" loading="lazy"><img src="images/gearless.jpg" alt="Aperçu du site Gearless Moe" loading="lazy"></div></div>
         <span class="reflet"></span>
@@ -627,10 +635,10 @@
         art: { fx: .66, perso: ["lapin-presente", 57, 9, 60] } },
       { id: "travail", titre: "Comment je travaille", court: "Ma méthode",
         sous: [
-          { t: "1 · On en parle", x: "Tu me racontes ton projet, je te pose les bonnes questions et je te fais un devis gratuit.", fx: .14, pied: [11.5, 80], seq: [["a", 420], ["b", 360], ["a", 300], ["b", 520]] },
-          { t: "2 · La maquette", x: "Je te montre à quoi ressemblera ton site avant de le coder. On ajuste ensemble.", fx: .36, pied: [31.5, 90.5], seq: [["a", 520], ["b", 640]] },
-          { t: "3 · La création", x: "Je code ton site sur mesure et tu suis l'avancement.", fx: .64, pied: [64.5, 80.5], seq: [["a", 150], ["b", 140], ["a", 160], ["b", 150], ["a", 700]] },
-          { t: "4 · En ligne", x: "Je publie ton site et je reste là pour les mises à jour, avec le suivi mensuel.", fx: .86, pied: [80.5, 74.5], seq: [["a", 380], ["b", 420]] } ],
+          { t: "1. On en parle", x: "Tu me racontes ton projet, je te pose les bonnes questions et je te fais un devis gratuit.", fx: .14, pied: [11.5, 80], seq: [["a", 420], ["b", 360], ["a", 300], ["b", 520]] },
+          { t: "2. La maquette", x: "Je te montre à quoi ressemblera ton site avant de le coder. On ajuste ensemble.", fx: .36, pied: [31.5, 90.5], seq: [["a", 520], ["b", 640]] },
+          { t: "3. La création", x: "Je code ton site sur mesure et tu suis l'avancement.", fx: .64, pied: [64.5, 80.5], seq: [["a", 150], ["b", 140], ["a", 160], ["b", 150], ["a", 700]] },
+          { t: "4. En ligne", x: "Je publie ton site et je reste là pour les mises à jour, avec le suivi mensuel.", fx: .86, pied: [80.5, 74.5], seq: [["a", 380], ["b", 420]] } ],
         art: { fx: .14, patch: ["poste1-a", [5.096, 38.567, 12.022, 41.235]] } },
       { id: "sites", titre: "Les sites que j'ai créés", court: "Mes sites",
         sous: [
