@@ -268,7 +268,7 @@ export function monter(el, opts = {}) {
     // gestes pour changer de toile (assis) : decroche / range / prend / pose
     const GESTES = { decroche: [-1.15, -1.95, 0.1], range: [1.05, -1.1, 0.15], prend: [1.05, -0.75, 0.2], pose: [-1.15, -1.95, 0.1] };
     const geste = GESTES[el.dataset.geste || ""];
-    const enPeinture = (opts.assis && !geste) || (!opts.assis && (force ? force === "peint" : el.classList.contains("peint")));
+    const enPeinture = (opts.assis && !geste && !el.dataset.action) || (!opts.assis && (force ? force === "peint" : el.classList.contains("peint")));
     const aGauche = el.classList.contains("gauche");
     const fini = el.closest(".fini") && !enMarche && !enPeinture;
 
@@ -319,7 +319,7 @@ export function monter(el, opts = {}) {
     P.epauleD.rotation.z = -0.12 * (1 - p) + p * (-0.1 + coup2 * 0.14);
     P.epauleD.rotation.y = p * 0.2;
     P.poignetD.rotation.x = p * (-0.15 + coup * 0.3);
-    if (opts.assis && !geste) {
+    if (opts.assis && !geste && !el.dataset.action) {
       const cycle = temps % 7, r = cycle > 5.6 ? Math.sin((cycle - 5.6) / 1.4 * Math.PI) : 0;
       s.recharge = r;
       P.epauleD.rotation.x += r * (-0.75 - P.epauleD.rotation.x);
@@ -341,10 +341,34 @@ export function monter(el, opts = {}) {
       P.buste.rotation.x += gg * 0.12;
     }
 
+    // actions des scènes (data-action) : pointe (montre l'écran avec le pinceau), explique (parle avec les mains),
+    // salue (coucou), bras (bras en l'air pour sauter), assis-bureau (accoudé)
+    const ACT = {
+      pointe: () => ({ dx: -1.85 + Math.sin(temps * 2.4) * 0.08, dz: -0.55, gx: -0.5, gz: 0.25 }),
+      explique: () => ({ dx: -0.9 + Math.sin(temps * 3.1) * 0.35, dz: -0.35 + Math.sin(temps * 2.3) * 0.15, gx: -0.9 + Math.sin(temps * 2.7 + 1) * 0.35, gz: 0.35 + Math.sin(temps * 1.9) * 0.12 }),
+      salue: () => ({ dx: -2.7, dz: -0.35 + Math.sin(temps * 9) * 0.35, gx: -0.4, gz: 0.25 }),
+      bras: () => ({ dx: -2.9, dz: -0.3, gx: -2.9, gz: 0.3 }),
+      tape: () => ({ dx: -1.2 + Math.max(0, Math.sin(temps * 11)) * 0.15, dz: -0.1, gx: -1.2 + Math.max(0, Math.sin(temps * 11 + 2)) * 0.15, gz: 0.1 })
+    };
+    const act = ACT[el.dataset.action || ""];
+    s.act = amortir(s.act || 0, act ? 1 : 0, 8, dt);
+    if (act) s.cible = act();
+    if (s.act > 0.001 && s.cible) {
+      const a = s.act, c = s.cible;
+      P.epauleD.rotation.x += a * (c.dx - P.epauleD.rotation.x);
+      P.epauleD.rotation.z += a * (c.dz - P.epauleD.rotation.z);
+      P.epauleD.rotation.y *= 1 - a;
+      P.poignetD.rotation.x += a * (0.2 - P.poignetD.rotation.x);
+      P.epauleG.rotation.x += a * (c.gx - P.epauleG.rotation.x);
+      P.epauleG.rotation.z += a * (c.gz - P.epauleG.rotation.z);
+    }
+    if (el.dataset.objets === "non") { P.pinceau.visible = false; P.palette.visible = false; }
+    else { P.pinceau.visible = true; P.palette.visible = el.dataset.palette !== "non"; }
+
     // tête : regarde la toile quand il peint, petit hochement en marchant
     P.tete.rotation.x = Math.sin(ph * 2) * 0.04 * m + p * 0.06 + Math.sin(temps * 1.3) * 0.02;
     P.tete.rotation.z = Math.sin(temps * 0.9) * 0.04 * (1 - m) + coup * 0.025 * p;
-    P.tete.rotation.y = p * 0.15 - s.recharge * 0.5;
+    P.tete.rotation.y = p * 0.15 - s.recharge * 0.5 + (el.dataset.regard ? +el.dataset.regard : 0);
     P.tete.rotation.x += s.recharge * 0.2;
 
     // oreilles : ressort qui suit le rebond

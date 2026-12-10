@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'atelier · Nasr-Designer</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    :root {
+      --bg: #110b09; --mur: #1c130f; --sol: #3a2418; --sol-2: #2c1b12;
+      --creme: #f2e8de; --muted: #b9a99b; --rouille: #b8432f; --abricot: #f0a35e; --corail: #e0806a; --bois: #8a5a36;
+      --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--creme); font-family: var(--sans); }
+    body { overflow: hidden; }
+    button { font: inherit; color: inherit; }
+
+    /* ---------- l'atelier ---------- */
+    .studio { position: fixed; inset: 0; overflow: hidden;
+      background:
+        radial-gradient(ellipse 55% 45% at 50% 30%, rgba(240,163,94,.13), transparent 70%),
+        linear-gradient(var(--mur), #140d0a 78%, transparent 78%),
+        repeating-linear-gradient(90deg, var(--sol) 0 120px, var(--sol-2) 120px 123px); }
+    .studio::after { content: ""; position: absolute; left: 0; right: 0; top: 78%; height: 2px; background: #000; opacity: .5; }
+    .entete { position: absolute; left: clamp(16px, 4vw, 56px); top: clamp(16px, 4vh, 40px); z-index: 5; }
+    .entete .logo { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2.1rem); letter-spacing: -.01em; }
+    .entete .logo em { color: var(--corail); font-weight: 500; }
+    .entete p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+    .vers-site { position: absolute; right: clamp(16px, 4vw, 56px); top: clamp(16px, 4vh, 40px); z-index: 5; color: var(--muted); font-size: .85rem; text-decoration: none; border-bottom: 1px solid rgba(185,169,155,.4); }
+
+    .chevalets { position: absolute; left: 3%; right: 3%; bottom: 14%; height: 52%; }
+    .chevalet { position: absolute; bottom: 0; width: 13%; height: 100%; background: none; border: 0; padding: 0; cursor: pointer; }
+    .chevalet::before { content: ""; position: absolute; left: 4%; right: 4%; top: 18%; bottom: 0; z-index: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260' preserveAspectRatio='none'%3E%3Cg stroke='%23140c09' stroke-width='3' fill='%238a5a36'%3E%3Cpath d='M92 0h16l64 260h-14z'/%3E%3Cpath d='M92 0h16L42 260H28z'/%3E%3Cpath d='M95 40h10v220H95z'/%3E%3Crect x='20' y='150' width='160' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+    .toile { position: absolute; z-index: 1; left: 0; right: 0; top: 8%; aspect-ratio: 3 / 4; background: #f4efe6; overflow: hidden;
+      box-shadow: 4px 4px 0 #6b5a48, 0 26px 34px -22px rgba(0,0,0,.95); transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s; }
+    .toile::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 3px); }
+    .toile .art { position: absolute; inset: 0; clip-path: circle(0 at 50% 50%); }
+    .chevalet.peinte .toile .art { clip-path: none; }
+    .toile svg, .toile img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .plaque { position: absolute; z-index: 2; left: 50%; bottom: -2.2rem; transform: translateX(-50%); white-space: nowrap;
+      font-family: var(--serif); font-style: italic; font-size: clamp(.85rem, 1.15vw, 1.05rem); color: var(--creme);
+      background: #24170f; border: 1px solid #5a3a24; padding: .25rem .7rem; border-radius: 3px; }
+    @media (hover: hover) {
+      .chevalet:hover .toile { transform: translateY(-6px) rotate(-1.5deg) scale(1.04); box-shadow: 6px 6px 0 #6b5a48, 0 0 0 3px var(--abricot), 0 30px 40px -20px rgba(0,0,0,.95); }
+    }
+    .chevalet:focus-visible { outline: none; }
+    .chevalet:focus-visible .toile { box-shadow: 0 0 0 3px var(--abricot); }
+
+    /* le Didou */
+    .didou-anim { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; will-change: transform; }
+    .didou-anim .sens { position: relative; transition: transform .25s; transform-origin: 50% 100%; }
+    .didou-anim.gauche .sens { transform: scaleX(-1); }
+    .didou-anim img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); transform-origin: 50% 100%; }
+    .didou-anim.marche img { animation: d-marche .32s ease-in-out infinite alternate; }
+    .didou-anim.peint img { animation: d-coup .22s ease-in-out infinite alternate; }
+    .didou-anim .didou-3d { position: absolute; left: -30%; top: -12%; width: 160%; height: 112%; display: block; }
+    .didou-anim.d3 img { visibility: hidden; animation: none; }
+    .didou-anim.d3 .sens, .didou-anim.d3.gauche .sens { transform: none; transition: none; }
+    @keyframes d-marche { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
+    @keyframes d-coup { from { transform: rotate(-2deg); } to { transform: rotate(4deg) translateY(-3px); } }
+    .goutte { position: absolute; z-index: 2; border-radius: 50%; pointer-events: none; }
+
+    /* portail : la toile qui grandit jusqu'à remplir l'écran */
+    .portail { position: fixed; z-index: 40; background: #f4efe6; overflow: hidden; transform-origin: 0 0; pointer-events: none; }
+    .portail > * { width: 100%; height: 100%; }
+    .tourbillon { position: fixed; z-index: 41; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, var(--bg) 0 40%, transparent 41%); transform: translate(-50%, -50%) scale(0); }
+
+    /* ---------- les scènes ---------- */
+    .scene { position: fixed; inset: 0; z-index: 30; display: none; overflow: hidden; background: var(--bg); }
+    .scene.ouverte { display: block; }
+    .retour { position: absolute; z-index: 10; left: clamp(14px, 3vw, 40px); top: clamp(14px, 3vh, 34px); display: inline-flex; gap: .5rem; align-items: center;
+      background: rgba(17,11,9,.7); border: 1px solid rgba(242,232,222,.25); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; font-size: .9rem; }
+    .retour:hover { border-color: var(--abricot); }
+    .scene h2.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    /* Qui suis-je : l'exposé au vidéoprojecteur */
+    #scene-qui { background:
+        radial-gradient(ellipse 60% 55% at 42% 42%, rgba(240,163,94,.08), transparent 70%),
+        linear-gradient(#150e0b, #0d0807 80%, #1d120c 80%); }
+    .ecran { position: absolute; left: 6%; top: 11%; width: 60%; aspect-ratio: 16 / 10; background: #f4efe6; color: #1c1513;
+      border: 6px solid #2a1d16; border-top-width: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); overflow: hidden; }
+    .ecran::before { content: ""; position: absolute; left: 50%; top: -14px; width: 40%; height: 8px; transform: translateX(-50%); background: #3a2a20; border-radius: 0 0 4px 4px; }
+    .ecran .pied-ecran { position: absolute; }
+    .faisceau { position: absolute; z-index: 2; left: 6%; top: 11%; width: 60%; aspect-ratio: 16 / 10; pointer-events: none; mix-blend-mode: screen; }
+    .faisceau::before { content: ""; position: absolute; left: 30%; top: 100%; width: 40%; height: 85%;
+      background: linear-gradient(to top, rgba(255,240,220,.22), rgba(255,240,220,.03));
+      clip-path: polygon(45% 100%, 55% 100%, 100% 0, 0 0); transform-origin: 50% 0; transform: scaleX(2.4) translateY(-1px); filter: blur(2px);
+      animation: scintille 3.2s steps(30) infinite; }
+    @keyframes scintille { 0%, 100% { opacity: .85; } 50% { opacity: 1; } 52% { opacity: .75; } 54% { opacity: .95; } }
+    .projecteur { position: absolute; z-index: 3; left: calc(6% + 30% - 50px); bottom: 7%; width: 100px; height: 42px; background: #2e2320; border-radius: 8px 8px 4px 4px; box-shadow: 0 12px 20px rgba(0,0,0,.6); }
+    .projecteur::before { content: ""; position: absolute; left: 50%; top: -8px; width: 30px; height: 30px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, #fff7e8 0 25%, #c9b8a4 26% 45%, #4a3a34 46%); }
+    .projecteur::after { content: ""; position: absolute; left: 10%; right: 10%; top: 100%; height: 44px; background: linear-gradient(90deg, #3a2a20 0 8px, transparent 8px calc(100% - 8px), #3a2a20 0); }
+
+    .diapo { position: absolute; inset: 0; display: grid; padding: 6% 7%; opacity: 0; transform: translateX(4%); transition: opacity .45s, transform .55s cubic-bezier(.2,.8,.2,1); }
+    .diapo.active { opacity: 1; transform: none; }
+    .diapo.sortie { opacity: 0; transform: translateX(-4%); }
+    .diapo h3 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.3rem, 3vw, 2.6rem); line-height: 1.08; margin: 0 0 .6em; letter-spacing: -.01em; }
+    .diapo h3 em { color: var(--rouille); font-weight: 500; }
+    .diapo p { margin: 0; font-size: clamp(.85rem, 1.35vw, 1.15rem); line-height: 1.5; color: #3b2f2a; max-width: 38ch; }
+    .d1 { grid-template-columns: 1fr 1.1fr; gap: 6%; align-items: center; }
+    .d1 img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 5px solid #fff; box-shadow: 4px 6px 0 rgba(0,0,0,.15); transform: rotate(-2deg); }
+    .passions { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7em 1.2em; font-size: clamp(.8rem, 1.25vw, 1.05rem); }
+    .passions li { display: grid; grid-template-columns: 2.1em 1fr; gap: .6em; align-items: center; line-height: 1.3; }
+    .passions b { display: block; font-family: var(--serif); font-size: 1.1em; }
+    .passions span { color: #5a4a42; }
+    .passions i { width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--rouille); display: grid; place-items: center; font-style: normal; color: #fff; font-size: .95em; }
+    .d4 { align-content: center; text-align: center; justify-items: center; }
+    .d4 blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 3.2vw, 2.7rem); line-height: 1.15; color: var(--rouille); }
+    .d4 .suite { margin-top: 1.4em; display: inline-block; background: #1c1513; color: var(--creme); border: 0; border-radius: 999px; padding: .6em 1.2em; cursor: pointer; font-size: clamp(.8rem, 1.2vw, 1rem); }
+    .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 3; }
+    .flash.go { animation: flash .35s ease-out; }
+    @keyframes flash { 0% { opacity: .55; } 100% { opacity: 0; } }
+
+    .commandes { position: absolute; left: 6%; width: 60%; top: calc(11% + 60vw * 10 / 16 + 18px); display: flex; align-items: center; justify-content: center; gap: 1rem; z-index: 4; }
+    .commandes button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(242,232,222,.3); background: rgba(17,11,9,.6); cursor: pointer; font-size: 1.1rem; }
+    .commandes button:hover { border-color: var(--abricot); }
+    .points { display: flex; gap: .5rem; }
+    .points i { width: 9px; height: 9px; border-radius: 50%; background: rgba(242,232,222,.28); transition: background .3s, transform .3s; }
+    .points i.on { background: var(--abricot); transform: scale(1.3); }
+    .presentateur { right: 9%; bottom: 7%; top: auto; left: auto; width: clamp(150px, 17vw, 250px); }
+
+    @media (max-width: 760px) {
+      .chevalets { left: 4%; right: 4%; top: 18%; bottom: auto; height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.4rem 4%; }
+      .chevalet { position: relative; width: auto; height: auto; aspect-ratio: 3 / 5.4; left: auto !important; }
+      .plaque { font-size: .78rem; bottom: -1.7rem; }
+      .studio { background: radial-gradient(ellipse 80% 40% at 50% 25%, rgba(240,163,94,.12), transparent 70%), var(--mur); }
+      .studio::after { display: none; }
+      .ecran { left: 4%; width: 92%; top: 12%; }
+      .faisceau { left: 4%; width: 92%; top: 12%; }
+      .commandes { left: 4%; width: 92%; top: calc(12% + 92vw * 10 / 16 + 14px); }
+      .projecteur, .faisceau::before { display: none; }
+      .presentateur { right: 8%; bottom: 4%; width: 36vw; }
+      .diapo { padding: 5% 6%; }
+      .d1 { grid-template-columns: .8fr 1.2fr; }
+      .passions { grid-template-columns: 1fr; gap: .35em; font-size: .72rem; }
+      .passions span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="studio" id="studio">
+    <header class="entete">
+      <div class="logo">Nasr-<em>Designer</em></div>
+      <p>Clique sur une toile pour entrer dedans.</p>
+    </header>
+    <a class="vers-site" href="/">Version classique du site</a>
+
+    <div class="chevalets" id="chevalets">
+      <button class="chevalet" data-scene="qui" style="left:1%" aria-label="Qui suis-je">
+        <span class="toile"><span class="art"><img src="images/moi-portrait.jpg" alt=""></span></span><span class="plaque">Qui suis-je ?</span>
+      </button>
+      <button class="chevalet" data-scene="travail" style="left:17.5%" aria-label="Comment je travaille">
+        <span class="toile"><span class="art"><svg viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" fill="#f2e8de"/><g font-family="Georgia,serif" font-weight="700" font-size="22" text-anchor="middle"><circle cx="34" cy="38" r="18" fill="#b8432f"/><text x="34" y="46" fill="#f2e8de">1</text><circle cx="86" cy="62" r="18" fill="#f0a35e"/><text x="86" y="70" fill="#1c1513">2</text><circle cx="34" cy="98" r="18" fill="#1c1513"/><text x="34" y="106" fill="#f2e8de">3</text><circle cx="86" cy="122" r="18" fill="#b8432f"/><text x="86" y="130" fill="#f2e8de">4</text></g><path d="M48 46 72 56M72 70 48 90M48 106 72 116" stroke="#9a5b34" stroke-width="3" stroke-dasharray="4 4" fill="none"/></svg></span></span><span class="plaque">Comment je travaille</span>
+      </button>
+      <button class="chevalet" data-scene="sites" style="left:34%" aria-label="Les sites que j'ai créés">
+        <span class="toile"><span class="art"><svg viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" fill="#2a1a14"/><rect x="14" y="40" width="92" height="62" rx="4" fill="#f2e8de"/><rect x="14" y="40" width="92" height="10" rx="4" fill="#b8432f"/><circle cx="21" cy="45" r="2" fill="#f2e8de"/><circle cx="28" cy="45" r="2" fill="#f2e8de"/><rect x="22" y="58" width="40" height="34" fill="#f0a35e"/><rect x="68" y="58" width="30" height="5" fill="#9a5b34"/><rect x="68" y="68" width="24" height="5" fill="#9a5b34"/><rect x="68" y="80" width="18" height="9" rx="4" fill="#b8432f"/><path d="M52 102h16l5 14H47z" fill="#6b5a48"/><rect x="38" y="116" width="44" height="5" rx="2" fill="#6b5a48"/></svg></span></span><span class="plaque">Mes sites</span>
+      </button>
+      <button class="chevalet" data-scene="animations" style="left:50.5%" aria-label="Les animations que j'ai réalisées">
+        <span class="toile"><span class="art"><svg viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" fill="#f0a35e"/><g transform="translate(18 52)"><rect y="22" width="84" height="56" rx="3" fill="#1c1513"/><g transform="rotate(-14)"><rect width="84" height="18" fill="#1c1513"/><path d="M8 0h12l-8 18H0zM32 0h12l-8 18H24zM56 0h12l-8 18H48zM80 0h4v18h-12z" fill="#f2e8de"/></g><path d="M8 28h68M8 44h40" stroke="#f2e8de" stroke-width="4"/><circle cx="64" cy="56" r="10" fill="#b8432f"/></g></svg></span></span><span class="plaque">Mes animations</span>
+      </button>
+      <button class="chevalet" data-scene="offres" style="left:67%" aria-label="Mes offres">
+        <span class="toile"><span class="art"><svg viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" fill="#b8432f"/><g transform="rotate(-8 60 80)"><rect x="22" y="34" width="56" height="74" fill="#f2e8de"/><rect x="30" y="44" width="34" height="5" fill="#b8432f"/><rect x="30" y="56" width="40" height="3" fill="#9a5b34"/><rect x="30" y="63" width="36" height="3" fill="#9a5b34"/></g><g transform="rotate(7 60 80)"><rect x="44" y="52" width="56" height="74" fill="#fff8ef"/><rect x="52" y="62" width="30" height="5" fill="#1c1513"/><rect x="52" y="74" width="40" height="3" fill="#9a5b34"/><rect x="52" y="81" width="34" height="3" fill="#9a5b34"/><rect x="52" y="110" width="26" height="8" rx="4" fill="#f0a35e"/></g></svg></span></span><span class="plaque">Mes offres</span>
+      </button>
+      <button class="chevalet" data-scene="contact" style="left:83.5%" aria-label="Contact">
+        <span class="toile"><span class="art"><svg viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" fill="#1c1513"/><rect x="36" y="26" width="48" height="96" rx="9" fill="#f2e8de"/><rect x="41" y="36" width="38" height="74" rx="3" fill="#b8432f"/><rect x="47" y="46" width="26" height="12" rx="6" fill="#f2e8de"/><rect x="47" y="64" width="20" height="12" rx="6" fill="#f0a35e"/><rect x="53" y="82" width="20" height="12" rx="6" fill="#f2e8de"/><circle cx="60" cy="116" r="3" fill="#6b5a48"/></svg></span></span><span class="plaque">Contact</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Scène : Qui suis-je -->
+  <section class="scene" id="scene-qui" role="dialog" aria-modal="true" aria-labelledby="titre-qui">
+    <h2 class="cache" id="titre-qui">Qui suis-je ?</h2>
+    <button class="retour" type="button" data-retour>← L'atelier</button>
+    <div class="ecran" aria-live="polite">
+      <div class="diapo d1">
+        <img src="images/moi-paris-v2.jpg" alt="Nasr-Designer à Paris">
+        <div><h3>Moi, c'est <em>Nasr-Designer.</em></h3><p>J'ai 23 ans et je viens de Seine-Saint-Denis.</p></div>
+      </div>
+      <div class="diapo d2">
+        <div><h3>Ce qui me <em>passionne</em></h3>
+          <ul class="passions">
+            <li><i>🥊</i><div><b>Sports de combat</b><span>surtout le MMA</span></div></li>
+            <li><i>✦</i><div><b>Animation japonaise</b><span>One Piece, DBZ</span></div></li>
+            <li><i>🎮</i><div><b>Gaming</b><span>Smash Bros, Pokémon, Zelda</span></div></li>
+            <li><i>📷</i><div><b>Paris</b><span>son histoire, son architecture, les photos</span></div></li>
+          </ul></div>
+      </div>
+      <div class="diapo d3">
+        <div><h3>Aujourd'hui, je crée <em>des sites web.</em></h3>
+          <p>J'aime partir d'une idée et la creuser à fond, jusqu'à ce que le site te ressemble. J'y glisse aussi un peu de ma patte.</p></div>
+      </div>
+      <div class="diapo d4">
+        <div><h3>Ma devise</h3><blockquote>« C'est en forgeant qu'on devient forgeron ! »</blockquote>
+          <button class="suite" type="button" data-retour>Retour à l'atelier</button></div>
+      </div>
+      <div class="flash"></div>
+    </div>
+    <div class="faisceau" aria-hidden="true"></div>
+    <div class="projecteur" aria-hidden="true"></div>
+    <div class="commandes">
+      <button type="button" id="prec" aria-label="Diapo précédente">‹</button>
+      <div class="points" aria-hidden="true"></div>
+      <button type="button" id="suiv" aria-label="Diapo suivante">›</button>
+    </div>
+    <div class="didou-anim presentateur" id="didou-qui" data-action="pointe" data-rot="-0.55" data-palette="non" aria-hidden="true"><div class="sens"><img src="images/logo/le-didou-peintre.png" alt="" width="360" height="531"></div></div>
+  </section>
+
+  <script type="module">
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const attendre = ms => new Promise(r => setTimeout(r, ms));
+    const studio = document.getElementById("studio"), zone = document.getElementById("chevalets");
+    const chevalets = [...zone.querySelectorAll(".chevalet")];
+    const mobile = () => innerWidth <= 760;
+    const couleurs = ["#b8432f", "#e0806a", "#f2e8de", "#e0b13a", "#f0a35e", "#9a5b34"];
+
+    // ---------- le Didou de l'atelier ----------
+    const didou = document.createElement("div");
+    didou.className = "didou-anim";
+    didou.innerHTML = '<div class="sens"><img src="images/logo/le-didou-peintre.png" alt="" width="360" height="531"></div>';
+    zone.appendChild(didou);
+    let d3 = null;
+    const m3 = calme ? Promise.resolve(null) : import("/js/didou3d.js").catch(() => null);
+    m3.then(m => { if (m) { d3 = m.monter(didou); m.monter(document.getElementById("didou-qui")); } });
+
+    const boite = el => { const a = el.getBoundingClientRect(), b = zone.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+    const devant = i => {
+      const t = boite(chevalets[i]), W = mobile() ? t.w * .55 : t.w * .62, H = W * 531 / 360;
+      didou.style.width = W + "px";
+      return mobile() ? { x: t.x + t.w * .55, y: t.y + t.h - H * .9 } : { x: t.x - W * .55, y: t.y + t.h - H };
+    };
+    let pos = devant(0), ici = 0, occupe = false, stop = false;
+    const poser = p => { pos = p; didou.style.transform = `translate(${p.x}px, ${p.y}px)`; };
+    poser(pos);
+
+    const marcher = async (i, vite = 1) => {
+      const c = devant(i), d = Math.hypot(c.x - pos.x, c.y - pos.y);
+      if (d < 3) return;
+      didou.classList.toggle("gauche", c.x < pos.x - 4); didou.classList.add("marche");
+      await didou.animate([{ transform: `translate(${pos.x}px, ${pos.y}px)` }, { transform: `translate(${c.x}px, ${c.y}px)` }],
+        { duration: Math.max(300, d / (0.9 * vite)), easing: "ease-in-out", fill: "forwards" }).finished;
+      poser(c); didou.getAnimations().forEach(a => a.cancel());
+      didou.classList.remove("marche", "gauche"); ici = i;
+    };
+    // la toile se peint depuis le centre, en tache qui s'étale, avec des gouttes autour
+    const peindre = (i, duree = 1100) => new Promise(fin => {
+      const ch = chevalets[i], art = ch.querySelector(".art"), t0 = performance.now(), g = Math.random() * 6;
+      didou.classList.add("peint");
+      const pas = now => {
+        const p = Math.min(1, (now - t0) / duree), e = 1 - Math.pow(1 - p, 2.2), pts = [];
+        for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2, b = 1 + .2 * Math.sin(3 * a + g + p * 4) + .1 * Math.sin(7 * a - g + p * 6); pts.push(`${(50 + Math.cos(a) * e * 95 * b).toFixed(1)}% ${(50 + Math.sin(a) * e * 80 * b).toFixed(1)}%`); }
+        art.style.clipPath = p >= 1 ? "none" : `polygon(${pts.join(",")})`;
+        if (p < 1) requestAnimationFrame(pas); else { ch.classList.add("peinte"); didou.classList.remove("peint"); gicler(i); fin(); }
+      };
+      requestAnimationFrame(pas);
+    });
+    const gicler = i => {
+      const t = boite(chevalets[i].querySelector(".toile"));
+      for (let k = 0; k < 6; k++) {
+        const s = 5 + Math.random() * 9, g = document.createElement("i");
+        g.className = "goutte"; g.style.cssText = `width:${s}px;height:${s}px;background:${couleurs[k % 6]};left:${t.x + t.w / 2}px;top:${t.y + t.h / 2}px`;
+        zone.appendChild(g);
+        const a = Math.random() * 6.28, r = t.w * (.55 + Math.random() * .3);
+        g.animate([{ transform: "translate(0,0)", opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r * .8 + 40}px)`, opacity: 0 }], { duration: 700, easing: "cubic-bezier(.2,.7,.4,1)" }).finished.then(() => g.remove());
+      }
+    };
+
+    // première visite : il peint toutes les toiles, puis il retouche de temps en temps
+    const ronde = async () => {
+      if (calme) { chevalets.forEach(c => c.classList.add("peinte")); return; }
+      for (let i = 0; i < chevalets.length && !stop; i++) {
+        if (chevalets[i].classList.contains("peinte")) continue;
+        if (!mobile()) await marcher(i);
+        if (stop) return;
+        await peindre(i, mobile() ? 600 : 1100); await attendre(120);
+      }
+      if (!mobile() && !stop) await marcher(0);
+      didou.dataset.action = "salue"; await attendre(1600); delete didou.dataset.action;
+    };
+    const placeMobile = () => { const t = boite(chevalets[chevalets.length - 1]), W = t.w * .8, H = W * 531 / 360; didou.style.width = W + "px"; poser({ x: zone.clientWidth / 2 - W / 2, y: t.y + t.h + 48 }); };
+    if (mobile()) placeMobile();
+    ronde();
+    addEventListener("resize", () => { if (!didou.getAnimations().length && !mobile()) poser(devant(ici)); });
+
+    // ---------- entrer dans une toile ----------
+    const scenes = { qui: document.getElementById("scene-qui") };
+    let dernier = null;
+    const entrer = async ch => {
+      if (occupe) return; occupe = true; stop = true;
+      const nom = ch.dataset.scene, scene = scenes[nom];
+      if (!ch.classList.contains("peinte")) { ch.classList.add("peinte"); ch.querySelector(".art").style.clipPath = "none"; }
+      const i = chevalets.indexOf(ch);
+      if (!calme) {
+        if (!mobile()) { didou.getAnimations().forEach(a => a.cancel()); didou.classList.remove("peint"); await marcher(i, 2.2); }
+        // il lève les bras et saute dans la toile
+        didou.dataset.action = "bras"; await attendre(260);
+        const t = boite(ch.querySelector(".toile")), w = parseFloat(didou.style.width), h = w * 531 / 360;
+        const vx = t.x + t.w / 2 - (pos.x + w / 2), vy = t.y + t.h / 2 - (pos.y + h / 2);
+        await didou.animate([
+          { transform: `translate(${pos.x}px, ${pos.y}px) scale(1)`, opacity: 1 },
+          { transform: `translate(${pos.x + vx * .4}px, ${pos.y + vy * .4 - h * .45}px) scale(.8)`, opacity: 1, offset: .45 },
+          { transform: `translate(${pos.x + vx}px, ${pos.y + vy}px) scale(.12) rotate(200deg)`, opacity: 0 }
+        ], { duration: 650, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).finished;
+        // la toile grandit jusqu'à remplir l'écran
+        const r = ch.querySelector(".toile").getBoundingClientRect();
+        const portail = document.createElement("div"); portail.className = "portail";
+        portail.innerHTML = ch.querySelector(".art").innerHTML;
+        portail.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+        document.body.appendChild(portail);
+        const sx = innerWidth / r.width, sy = innerHeight / r.height, s = Math.max(sx, sy) * 1.15;
+        const tx = innerWidth / 2 - (r.left + r.width / 2) * 1, ty = innerHeight / 2 - (r.top + r.height / 2);
+        await portail.animate([
+          { transform: "translate(0,0) scale(1)", filter: "blur(0)" },
+          { transform: `translate(${tx - (s - 1) * r.width / 2}px, ${ty - (s - 1) * r.height / 2}px) scale(${s})`, filter: "blur(6px)" }
+        ], { duration: 750, easing: "cubic-bezier(.7,0,.3,1)", fill: "forwards" }).finished;
+        if (scene) { scene.classList.add("ouverte"); scene.animate([{ opacity: 0, transform: "scale(1.08)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "ease-out" }); }
+        await portail.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420 }).finished; portail.remove();
+      } else if (scene) scene.classList.add("ouverte");
+      if (!scene) { // scènes pas encore construites
+        alert("Cette scène arrive bientôt !"); sortir(); return;
+      }
+      dernier = ch; occupe = false;
+      scene.querySelector(".retour").focus();
+      if (nom === "qui") lancerExpose();
+    };
+    const sortir = () => {
+      Object.values(scenes).forEach(s => s.classList.remove("ouverte"));
+      arreterExpose();
+      didou.getAnimations().forEach(a => a.cancel()); delete didou.dataset.action; didou.style.opacity = "";
+      if (!mobile()) poser(devant(ici)); else placeMobile();
+      didou.animate([{ opacity: 0, transform: didou.style.transform + " scale(.6)" }, { opacity: 1, transform: didou.style.transform }], { duration: 450, easing: "cubic-bezier(.3,1.5,.5,1)" });
+      occupe = false; if (dernier) dernier.focus();
+    };
+    chevalets.forEach(ch => ch.addEventListener("click", () => entrer(ch)));
+    document.querySelectorAll("[data-retour]").forEach(b => b.addEventListener("click", sortir));
+    addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".scene.ouverte")) sortir(); });
+
+    // ---------- l'exposé ----------
+    const qui = scenes.qui, diapos = [...qui.querySelectorAll(".diapo")], points = qui.querySelector(".points"), dq = document.getElementById("didou-qui");
+    points.innerHTML = diapos.map(() => "<i></i>").join("");
+    let n = 0, minuteur = null;
+    const montrer = k => {
+      const avant = diapos[n]; n = (k + diapos.length) % diapos.length;
+      diapos.forEach(d => d.classList.remove("active", "sortie"));
+      if (avant !== diapos[n]) avant.classList.add("sortie");
+      diapos[n].classList.add("active");
+      [...points.children].forEach((p, j) => p.classList.toggle("on", j === n));
+      const f = qui.querySelector(".flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+      // il explique avec les mains, puis il montre l'écran
+      dq.dataset.action = "explique"; dq.dataset.regard = "0.5";
+      clearTimeout(dq._t); dq._t = setTimeout(() => { dq.dataset.action = "pointe"; dq.dataset.regard = "-0.4"; }, 1500);
+    };
+    const auto = () => { clearInterval(minuteur); minuteur = setInterval(() => montrer(n + 1), 6500); };
+    function lancerExpose() { n = 0; montrer(0); if (!calme) auto(); }
+    function arreterExpose() { clearInterval(minuteur); }
+    document.getElementById("suiv").onclick = () => { montrer(n + 1); auto(); };
+    document.getElementById("prec").onclick = () => { montrer(n - 1); auto(); };
+    addEventListener("keydown", e => { if (!qui.classList.contains("ouverte")) return; if (e.key === "ArrowRight") { montrer(n + 1); auto(); } if (e.key === "ArrowLeft") { montrer(n - 1); auto(); } });
+  </script>
+</body>
+</html>
