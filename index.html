@@ -284,13 +284,12 @@
     .feuille .agrandir { position: absolute; left: 9%; right: 9%; bottom: 6%; display: flex; align-items: center; gap: .4em; padding: .35em .5em; border-radius: .5em; background: #1c1513; color: #fbf6ee; font-size: .62em; font-weight: 600; line-height: 1.2; opacity: 0; transition: opacity .3s .15s; }
     .feuille .agrandir svg { flex: 0 0 auto; width: 1.7em; height: 1.7em; }
     .feuille:hover .agrandir, .feuille.on .agrandir, .feuille:focus-visible .agrandir { opacity: 1; }
-    .indice { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; display: flex; align-items: center; gap: .5em; font-size: max(14px, calc(var(--u) * 1.9)); white-space: nowrap; opacity: 0; transition: opacity .4s; }
+    /* une main qui passe d'une feuille à l'autre pour montrer qu'on peut les survoler */
+    .indice { position: absolute; inset: 0; z-index: 6; pointer-events: none; font-size: max(15px, calc(var(--u) * 2.1)); opacity: 0; transition: opacity .4s; }
     .indice.on { opacity: 1; }
-    .indice .main { width: 2.6em; height: 2.6em; filter: drop-shadow(0 .2em .3em rgba(0,0,0,.5)); }
+    .indice .main { position: absolute; left: 0; top: 0; width: 3.4em; height: 3.4em; margin: -.3em 0 0 -1.1em; filter: drop-shadow(0 .25em .35em rgba(0,0,0,.55)); }
     .indice .main svg { width: 100%; height: 100%; }
-    .indice span { padding: .45em .8em; border-radius: 99px; background: rgba(17,11,9,.82); color: #fbf6ee; font-weight: 600; box-shadow: 0 .3em 1em rgba(0,0,0,.35); }
-    .indice.on .main { animation: tape 1.3s var(--ease) infinite; }
-    @keyframes tape { 0%, 100% { transform: translate(0, 0) scale(1); } 40% { transform: translate(-.2em, -.5em) scale(1.06); } 55% { transform: translate(0, .1em) scale(.92); } }
+    .indice .bulle { position: absolute; left: 0; top: 0; translate: -50% 0; padding: .5em 1em; border-radius: 99px; background: rgba(17,11,9,.86); color: #fbf6ee; font-weight: 600; white-space: nowrap; box-shadow: 0 .3em 1em rgba(0,0,0,.35); border: 1px solid rgba(240,163,94,.5); }
 
     .fiche { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(8,5,4,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
     .fiche.on { visibility: visible; opacity: 1; transition: opacity .3s; }
@@ -307,16 +306,16 @@
     .fiche .btn.plein { color: #fff; }
 
     /* ---------- scène 6 : le téléphone ---------- */
-    .tel { background: #fff; color: var(--encre); pointer-events: auto; font-size: calc(var(--u) * 6.4); }
-    .tel .app { position: absolute; inset: 0; display: grid; align-content: start; gap: .7em; padding: 1.4em 1em; text-align: center; background: linear-gradient(#fbf6ee, #f1e6d6); }
+    .tel { background: #fff; color: var(--encre); pointer-events: auto; font-size: calc(var(--u) * 8); border-radius: 9% / 5%; }
+    .tel .app { position: absolute; inset: 0; display: grid; align-content: start; gap: .8em; padding: 1.6em .9em; text-align: center; background: linear-gradient(#fbf6ee, #f1e6d6); }
     .tel .avatar { width: 3.2em; height: 3.2em; margin: .6em auto 0; border-radius: 50%; background: var(--rouille) url("images/logo/le-didou-logo.png") center 30% / 60% no-repeat; }
     .tel .nom { font-family: var(--serif); font-weight: 600; font-size: 1.3em; margin: 0; }
-    .tel .statut { margin: -.4em 0 .4em; font-size: .78em; color: #6a5a50; }
+    .tel .statut { margin: -.4em 0 .5em; font-size: .85em; color: #6a5a50; }
     .tel .statut::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #4caf50; margin-right: .35em; vertical-align: .05em; }
     .tel a { display: block; padding: .8em .6em; border-radius: .8em; text-decoration: none; font-weight: 600; font-size: .95em; background: #fff; box-shadow: 0 .15em .5em rgba(0,0,0,.08); }
     .tel a.mail { background: var(--rouille); color: #fff; }
     .tel a:hover { filter: brightness(1.05); }
-    .tel small { display: block; font-weight: 400; font-size: .72em; opacity: .75; margin-top: .15em; }
+    .tel small { display: block; font-weight: 500; font-size: .8em; opacity: .75; margin-top: .15em; }
 
 
     /* ---------- en-tête du site (repris de la version classique) ---------- */
@@ -327,6 +326,8 @@
     .entete .logo img { height: 40px; width: auto; }
     .entete .logo em { color: var(--corail); font-weight: 500; }
     .entete .retour { position: static; }
+    .vers-accueil { justify-self: center; background: none; border: 0; padding: .2rem .4rem; font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .vers-accueil:hover { color: var(--creme); }
     .entete nav { margin-left: auto; }
     .entete ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(12px, 1.8vw, 26px); }
     .entete nav button, .entete nav a { background: none; border: 0; padding: 6px 0; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--creme); text-decoration: none; text-shadow: 0 1px 8px rgba(0,0,0,.8); opacity: .82; }
@@ -512,6 +513,7 @@
           <button class="btn plein" id="entrer" type="button">Entrer dans la toile</button>
           <button class="btn pousse" id="toile-suiv" type="button">Toile suivante <span class="fl">→</span></button>
         </div>
+        <button class="vers-accueil" type="button" id="vers-accueil">← Revenir à l'accueil</button>
       </div>
       <nav class="legal" aria-label="Informations légales"><span>© <span class="annee"></span> Nasr-Designer · Tous droits réservés</span><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a></nav>
     </div>
@@ -638,7 +640,7 @@
       <button class="feuille" type="button" data-offre="0" style="left:15%;bottom:12%;--rz:-7deg"><span class="papier"><span class="badge vide">·</span><h3>Landing page</h3><p>Un site sur une seule page pour présenter un artiste, un projet ou une sortie.</p><span class="prix">Prix sur devis</span><span class="agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><em class="agr-txt">Clique pour l'ouvrir en grand</em></span></span></button>
       <button class="feuille" type="button" data-offre="1" style="left:31%;bottom:8%;--rz:4deg"><span class="papier"><span class="badge">Le plus demandé</span><h3>Site vitrine multipage</h3><p>Un site complet pour un club, un coach, une marque, un commerce ou un collectif.</p><span class="prix">Prix sur devis</span><span class="agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><em class="agr-txt">Clique pour l'ouvrir en grand</em></span></span></button>
       <button class="feuille" type="button" data-offre="2" style="left:63%;bottom:10%;--rz:-3deg"><span class="papier"><span class="badge">Abonnement mensuel</span><h3>Maintenance &amp; évolutions</h3><p>Tu m'envoies ce que tu veux changer, je m'en occupe.</p><span class="prix">Prix sur devis</span><span class="agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><em class="agr-txt">Clique pour l'ouvrir en grand</em></span></span></button>
-      <div class="indice" id="indice-feuilles" aria-hidden="true"><span class="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span id="indice-txt">Clique sur une feuille</span></div>
+      <div class="indice" id="indice-feuilles" aria-hidden="true"><span class="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0v6m0-4a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 8-7 8-2.6 0-4.2-1.3-5.6-3.3L3.2 14.2a1.6 1.6 0 0 1 2.5-2L9 15V11" fill="#fff" stroke="#1c1513" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="bulle" id="indice-txt">Passe ta souris sur une feuille</span></div>
     </div>
   </section>
 
@@ -649,7 +651,7 @@
       <img class="decor" src="images/atelier/loft.webp" alt="" width="2400" height="1350" loading="lazy" style="filter:blur(6px) brightness(.55)">
       <div class="perso parle" id="lapin-tel" style="left:50%;translate:-50% 0;bottom:0;height:96%">
         <img src="images/atelier/lapin-telephone.webp" alt="" width="750" height="1000" loading="lazy">
-        <div class="quad tel" data-quad="12.99,40.66 34.38,38.53 41.5,72.16 20.21,74.58" data-rel>
+        <div class="quad tel" data-quad="12.99,40.66 34.38,38.53 41.5,72.16 20.21,74.58" data-rel data-affine>
           <div class="app">
             <span class="avatar" aria-hidden="true"></span>
             <p class="nom">Nasr-Designer</p>
@@ -768,7 +770,11 @@
       const h = Math.hypot(pts[3][0] - pts[0][0], pts[3][1] - pts[0][1]);
       q.style.width = w + "px"; q.style.height = h + "px";
       q.style.setProperty("--u", w / 100 + "px");
-      q.style.transform = homographie(pts, w, h);
+      // data-affine : quad presque parallélogramme, on reste en 2D pour que le texte soit net
+      if (q.hasAttribute("data-affine")) {
+        const [p0, p1, , p3] = pts, r = v => Math.round(v * 2) / 2;
+        q.style.transform = `matrix(${(p1[0] - p0[0]) / w}, ${(p1[1] - p0[1]) / w}, ${(p3[0] - p0[0]) / h}, ${(p3[1] - p0[1]) / h}, ${r(p0[0])}, ${r(p0[1])})`;
+      } else q.style.transform = homographie(pts, w, h);
       q._pts = pts; q._w = w; q._h = h;
     }
     function cadrer(vue) {
@@ -1055,8 +1061,18 @@
       occupe(false); $("#sous-suiv").focus({ preventScroll: true });
     }
 
-    async function revenirAtelier() {
+    // dans une toile, le bouton retour du navigateur ramène à l'atelier
+    let pileToile = false;
+    function marquerToile() { if (!pileToile) { history.pushState({ toile: 1 }, ""); pileToile = true; } }
+    addEventListener("popstate", async () => {
+      if (!pileToile) return;
+      pileToile = false;
+      while (etat.occupe) await attendre(100);
+      revenirAtelier(true);
+    });
+    async function revenirAtelier(depuisHistorique) {
       if (etat.occupe || etat.ou !== "scene") return;
+      if (pileToile && depuisHistorique !== true) { history.back(); return; }
       occupe(true); quitterScene(etat.i);
       const sc = scene(etat.i), plan = atelier.querySelector(".plan");
       uiScene.hidden = true;
@@ -1291,7 +1307,7 @@
     $("#fiche-devis").onclick = () => { fermerFiche(fiche); nager(5); };
     /* la feuille soulevée ne doit jamais passer sous la barre de texte */
     const tactile = matchMedia("(hover: none)").matches;
-    if (tactile) { $("#indice-txt").textContent = "Touche une feuille"; $$(".agr-txt").forEach(e => e.textContent = "Touche pour l'ouvrir en grand"); }
+    if (tactile) { $("#indice-txt").textContent = "Touche une feuille pour la lire"; $$(".agr-txt").forEach(e => e.textContent = "Touche pour l'ouvrir en grand"); }
     const indice = $("#indice-feuilles");
     let feuilleVue = false;
     function placerFeuilles() {
@@ -1307,14 +1323,31 @@
         if (L < 0) { z = Math.max(1.1, Math.min(1.4, libre)); L = Math.min(0, libre - z); }
         f.style.setProperty("--lift", (L * 100).toFixed(1)); f.style.setProperty("--zoom", z.toFixed(2));
       });
-      // la petite main pointe la feuille du milieu tant que rien n'est ouvert
+      // la main passe sur les trois feuilles tant que le visiteur n'en a survolé aucune
       const on = fs.some(f => f.classList.contains("on"));
-      const cible = fs[1].getBoundingClientRect(), plan = sc.querySelector(".plan").getBoundingClientRect();
-      indice.style.left = (cible.left - plan.left + cible.width * .55) + "px";
-      indice.style.top = (cible.top - plan.top + cible.height * .35) + "px";
-      indice.classList.toggle("on", !on && !feuilleVue);
+      const visible = !on && !feuilleVue;
+      indice.classList.toggle("on", visible);
+      if (visible) bougerMain(fs, sc.querySelector(".plan").getBoundingClientRect());
+      else mainAnim?.cancel();
     }
-    $$(".feuille").forEach(f => f.addEventListener("pointerenter", () => { feuilleVue = true; indice.classList.remove("on"); }));
+    let mainAnim = null;
+    function bougerMain(fs, plan) {
+      const pts = fs.map(f => { const r = f.getBoundingClientRect(); return [r.left - plan.left + r.width * .5, r.top - plan.top + r.height * .45]; });
+      const main = $(".main", indice), bulle = $(".bulle", indice);
+      bulle.style.left = pts[1][0] + "px"; bulle.style.top = Math.max(0, Math.min(...pts.map(q => q[1])) - 70) + "px";
+      const k = [];
+      pts.forEach(([x, y], n) => {
+        const o = n / pts.length;
+        k.push({ offset: o, transform: `translate(${x}px, ${y + 40}px) scale(1)`, easing: "cubic-bezier(.3,.7,.3,1)" });
+        k.push({ offset: o + .18, transform: `translate(${x}px, ${y}px) scale(1)` });
+        k.push({ offset: o + .24, transform: `translate(${x}px, ${y}px) scale(.88)` });
+        k.push({ offset: o + .3, transform: `translate(${x}px, ${y}px) scale(1)` });
+      });
+      k.push({ offset: 1, transform: `translate(${pts[0][0]}px, ${pts[0][1] + 40}px) scale(1)` });
+      mainAnim?.cancel();
+      mainAnim = main.animate(k, { duration: calme ? 1 : 4200, iterations: Infinity });
+    }
+    $$(".feuille").forEach(f => f.addEventListener("pointerenter", () => { feuilleVue = true; indice.classList.remove("on"); mainAnim?.cancel(); }));
     addEventListener("resize", placerFeuilles);
 
     /* ---------- les plateaux de tournage ---------- */
@@ -1393,6 +1426,7 @@
     $$("[data-aller]").forEach(b => b.onclick = () => allerA(+b.dataset.aller));
     const majEntete = () => {
       $("#vers-atelier").hidden = uiScene.hidden;
+      if (!uiScene.hidden) marquerToile();
       $$(".entete .etape").forEach(b => b.setAttribute("aria-current", String(etat.ou === "scene" && +b.dataset.aller === etat.i)));
     };
     new MutationObserver(majEntete).observe(uiScene, { attributes: true, attributeFilter: ["hidden"] });
@@ -1413,6 +1447,14 @@
     // l'écran d'accueil reste affiché jusqu'au clic sur « Entrer dans l'atelier »
     await entree;
     $("#accueil").classList.add("parti"); document.body.classList.remove("sur-accueil");
+    // tout en bas de l'atelier : on peut repartir sur la page d'accueil, puis revenir
+    $("#vers-accueil").onclick = () => {
+      if (etat.occupe) return;
+      $("#entrer-atelier").firstChild.textContent = "Entrer dans l'atelier ";
+      $("#accueil").classList.remove("parti"); document.body.classList.add("sur-accueil");
+      $("#entrer-atelier").focus({ preventScroll: true });
+    };
+    $("#entrer-atelier").addEventListener("click", () => { $("#accueil").classList.add("parti"); document.body.classList.remove("sur-accueil"); $("#entrer").focus({ preventScroll: true }); });
     await attendre(500);
     peindreEtape(0);
     // précharge le reste en douceur
