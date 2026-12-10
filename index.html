@@ -247,6 +247,7 @@
     .platine .btn { min-height: 38px; padding: .45rem .9rem; font-size: .85rem; background: rgba(12,9,8,.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
     .platine .morceau { font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--creme); padding: .3em .7em; border-radius: 99px; background: rgba(12,9,8,.55); }
     .tele { --r: 1.7778; }
+    .son-danse { position: absolute; right: 10px; bottom: 10px; min-height: 36px; padding: .35rem .8rem; font-size: .8rem; background: rgba(12,9,8,.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
     .tele video { width: 100%; height: 100%; display: block; object-fit: cover; background: #000; }
     .lancer { position: absolute; inset: 0; border: 0; background: rgba(8,5,4,.35); display: grid; place-content: center; justify-items: center; gap: .6rem; color: #fff; font-size: 1.05rem; font-weight: 600; transition: background .3s; }
     .lancer span { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--rouille); font-size: 1.6rem; padding-left: 5px; box-shadow: 0 0 0 10px rgba(184,67,47,.25); transition: transform .3s var(--ease), box-shadow .3s; }
@@ -617,10 +618,9 @@
       </div>
       <div class="plateau p-danse" data-p="3">
         <p class="enseigne"><b>Plateau 4</b> Danse</p>
-        <div class="ecran piste">
-          <span class="boule"></span><span class="disco"></span>
-          <div class="danseur"><img data-src="images/atelier/lapin-breakdance.webp" alt="Le lapin qui fait du breakdance" width="800" height="800"></div>
-          <span class="sol"></span>
+        <div class="ecran tele danse">
+          <video id="video-danse" data-src="anim/lapin-breakdance.mp4" poster="anim/lapin-breakdance.jpg" muted loop playsinline preload="none" aria-label="Le lapin fait du breakdance sur un parquet"></video>
+          <button class="btn son-danse" type="button" id="son-danse" aria-pressed="false">Activer le son</button>
         </div>
       </div>
     </div>
@@ -1326,6 +1326,8 @@
     addEventListener("resize", () => { if (scAnim.classList.contains("active")) taillePlateaux(); });
     function clap(sc, txt) { const c = $("#clap", sc); c.textContent = txt; c.classList.remove("go"); void c.offsetWidth; c.classList.add("go"); }
     let plateauActuel = -1;
+    function majSonDanse() { const v = $("#video-danse"), b = $("#son-danse"); b.textContent = v.muted ? "Activer le son" : "Couper le son"; b.setAttribute("aria-pressed", String(!v.muted)); }
+    $("#son-danse").onclick = () => { const v = $("#video-danse"); v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); majSonDanse(); };
     function changerPlateau(sc, k, sansAnim) {
       taillePlateaux();
       const tous = $$(".plateau", sc), nouv = tous[k], anc = tous[plateauActuel];
@@ -1342,6 +1344,8 @@
       if (k === 0) $$(".p-sport video", sc).forEach(v => v.play().catch(() => {}));
       if (k === 1 && !sansAnim && son.paused && sc.classList.contains("active")) lireSon();
       if (k !== 2) { $("#video-intro").pause(); }
+      const danse = $("#video-danse");
+      if (k === 3) danse.play().catch(() => {}); else { danse.pause(); danse.muted = true; majSonDanse(); }
     }
     $("#changer-plateau").onclick = () => { if (!etat.occupe) montrerSous(3, (etat.sous + 1) % 4); };
 
