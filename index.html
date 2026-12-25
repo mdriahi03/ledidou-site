@@ -254,9 +254,16 @@
     .tele { --r: 1.7778; }
     .son-danse { position: absolute; right: 10px; bottom: 10px; min-height: 36px; padding: .35rem .8rem; font-size: .8rem; background: rgba(12,9,8,.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
     .tele video { width: 100%; height: 100%; display: block; object-fit: cover; background: #000; }
-    .lancer { position: absolute; inset: 0; border: 0; background: rgba(8,5,4,.35); display: grid; place-content: center; justify-items: center; gap: .6rem; color: #fff; font-size: 1.05rem; font-weight: 600; transition: background .3s; }
-    .lancer span { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--rouille); font-size: 1.6rem; padding-left: 5px; box-shadow: 0 0 0 10px rgba(184,67,47,.25); transition: transform .3s var(--ease), box-shadow .3s; }
-    .lancer:hover span { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(184,67,47,.2); }
+    .club img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .club::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,5,4,.88) 0, rgba(8,5,4,.35) 45%, transparent 70%); pointer-events: none; }
+    .club-txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; justify-items: center; gap: .55rem; padding: 0 14px 14px; text-align: center; }
+    .club-nom { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(1.1rem, 2.4vw, 1.7rem); color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+    .club-entrer { display: inline-flex; align-items: center; gap: .5rem; min-height: 46px; padding: 0 1.3rem; border-radius: 99px; background: var(--rouille); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 0 0 8px rgba(184,67,47,.25); transition: transform .3s var(--ease), box-shadow .3s; }
+    .club-entrer:hover { transform: scale(1.05); box-shadow: 0 0 0 13px rgba(184,67,47,.2); }
+    .club-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+    .club-liens a { min-height: 34px; display: inline-flex; align-items: center; padding: 0 .75rem; border-radius: 99px; background: rgba(12,9,8,.7); border: 1px solid rgba(253,246,227,.18); color: var(--creme); font-size: .8rem; font-weight: 600; text-decoration: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .club-liens a:hover { background: rgba(184,67,47,.85); }
+    @media (max-width: 700px) { .club-liens { display: none; } .club-nom { font-size: 1rem; } .club-entrer { min-height: 42px; font-size: .92rem; box-shadow: 0 0 0 5px rgba(184,67,47,.25); } .club-txt { gap: .4rem; padding-bottom: 10px; } }
     .piste { --r: 1.7778; background: radial-gradient(ellipse 70% 60% at 50% 20%, #2b1a3a, #0d0910 75%); }
     .disco { position: absolute; inset: -40%; background: conic-gradient(from 0deg, rgba(240,163,94,.16), transparent 8%, rgba(224,128,106,.16) 16%, transparent 24%, rgba(140,180,255,.14) 32%, transparent 40%, rgba(240,163,94,.16) 48%, transparent 56%, rgba(224,128,106,.16) 64%, transparent 72%, rgba(140,180,255,.14) 80%, transparent 88%); animation: tourne 9s linear infinite; mix-blend-mode: screen; }
     @keyframes tourne { to { rotate: 360deg; } }
@@ -580,7 +587,7 @@
       <img class="decor" src="images/atelier/salle-anim.webp" alt="" width="2400" height="1350" loading="lazy">
       <div class="quad ecran-deco" data-quad="20.2,9.9 32.1,11.6 31.2,23.9 19.6,22.1" data-p="1"><img data-src="anim/oddyel-repos.png" alt="" style="object-fit:contain;background:#151518"></div>
       <div class="quad ecran-deco" data-quad="68.6,11.4 79.4,8.6 80.5,22.1 69.6,23.6" data-p="0"><img data-src="anim/gearless-pattes-ours.jpg" alt=""></div>
-      <div class="quad ecran-deco" data-quad="4.6,62.3 14.0,60.5 16.3,87.6 7.1,91.6" data-p="2"><img data-src="anim/asp-intro-mobile.jpg" alt=""></div>
+      <div class="quad ecran-deco" data-quad="4.6,62.3 14.0,60.5 16.3,87.6 7.1,91.6" data-p="2"><img data-src="images/asp-entree-mobile.webp" alt=""></div>
       <div class="quad ecran-deco" data-quad="80.6,68.0 94.0,68.6 93.2,86.6 80.6,87.6" data-p="0"><img data-src="anim/aigle-pompes.jpg" alt=""></div>
     </div>
     <div class="assombri"></div>
@@ -616,11 +623,22 @@
             <span class="morceau" id="morceau">♪ Mal au cœur</span>
           </div>
       </div>
-      <div class="plateau p-video" data-p="2">
-        <p class="enseigne"><b>Plateau 3</b> Vidéo</p>
-        <div class="ecran tele">
-          <video id="video-intro" data-src="anim/asp-intro-pc.mp4" poster="anim/asp-intro-pc.jpg" playsinline preload="none" aria-label="Intro du site de l'ASP Fight Impact 93, version ordinateur"></video>
-          <button class="lancer" type="button" id="lancer-intro"><span>▶</span>Lancer l'intro</button>
+      <div class="plateau p-club" data-p="2">
+        <p class="enseigne"><b>Plateau 3</b> Le club</p>
+        <div class="ecran tele club">
+          <img data-src="images/asp-entree.webp" alt="Les portes ouvertes de l'ASP Fight Impact 93, le gorille du club debout dans l'entrée de la salle" width="1280" height="720">
+          <div class="club-txt">
+            <p class="club-nom">ASP Fight Impact 93</p>
+            <a class="club-entrer" href="https://www.aspfightimpact93.com/visite.html" target="_blank" rel="noopener">Entrer dans le club <span aria-hidden="true">→</span></a>
+            <nav class="club-liens" aria-label="Le site du club">
+              <a href="https://www.aspfightimpact93.com/#disciplines" target="_blank" rel="noopener">Disciplines</a>
+              <a href="https://www.aspfightimpact93.com/coachs.html" target="_blank" rel="noopener">Coachs</a>
+              <a href="https://www.aspfightimpact93.com/#planning" target="_blank" rel="noopener">Planning</a>
+              <a href="https://www.aspfightimpact93.com/tarifs.html" target="_blank" rel="noopener">Tarifs</a>
+              <a href="https://www.aspfightimpact93.com/materiel.html" target="_blank" rel="noopener">Matériel</a>
+              <a href="https://www.aspfightimpact93.com/#contact" target="_blank" rel="noopener">Contact</a>
+            </nav>
+          </div>
         </div>
       </div>
       <div class="plateau p-danse" data-p="3">
@@ -733,7 +751,7 @@
         sous: [
           { t: "Plateau sport de combat", x: "L'aigle en feu de Gearless Moe frappe dans les pattes d'ours tenues par le gorille de l'ASP Fight Impact 93. À côté, il enchaîne les pompes sur le ring." },
           { t: "Plateau musique", x: "Le personnage d'Oddyel rappe sur sa mini-scène, devant une foule qui saute. Tu peux mettre la musique en pause ou changer de son." },
-          { t: "Plateau vidéo", x: "L'intro du site de l'ASP Fight Impact 93 : le gorille enchaîne les coups, explose le sac, puis le titre et le logo apparaissent. Clique sur l'écran pour la lancer." },
+          { t: "Plateau club", x: "Les portes de l'ASP Fight Impact 93 sont ouvertes. Entre pour faire la visite du club sur son site, ou va directement aux disciplines, aux coachs, au planning et aux tarifs." },
           { t: "Plateau danse", x: "Entre deux tournages, le lapin se lâche sur la piste." } ],
         art: { fx: .5, perso: ["lapin-breakdance", 42, 21, 38] } },
       { id: "offres", titre: "Mes offres", court: "Mes offres",
@@ -1381,7 +1399,6 @@
       if (!sansAnim && anc !== nouv) { anim(nouv, [{ transform: "translateX(30%) rotate(3deg) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 650, delay: 250 }).then(() => nouv.getAnimations().forEach(x => x.cancel())); clap(sc, ["Combat !", "Musique !", "Moteur !", "Danse !"][k]); }
       if (k === 0) $$(".p-sport video", sc).forEach(v => v.play().catch(() => {}));
       if (k === 1 && !sansAnim && son.paused && sc.classList.contains("active")) lireSon();
-      if (k !== 2) { $("#video-intro").pause(); }
       const danse = $("#video-danse");
       if (k === 3) danse.play().catch(() => {}); else { danse.pause(); danse.muted = true; majSonDanse(); }
     }
@@ -1394,7 +1411,7 @@
     const rappeur = $("#rapper-img"), notesO = $("#notes-o");
     const majSon = () => { const on = !son.paused; rap.classList.toggle("joue", on); if (rappeur.src || !rappeur.dataset.src) rappeur.src = on && !calme ? "anim/oddyel-rappe.webp" : "anim/oddyel-repos.png"; $("#stage-title").textContent = SONS[nSon].t; $(".ico", bPause).textContent = on ? "❚❚" : "▶"; $(".lbl", bPause).textContent = on ? "Mettre en pause" : (son.src ? "Reprendre" : "Lancer la musique"); $("#morceau").textContent = "♪ " + SONS[nSon].t; };
     const chargerSon = k => { nSon = (k + SONS.length) % SONS.length; son.src = SONS[nSon].src; majSon(); };
-    function lireSon() { if (!son.src) chargerSon(nSon); $("#video-intro").pause(); son.play().catch(majSon); }
+    function lireSon() { if (!son.src) chargerSon(nSon); son.play().catch(majSon); }
     son.addEventListener("play", majSon); son.addEventListener("pause", majSon);
     son.addEventListener("ended", () => { chargerSon(nSon + 1); lireSon(); });
     bPause.onclick = () => son.paused ? lireSon() : son.pause();
@@ -1408,10 +1425,6 @@
       notesO.appendChild(n); n.addEventListener("animationend", () => n.remove());
     }, 480);
 
-    // plateau vidéo
-    const intro = $("#video-intro"), lancer = $("#lancer-intro");
-    lancer.onclick = () => { son.pause(); intro.controls = true; lancer.hidden = true; intro.play().catch(() => {}); };
-    intro.addEventListener("ended", () => { lancer.hidden = false; intro.controls = false; intro.currentTime = 0; });
 
 
     /* ---------- menu : aller directement à une étape ---------- */

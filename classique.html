@@ -353,13 +353,14 @@
     .lecteur-od button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: .9rem; display: grid; place-items: center; transition: border-color .2s; }
     .lecteur-od button:hover { border-color: var(--accent); }
     .lecteur-od .titre-son { font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .videos-asp { display: grid; grid-template-columns: .42fr 1fr; gap: 14px; padding: 18px 18px 0; align-items: end; }
-    .videos-asp figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-    .videos-asp video { width: 100%; display: block; border-radius: 3px; background: #000; border: 1px solid var(--line); }
-    .videos-asp .v-mobile video { aspect-ratio: 9/16; object-fit: cover; }
-    .videos-asp .v-pc video { aspect-ratio: 16/9; }
-    .videos-asp figcaption { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
     .anim--large { grid-column: 1 / -1; }
+    .club-porte { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+    .club-porte img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .club-porte:hover img { transform: scale(1.04); }
+    .club-porte span { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; min-height: 46px; display: inline-flex; align-items: center; padding: 0 1.3rem; border-radius: 99px; background: #b8432f; color: #fff; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+    .club-liens { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+    .club-liens a { min-height: 36px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; font-size: .85rem; font-weight: 600; }
+    .club-liens a:hover { border-color: currentColor; }
     @media (min-width: 901px) {
       .anim--large { flex-direction: row; align-items: center; }
       .anim--large .anim-boucle { width: 260px; flex: none; }
@@ -367,7 +368,6 @@
     .anim-detoure { background: transparent !important; aspect-ratio: 520 / 384 !important; object-fit: contain !important; padding: 10px; }
     .anim-boucle { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
     @media (max-width: 900px) { .anims { grid-template-columns: 1fr; } }
-    @media (max-width: 620px) { .videos-asp { grid-template-columns: 1fr; } .videos-asp .v-mobile { width: 64%; justify-self: center; } }
     @media (prefers-reduced-motion: reduce) { .od-faisceaux i, .od-foule .p { animation: none; } .notes-od { display: none; } }
 
     /* Offres */
@@ -595,20 +595,12 @@
           </div>
         </article>
         <article class="anim">
-          <div class="videos-asp">
-            <figure class="v-mobile">
-              <video src="anim/asp-intro-mobile.mp4" poster="anim/asp-intro-mobile.jpg" controls playsinline preload="none"></video>
-              <figcaption>Version mobile</figcaption>
-            </figure>
-            <figure class="v-pc">
-              <video src="anim/asp-intro-pc.mp4" poster="anim/asp-intro-pc.jpg" controls playsinline preload="none"></video>
-              <figcaption>Version PC</figcaption>
-            </figure>
-          </div>
+          <a class="club-porte" href="https://www.aspfightimpact93.com/visite.html" target="_blank" rel="noopener"><img src="images/asp-entree.webp" alt="Les portes ouvertes de l'ASP Fight Impact 93, le gorille du club debout dans l'entrée de la salle" width="1280" height="720" loading="lazy"><span>Entrer dans le club →</span></a>
           <div class="card-body">
-            <h3>ASP Fight Impact 93, l'intro</h3>
-            <p>La vidéo d'entrée du site du club : le gorille enchaîne les coups, explose le sac, puis le titre et le logo apparaissent. Une version pour téléphone, une pour ordinateur, avec les bruitages.</p>
-            <div class="tags"><span>Animation</span><span>Vidéo</span><span>Club</span></div>
+            <h3>ASP Fight Impact 93, le club</h3>
+            <p>Les portes du club sont ouvertes. Entre pour faire la visite sur son site, ou va directement à ce qui t'intéresse.</p>
+            <p class="club-liens"><a href="https://www.aspfightimpact93.com/#disciplines" target="_blank" rel="noopener">Disciplines</a><a href="https://www.aspfightimpact93.com/coachs.html" target="_blank" rel="noopener">Coachs</a><a href="https://www.aspfightimpact93.com/#planning" target="_blank" rel="noopener">Planning</a><a href="https://www.aspfightimpact93.com/tarifs.html" target="_blank" rel="noopener">Tarifs</a><a href="https://www.aspfightimpact93.com/materiel.html" target="_blank" rel="noopener">Matériel</a><a href="https://www.aspfightimpact93.com/#contact" target="_blank" rel="noopener">Contact</a></p>
+            <div class="tags"><span>Site</span><span>Club</span><span>Client</span></div>
           </div>
         </article>
         <article class="anim anim--large">
@@ -826,11 +818,6 @@
       scene.addEventListener("click", () => audio.paused ? lire() : audio.pause());
       play.addEventListener("click", () => audio.paused ? lire() : audio.pause());
       document.getElementById("suivantOd").addEventListener("click", () => { charger(i + 1); lire(); });
-      // une seule vidéo ou un seul son à la fois
-      document.querySelectorAll(".videos-asp video").forEach(v => v.addEventListener("play", () => {
-        audio.pause(); document.querySelectorAll(".videos-asp video").forEach(o => o !== v && o.pause());
-      }));
-      audio.addEventListener("play", () => document.querySelectorAll(".videos-asp video").forEach(v => v.pause()));
     })();
 
 
